@@ -1,0 +1,48 @@
+{
+  "_aciklama": "ÖN-KAYIT (2026-10-15, kuyruk satırlarından ve ön-uçuştan ÖNCE yazıldı; koşum sonrası değiştirilmez). Kuyruk k3-baseline: Platonov vd. ICLR 2023 baseline'ları (ResNet/GCN/SAGE/GAT; resmî kod a431395 mimarisinin PyG portu scripts/rakip_model.py). Birim: yüzde [0,100]. val_score = accuracy (çok sınıflı) veya ROC AUC (minesweeper/tolokers/questions). Sınırlama: beklenti_kontrol.py koşumları (varyant, seed) ile gruplar; graf anahtar değildir (varyant = baseline-<model>, graf etikette) -> graf-özel beklentiler, graf-özel metrik anahtarları (onucus_test_<acc|auc>_<model>_<graf>) üzerinde koşum-başı 'ikincil_aralik' ile yazıldı. Tek split (split 1) değeri için tolerans = max(3σ, 1.5 puan): 10-split ortalamasının ±2σ'sı tek split'in yayılımını kapsamaz; 3σ ≈ sqrt((2σ_ort)^2 + (2σ_split)^2) yuvarlaması; 1.5 puan tabanı GPU belirlenimsizliği + tek-split katman seçimi için.",
+  "metrik": "val_score",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN — kod yolu (roman-empire + minesweeper, 4 model, split 0, 50 adım, L=5; + questions GAT L=5 50 adım: OOM -> checkpointing yolu)",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 100.0, "kaynak": "metrik tanımı: accuracy / ROC AUC yüzde [0,100]"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 9}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ — tam 1000 adım, tüm kollar: roman-empire & minesweeper katman taraması L1..5 (split 0) + seçili katmanla split 1 (replikasyon beklentisi) + cora & texas (split 0, seçili katman)",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "aralik", "alt": 0.0, "ust": 100.0, "kaynak": "metrik tanımı: yüzde [0,100]"},
+        {"tur": "ikincil_aralik", "metrik": "onucus_test_acc_resnet_roman_empire", "alt": 64.38, "ust": 67.38, "kaynak": "Platonov vd. 2023 ICLR Tablo 4: ResNet roman-empire 65.88±0.38; tek split -> ±max(3σ,1.5)"},
+        {"tur": "ikincil_aralik", "metrik": "onucus_test_acc_gcn_roman_empire", "alt": 71.47, "ust": 75.91, "kaynak": "Platonov vd. 2023 ICLR Tablo 4: GCN roman-empire 73.69±0.74; ±3σ"},
+        {"tur": "ikincil_aralik", "metrik": "onucus_test_acc_sage_roman_empire", "alt": 83.73, "ust": 87.75, "kaynak": "Platonov vd. 2023 ICLR Tablo 4: SAGE roman-empire 85.74±0.67; ±3σ"},
+        {"tur": "ikincil_aralik", "metrik": "onucus_test_acc_gat_roman_empire", "alt": 79.37, "ust": 82.37, "kaynak": "Platonov vd. 2023 ICLR Tablo 4: GAT roman-empire 80.87±0.30; ±max(3σ,1.5)"},
+        {"tur": "ikincil_aralik", "metrik": "onucus_test_auc_resnet_minesweeper", "alt": 46.72, "ust": 55.06, "kaynak": "Platonov vd. 2023 ICLR Tablo 4: ResNet minesweeper ROC AUC 50.89±1.39; ±3σ"},
+        {"tur": "ikincil_aralik", "metrik": "onucus_test_auc_gcn_minesweeper", "alt": 88.19, "ust": 91.31, "kaynak": "Platonov vd. 2023 ICLR Tablo 4: GCN minesweeper ROC AUC 89.75±0.52; ±3σ"},
+        {"tur": "ikincil_aralik", "metrik": "onucus_test_auc_sage_minesweeper", "alt": 91.80, "ust": 95.22, "kaynak": "Platonov vd. 2023 ICLR Tablo 4: SAGE minesweeper ROC AUC 93.51±0.57; ±3σ"},
+        {"tur": "ikincil_aralik", "metrik": "onucus_test_auc_gat_minesweeper", "alt": 89.97, "ust": 94.05, "kaynak": "Platonov vd. 2023 ICLR Tablo 4: GAT minesweeper ROC AUC 92.01±0.68; ±3σ"},
+        {"tur": "ikincil_aralik", "metrik": "onucus_test_acc_gcn_cora", "alt": 70.0, "ust": 90.0, "kaynak": "Kipf & Welling 2017 Tablo 2: GCN Cora 81.5 (public 140/500/1000); bizim split rastgele 20/sınıf (random20) ve Platonov eğitim ayarı (lr 3e-5, wd 0) -> split farkı 2–5 puan (alan-protokolleri) + ayar farkı için ±10 (bilgi amaçlı geniş sağlık aralığı)"},
+        {"tur": "ikincil_aralik", "metrik": "onucus_test_acc_resnet_texas", "alt": 67.55, "ust": 96.23, "kaynak": "Zhu vd. 2020 (H2GCN) Tablo 5: MLP texas 81.89±4.78, aynı Geom-GCN 10 split dosyaları; farklı MLP mimarisi -> ±3σ"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 5400, "kaynak": "ölçülen adım süreleri (roman-empire GAT L5 0.64 s/adım -> ~11 dk); 90 dk üstü = sessiz CPU düşüşü/asılma şüphesi (hesaplama-kaynagi.md §4)"},
+        {"tur": "min_kosum", "n": 56}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM — 19 graf x 4 model x 10 split (WikiCS: 20 resmî split'in ilk 10'u), katman ön-uçuş val taramasından (rakip_kos.secim_katman). Replikasyon kararı bu aşamada DEĞİL, replikasyon_kapisi.py ile 10-split ortalamasından verilir (çıpa §3c).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "aralik", "alt": 0.0, "ust": 100.0, "kaynak": "metrik tanımı: yüzde [0,100]"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 9000, "kaynak": "en pahalı kombinasyon (questions/physics GAT L5, checkpointing) ~35 dk ölçüldü; 150 dk üstü anormal"},
+        {"tur": "min_kosum", "n": 722}
+      ]
+    }
+  }
+}

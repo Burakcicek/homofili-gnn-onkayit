@@ -1,0 +1,4 @@
+- Koşumlar: `<run_id list>`
+- Ölçülen: <L\* graf başına; ΔΔ_GCN,val [GA]; m\* değişimleri; rakip ρ değişimleri (S1 ve Δ\*_val)>
+- Karar: **BULGU / BULGU-YOK / İPTAL / YETERSİZ** — gerekçe (1-2 cümle)
+- Öğrenilen (başarısız olsa bile): <sınırlılık bölümüne girecek cümle>

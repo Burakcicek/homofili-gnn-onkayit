@@ -1,0 +1,4 @@
+- Koşumlar: `<run_id list>`
+- Ölçülen: <ΔΔ\*_val [GA] graf başına; 20 rakibin ρ_val değişimi; en iyi rakip kimliği; F3 kartlarının Δρ'su>
+- Karar: **BULGU / BULGU-YOK / İPTAL** — gerekçe (1-2 cümle)
+- Öğrenilen (başarısız olsa bile): <makalenin protokol bölümüne girecek cümle>

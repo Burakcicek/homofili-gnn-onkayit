@@ -1,0 +1,4 @@
+- Koşumlar: `<run_id list>`
+- Ölçülen: <ρ_val [GA], ρ_rakip, Δρ [GA], Williams t/p, p_boot, Holm-F3, n_graf, LOO-MAE, LOFO>
+- Karar: **TUT / ÖLDÜR / İNCELE / YETERSİZ** — gerekçe (1-2 cümle)
+- Öğrenilen (başarısız olsa bile): <makalenin "başarısız denemeler" tablosuna girecek cümle>

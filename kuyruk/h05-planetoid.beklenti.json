@@ -1,0 +1,60 @@
+{
+ "_aciklama": "ÖN-KAYIT (2026-10-19, K4b Tur 2; kuyruk satırlarından ve duman/ön-uçuştan ÖNCE yazıldı; koşum sonrası değiştirilmez). Kuyruk h05-planetoid = kart hipotezler/H05.md (F4): Planetoid (cora, citeseer, pubmed) × {ResNet L3, GCN L1, SAGE L5} (katman: rakip_kos.secim_katman, --secim-kuyruk k3-baseline-v2, değişmez) × split 0–4, şema strat602020 (varyantlar/H05-planetoid-602020/kos.py, rakip_kos.main() aynen). Varyant adı = H05-602020-<graf>-<model>, seed = split. Metrik val_score (accuracy %, yalnız val; test anahtarları metrics.json'da YOK -> test_kilitli.json). Aralıklar KARTTAN birebir (Öldürme kuralı satırı: Zhu vd. 2020 [zhu_2020_beyond] Tablo 5 MLP/GCN/SAGE, Geom-GCN 48/32/20 split ±8 puan); kart sınırları gevşetilmedi/daraltılmadı. CORA-GCN DERSİ (sonuclar/beklenti-ihlali-k3-v3-cora-gcn.md): (i) bu kaynaklar klasik mimarilere (GCNConv/SAGEConv/MLP, ayarlı lr/wd) aittir, bizim modelimiz Platonov mimarisi (residual+LayerNorm+512 gizli, lr 3e-5, wd 0, GCN L=1); K3'te %5 etiketli Cora'da bu mimari klasik GCN'in ~8 puan altında kaldı. %60 etiketle farkın küçülmesi beklenir (duman: cora GCN L1 50 adımda val 83.2, damgasız scratch), ama bir aralık ihlali önce bu mimari farkı hipoteziyle (referans PyG GCN aynı split'te) teşhis edilir, sınır sonuca göre gevşetilmez; (ii) kurallar test değil VAL üzerindedir. Tavan/yön: kart 'görülmemiş kadar iyi' satırı: Cora Δ*_val < 0 veya > 30 -> İNCELE (yon_vs SAGE-ResNet ≥ 0, SAGE = K3.5 m*; tavan iki GNN için ≤ 30). Ebeveynden gerçekten farklı mı: n_train (random20'de 20·C = 140/120/60; strat602020'de 1626/1997/11830, veri_yukle.make_split_strat, data/splits/*_strat602020.json, kesişim 0 doğrulandı 2026-10-19). Süre: sonuclar/hata-analizi/sure_bellek.csv (random20, aynı tam-graf eğitim). Aşama 3 kuralları kuyruk sonunda elle (beklenti_kontrol.py --asama 3) sınanır (kuyruk.py son aşamada kapı çalıştırmaz).",
+ "metrik": "val_score",
+ "yon": "max",
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN — cora × 3 model × split 0, 50 adım (kart Bütçe satırı): kod yolu, şema override, test anahtarı yok",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "aralik", "alt": 0.0, "ust": 100.0, "kaynak": "metrik tanımı: accuracy yüzde [0,100]"},
+    {"tur": "kollar_farkli"},
+    {"tur": "ikincil_aralik", "metrik": "n_train", "alt": 1626, "ust": 1626, "kaynak": "data/splits/cora_strat602020.json split 0 (random20: 140) — override devrede mi"},
+    {"tur": "ikincil_aralik", "metrik": "kesisim", "alt": 0, "ust": 0, "kaynak": "kart Sızıntı denetimi: train∩val∩test = 0"},
+    {"tur": "min_kosum", "n": 3}
+   ]
+  },
+  "2": {
+   "aciklama": "ÖN-UÇUŞ — cora × 3 model × split 0, 1000 adım (kart Bütçe satırı); kart aralıkları + yön/tavan + ebeveynden fark",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "kollar_farkli"},
+    {"tur": "aralik", "varyant": "H05-602020-cora-resnet", "alt": 65, "ust": 88, "kaynak": "H05 kartı (ön-kayıt): Zhu vd. 2020 T5 MLP cora ±8"},
+    {"tur": "aralik", "varyant": "H05-602020-cora-gcn", "alt": 75, "ust": 92, "kaynak": "H05 kartı (ön-kayıt): Zhu vd. 2020 T5 GCN cora ±8"},
+    {"tur": "aralik", "varyant": "H05-602020-cora-sage", "alt": 78, "ust": 92, "kaynak": "H05 kartı (ön-kayıt): Zhu vd. 2020 T5 GraphSAGE cora ±8"},
+    {"tur": "yon_vs", "varyant": "H05-602020-cora-sage", "referans": "H05-602020-cora-resnet", "beklenen": "+", "en_az": 0.0, "kaynak": "H05 kartı: Cora Δ*_val < 0 -> İNCELE"},
+    {"tur": "tavan", "varyant": "H05-602020-cora-sage", "referans": "H05-602020-cora-resnet", "en_cok": 30.0, "kaynak": "H05 kartı: Cora Δ*_val > 30 -> İNCELE (random20 ebeveyn 27.36; beklenen [6,16])"},
+    {"tur": "tavan", "varyant": "H05-602020-cora-gcn", "referans": "H05-602020-cora-resnet", "en_cok": 30.0, "kaynak": "H05 kartı: Cora Δ*_val > 30 -> İNCELE"},
+    {"tur": "ikincil_aralik", "metrik": "n_train", "alt": 1626, "ust": 1626, "kaynak": "data/splits/cora_strat602020.json split 0 — ebeveynden (140) gerçekten farklı"},
+    {"tur": "ikincil_aralik", "metrik": "kesisim", "alt": 0, "ust": 0, "kaynak": "kart Sızıntı denetimi"},
+    {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 600, "kaynak": "sure_bellek.csv: cora en yavaş SAGE L5 68.8 s; 600 s üstü = sessiz CPU düşüşü/asılma şüphesi"},
+    {"tur": "sure_orani", "referans": "H05-602020-cora-resnet", "en_cok": 4.0, "kaynak": "sure_bellek.csv cora SAGE/ResNet 2.15, GCN/ResNet 0.55"},
+    {"tur": "min_kosum", "n": 3}
+   ]
+  },
+  "3": {
+   "aciklama": "TAM — 3 graf × 3 model × split 0–4 (45 koşum; kart Bütçe). Kart aralıkları 5-split ortalamasına; kuyruk sonunda elle sınanır",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "farkli_seedler_farkli"},
+    {"tur": "kollar_farkli"},
+    {"tur": "aralik", "varyant": "H05-602020-cora-resnet", "alt": 65, "ust": 88, "kaynak": "H05 kartı: Zhu 2020 T5 MLP ±8"},
+    {"tur": "aralik", "varyant": "H05-602020-cora-gcn", "alt": 75, "ust": 92, "kaynak": "H05 kartı: Zhu 2020 T5 GCN ±8"},
+    {"tur": "aralik", "varyant": "H05-602020-cora-sage", "alt": 78, "ust": 92, "kaynak": "H05 kartı: Zhu 2020 T5 SAGE ±8"},
+    {"tur": "aralik", "varyant": "H05-602020-citeseer-resnet", "alt": 62, "ust": 80, "kaynak": "H05 kartı: Zhu 2020 T5 MLP ±8"},
+    {"tur": "aralik", "varyant": "H05-602020-citeseer-gcn", "alt": 63, "ust": 82, "kaynak": "H05 kartı: Zhu 2020 T5 GCN ±8"},
+    {"tur": "aralik", "varyant": "H05-602020-citeseer-sage", "alt": 65, "ust": 82, "kaynak": "H05 kartı: Zhu 2020 T5 SAGE ±8"},
+    {"tur": "aralik", "varyant": "H05-602020-pubmed-resnet", "alt": 82, "ust": 92, "kaynak": "H05 kartı: Zhu 2020 T5 MLP ±8"},
+    {"tur": "aralik", "varyant": "H05-602020-pubmed-gcn", "alt": 80, "ust": 91, "kaynak": "H05 kartı: Zhu 2020 T5 GCN ±8"},
+    {"tur": "aralik", "varyant": "H05-602020-pubmed-sage", "alt": 83, "ust": 92, "kaynak": "H05 kartı: Zhu 2020 T5 SAGE ±8"},
+    {"tur": "yon_vs", "varyant": "H05-602020-cora-sage", "referans": "H05-602020-cora-resnet", "beklenen": "+", "en_az": 0.0, "kaynak": "H05 kartı: Cora Δ*_val < 0 -> İNCELE"},
+    {"tur": "tavan", "varyant": "H05-602020-cora-sage", "referans": "H05-602020-cora-resnet", "en_cok": 30.0, "kaynak": "H05 kartı: Cora Δ*_val > 30 -> İNCELE"},
+    {"tur": "tavan", "varyant": "H05-602020-cora-gcn", "referans": "H05-602020-cora-resnet", "en_cok": 30.0, "kaynak": "H05 kartı: Cora Δ*_val > 30 -> İNCELE"},
+    {"tur": "ikincil_aralik", "metrik": "kesisim", "alt": 0, "ust": 0, "kaynak": "kart Sızıntı denetimi"},
+    {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 1800, "kaynak": "sure_bellek.csv: en yavaş pubmed SAGE L5 427 s; ~4× üstü anormal"},
+    {"tur": "min_kosum", "n": 45}
+   ]
+  }
+ },
+ "_tahlil_on_kaydi": "H05 çıktı tanımları (sonuçlar görülmeden, 2026-10-19): (a) Δ*_val,H05(g) = §2.1 tanımı yeni protokolde: m*(g) = argmax_{GCN,SAGE} 5-split ort. val (strat602020), Δ* = ort_s[val(m*,g,s) − val(ResNet,g,s)]; duyarlılık: dondurulmuş m* (K3.5: üçünde SAGE). (b) ΔΔ*_val(g) = Δ*_H05(g,s) − Δ*_random20(g,s) aynı s (seed) ile eşleştirilmiş, 5 fark üzerinden ortalama ve %95 t-GA (df 4). (c) BULGU ölçütü 'split-std' = max(std_s Δ*_random20(g,s), std_s Δ*_H05(g,s)) (ddof=1; random20 değeri delta_graf.csv d_best_val_std). (d) R'nin 20 ölçüsü: train-modu ölçüler Planetoid'de strat602020 train maskesiyle yeniden (sonuclar/olculer_train_H05.csv), tam-mod değerler aynı; ρ_val 19 grafta (3 graf yeni Δ* ve yeni train ölçüsü) hesaplanır, Δρ = ρ_H05 − ρ_K3.5. (e) en iyi rakip kimliği = R'de (20 ölçü) en yüksek ρ_val (K3.5'teki seçim kuralı; ek: yalnız train-modu 10 ölçü içinde)."
+}
