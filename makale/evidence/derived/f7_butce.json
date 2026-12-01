@@ -1,0 +1,107 @@
+{
+ "saat": {
+  "K3_K35": [
+   21.4,
+   "gunluk satır 86"
+  ],
+  "tur1": [
+   0.42,
+   "gunluk satır 86"
+  ],
+  "tur2": [
+   1.93,
+   "gunluk satır 86"
+  ],
+  "K4_sonu_toplam": [
+   23.7,
+   "gunluk satır 88"
+  ],
+  "K5": [
+   0.17,
+   "karar.md satır 7"
+  ],
+  "genel_toplam": [
+   23.9,
+   "gunluk satır 91"
+  ],
+  "tur1_sonu_kumulatif_turetilmis": 21.82
+ },
+ "tur_sayisi": [
+  2.0,
+  "gunluk satır 89"
+ ],
+ "rho_gecerli": 0.49081310978568643,
+ "adaylar": [
+  {
+   "tur": 1,
+   "ad": "H01",
+   "aile": "D",
+   "rho": 0.487719298245614,
+   "rho_rakip": 0.49081310978568643,
+   "karar": "ÖLDÜR",
+   "gunluk_satir": 12
+  },
+  {
+   "tur": 1,
+   "ad": "H02",
+   "aile": "D",
+   "rho": 0.6210526315789473,
+   "rho_rakip": 0.49081310978568643,
+   "karar": "ÖLDÜR",
+   "gunluk_satir": 13
+  },
+  {
+   "tur": 1,
+   "ad": "H03",
+   "aile": "D",
+   "rho": 0.41754385964912283,
+   "rho_rakip": 0.49081310978568643,
+   "karar": "ÖLDÜR",
+   "gunluk_satir": 14
+  },
+  {
+   "tur": 2,
+   "ad": "H04",
+   "aile": "D",
+   "rho": 0.14736842105263157,
+   "rho_rakip": 0.49081310978568643,
+   "karar": "ÖLDÜR",
+   "gunluk_satir": 15
+  },
+  {
+   "tur": 2,
+   "ad": "i",
+   "aile": "K",
+   "rho": 0.863157894736842,
+   "rho_rakip": 0.49081310978568643,
+   "karar": "karar yok",
+   "gunluk_satir": 17
+  },
+  {
+   "tur": 2,
+   "ad": "ii",
+   "aile": "K",
+   "rho": 0.4982456140350877,
+   "rho_rakip": 0.49081310978568643,
+   "karar": "karar yok",
+   "gunluk_satir": 17
+  }
+ ],
+ "en_iyi_D": [
+  {
+   "tur": 1,
+   "ad": "H02",
+   "rho": 0.6210526315789473
+  },
+  {
+   "tur": 2,
+   "ad": "H04",
+   "rho": 0.14736842105263157
+  }
+ ],
+ "kaynak": [
+  "<DW>/gunluk/deney-gunlugu.md",
+  "<DW>/sonuclar/karar.md",
+  "<DW>/sonuclar/karar_duman.json"
+ ]
+}

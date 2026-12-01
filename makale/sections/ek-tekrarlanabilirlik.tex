@@ -1,0 +1,78 @@
+\section{Tekrarlanabilirlik}\label{sec:ek-tekrar}
+
+Aşağıdaki bütün yollar deney dizininin köküne göredir; komutlar Windows PowerShell içindir.
+
+% ev: deney_meta.yazilim, deney_meta.donanim, deney_meta.kosul; env/requirements.lock; rakip/KURULUM.md §1–3
+\paragraph{Ortam.} Ana yazılım yığını, donanım, hiperparametreler ve tohum düzeni deney düzeneğinde verilmiştir (Bölüm~\ref{sec:deney}). Ortam \texttt{uv} ile kurulan bir Python 3.12 sanal ortamıdır; PyTorch CUDA~11.8 paket dizininden yüklenir. Bütün paket sürümleri \texttt{env/requirements.lock} dosyasında sabittir; ana yığının dışında kalan statsmodels 0.15.0, networkx 3.6.1, matplotlib 3.11.2 ve threadpoolctl 3.7.0 da bu dosyada kayıtlıdır. CPU hesaplarından önce \texttt{OMP\_NUM\_THREADS}, \texttt{MKL\_NUM\_THREADS} ve \texttt{OPENBLAS\_NUM\_THREADS} değişkenleri 2'ye ayarlanır; CPM-KR değerleri iş parçacığı sayısına duyarlı olduğundan (Bölüm~\ref{sec:deney}) bu ayar olmadan değerler üçüncü ondalıkta farklı çıkabilir. Rakip model kodu, Platonov vd.'nin resmî deposunun (\url{https://github.com/yandex-research/heterophilous-graphs}) \texttt{a431395582e929d88271309716bea4fe24ce6318} commit'ine sabitlenmiştir. Modeller bu commit'in mimarisini PyG~\cite{fey_2019_pyg} ile taşıyan \texttt{scripts/rakip\_model.py} portuyla eğitilir.
+
+% ev: software_manifest.md "Çalıştırma Talimatı"; E-KOS-ana
+\paragraph{Çalıştırma akışı.} Uzun GPU koşumları kuyruk aracıyla yürütüldü; her koşumun tam komutu kendi \texttt{runs/<run\_id>/config.json} dosyasının \texttt{komut} alanında saklıdır. Yeniden üretim sırası şöyledir:
+\begin{enumerate}
+  \item Rakip ölçüler, tam ve yalnız-eğitim modlarında: \texttt{scripts/homofili\_olculer.py -{}-mod tam} ve \texttt{-{}-mod train}; ölçü replikasyonu \texttt{scripts/olcu\_replikasyon.py}.
+  \item GNN ve ResNet koşumları: her (graf, model, bölünme) üçlüsü için \texttt{scripts/rakip\_kos.py} ayrı bir süreçte koşulur; ana hedef \texttt{k3-baseline-v4} kuyruğunun aşama-3 koşumlarından gelir.
+  \item Hedef tabloları ve keşif analizi: \texttt{scripts/hata\_analizi.py}.
+  \item Karar betiğinin duman testi: \texttt{varyantlar/\_analiz/karar.py -{}-duman}.
+  \item Her Aile-D kartı için öngörücü betiği, \texttt{-{}-permutasyon-testi} bayrağıyla permütasyon testi, öngörücü özetinin kilide eklenmesi ve ancak bundan sonra \texttt{karar.py -{}-kart H0x}.
+  \item Protokol kartı H05: \texttt{varyantlar/H05-planetoid-602020/} altındaki kuyruk, ölçü ve tahlil betikleri.
+  \item Aile-K ablasyonları: \texttt{varyantlar/H02-ablasyon/ablasyon.py} ve permütasyon testi.
+  \item K5: \texttt{varyantlar/\_analiz/k5\_test\_kilidi.py}, ardından \texttt{k5\_abl\_i\_h05.py}, \texttt{k5\_abl\_i\_denetim.py} ve \texttt{k5\_guc\_abl\_i.py}; tablolar \texttt{k6\_ablasyon\_tablo.py} ve \texttt{k6\_leaderboard.py} ile üretilir.
+  \item Kararlardan sonraki betimsel tahliller (yalnız CPU): \texttt{varyantlar/\_analiz/k6\_hakem\_m6\_varyant.py}, \texttt{k6\_hakem\_m6\_tahlil.py}, \texttt{k6\_hakem\_m6\_kosul.py}, \texttt{k6\_hakem\_m5\_2x2.py}, \texttt{k6\_hakem\_m3\_plasebo.py}, \texttt{k6\_hakem\_m1\_mde.py} ve \texttt{k6\_hakem\_b2\_simetri.py}; çıktılar \texttt{sonuclar/k6\_hakem/} altındadır ve her betik başlamadan önce kilidi denetler.
+\end{enumerate}
+Öngörücü betikleri sabit iş parçacığı sayısında deterministiktir; aynı ortamda ikinci koşum aynı SHA-256 özetini vermelidir.
+
+% ev: E-KOS-toplam (468), E-KOS-k3-baseline-v2-a2-rc0-n (42), E-KOS-k3-baseline-v3-a2-rc0-n (14), E-KOS-k3-baseline-v4-a3-rc0-n (315), E-KOS-kuyruksuz-a3-rc99-n (1); 371 = 42 + 14 + 315 (derivations D7); E-TANI-cora-A_platonov_L1-test
+\paragraph{Kuyruk kaydı.} Koşum dizinindeki 468 damgalı koşumun 371'i taban model kuyruklarının aşama 2 ve 3 koşumlarıdır: \texttt{k3-baseline-v2}'nin 42 (çoğu katman taraması), \texttt{v3}'ün 14 ve \texttt{v4}'ün 315 koşumu. Kuyruk iki kez mekanik arızayla durdu (bir Windows dosya kilidi ve katman seçimi satırlarının eski kuyruğun adını araması); yarım koşumlar arşivlendi, kalan satırlar yeni adla baştan koşuldu ve hiçbir kuyruk adı ikinci kez kullanılmadı. \texttt{v3}, aşama-2'deki GCN-Cora sağlık kapısında durdu; kalan aşama-3 satırları \texttt{v4} olarak koşuldu. H02 ablasyonlarının permütasyon testini yapan CPU koşumu, özet bayrağı unutulduğu için \texttt{rc}~=~99 ile damgalandı; hesap tamamlanmış ve çıktısı kilide kaydedilmişti, bu yüzden yeniden koşulmadı.
+
+% ev: <DW>/hipotezler/KILIT.md §A, §A2, §A3, §B, §B2, §C; E-SURE-K5
+\paragraph{Kilit zinciri.} \texttt{hipotezler/KILIT.md} yalnız ekleme yapılan bir kayıttır; özetler PowerShell \texttt{Get-FileHash -Algorithm SHA256} ile alınır ve saatler yerel saattir (+03:00). Zincirin sırası (Tablo~\ref{tab:ek-kilit}) bir koşum kuralını yansıtır: plan, kartlar ve hedef tablosu ilk Aile-D koşumundan önce kilitlendi; her öngörücünün özeti karar betiği çalışmadan önce eklendi; K5 çıktıları test kilidi açıldıktan sonra kaydedildi; \texttt{karar.py}'nin durma koşulları Bölüm~\ref{sec:yontem-onkayit}'dedir. Kartların Sonuç bölümü sonradan doldurulduğu için bütünlük, kartın başından ``\#\# Sonuç'' satırına kadar olan baytların özetiyle (§A2) denetlenir. §A ile §A2 arasındaki köprü H04, H05 ve H06 için arşivlenmiş yer tutucu baytlardan (§A3) yeniden kurulur. H01--H03'ün yer tutucu baytları kaydedilmediğinden bu üç kartta köprü bağımsız olarak kurulamaz (Bölüm~\ref{sec:kayit}); bu kartların karar kuralı ve tanımları, §A'da kilitli ve değişmemiş analiz planındadır.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Ön-kayıt kilit zinciri: dosyalar ve SHA-256 özetlerinin ilk sekiz onaltılık hanesi.}\label{tab:ek-kilit}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+Kayıt (saat) & Dosya & SHA-256 (ilk 8 hane) \\
+\midrule
+§A (15:19:39) & \texttt{hipotezler/ANALIZ-PLANI.md} & \texttt{bdf5aba6} \\
+ & \texttt{hipotezler/H01.md}--\texttt{H06.md} (tam dosya) & \texttt{d80f6ce6}, \texttt{e6cb742f}, \texttt{80ef590a}, \texttt{c69ee138}, \texttt{680a6691}, \texttt{06d4aa62} \\
+ & \texttt{hata-analizi/delta\_graf.csv}, \texttt{delta\_split.csv} & \texttt{e2ec2fb4}, \texttt{f364610b} \\
+ & \texttt{olculer\_tam.csv}, \texttt{olculer\_train.csv} & \texttt{9cf51f00}, \texttt{b26773c6} \\
+ & \texttt{scripts/homofili\_olculer.py} & \texttt{78476926} \\
+\addlinespace[2pt]
+§A2 (15:37:15) & H01--H06 ön-kayıt bölümleri & \texttt{102f3788}, \texttt{a56f1f2d}, \texttt{c4d4b6a8}, \texttt{13dc0e13}, \texttt{a64fac51}, \texttt{8746ab50} \\
+\addlinespace[2pt]
+§B, §B2 & \texttt{karar.py} v1, v2, v3 & \texttt{17554396}, \texttt{0ff02689}, \texttt{74648289} \\
+ & \texttt{permutasyon.py} & \texttt{f3681a7a} \\
+ & \texttt{ongorucu\_H01.csv}--\texttt{H04.csv} & \texttt{af172c6f}, \texttt{ed758b53}, \texttt{5719dff0}, \texttt{143f1dd9} \\
+\addlinespace[2pt]
+§A3 & H04--H06 yer tutucu arşivi & \texttt{ce78667d}, \texttt{610b6c93}, \texttt{90c84787} \\
+ & \texttt{ablasyon.py}, \texttt{ongorucu\_H02abl.csv} & \texttt{8346a63f}, \texttt{7b988135} \\
+ & \texttt{h05\_sonuc.json} & \texttt{2cc44fdd} \\
+\addlinespace[2pt]
+§C (K5 sonrası) & \texttt{k5\_test\_kilidi.py} & \texttt{be2f9bfc} \\
+ & \texttt{karar\_H01\_K5test.json}--\texttt{H04} & \texttt{4135191e}, \texttt{830a97f0}, \texttt{07e5eaa6}, \texttt{d11039c2} \\
+ & \texttt{k5\_test\_ozet.json}, \texttt{k5\_abl\_i\_denetim.json} & \texttt{8b9f9753}, \texttt{2a97e334} \\
+ & \texttt{ablasyon.csv} & \texttt{742c45c1} \\
+\botrule
+\end{tabularx}
+\footnotetext{Saatler 2026-10-19 tarihli yerel saattir. Tam özetler ve bayt sayıları \texttt{hipotezler/KILIT.md} dosyasındadır.}
+\end{table}
+
+% ev: E-SURE-K5, deney_meta.test_beyani
+\paragraph{Test kilidi.} Karar betiği test hedefini yalnız \texttt{-{}-k5-test-kilidi-acik} bayrağıyla kabul eder. Bu bayrak \texttt{k5\_test\_kilidi.py} içinde, bütün Aile-D doğrulama kararları verildikten sonra 2026-10-19 19:41:40'ta bir kez kullanıldı; betik dört kartı K4'tekiyle aynı argümanlarla test hedefinde yeniden koşar ve yirmi rakip ile iki ablasyon için betimsel test korelasyonlarını yazar. Kilit, sonuçları körleştirmez: K3 koşumlarının çıktı dosyaları test skorlarını içerir ve $\Delta^{*}{}_{\mathrm{test}}$ K3 ile K3.5'te görülmüştür (Bölüm~\ref{sec:yontem-onkayit}). Kilidin güvencesi, test açıldıktan sonra hiçbir seçim, eşik ya da formülün değişmediğinin özetlerle izlenebilmesidir.
+
+% ev: E-S7-* (karar_H0x.json, karar_H0x_K5test.json), E-D-H0x-{val,test}-{loo_mae,lofo_pozitif,aile_saglam,split_saglam,split_rho_ort}; E-S7-H02-val-S3-rho, E-S7-H02-val-pearson-rho, E-S7-H04-val-vsRmaks-delta_ga_alt, -delta_ga_ust, E-S7-H04-test-vsRmaks-delta_ga_ust; E-D-H02-val-loo_mae (5.69), E-S7-rakip-val-loo_mae (6.14)
+\paragraph{Ön-kayıtlı ikincil ve duyarlılık analizleri.} Analiz planı, ön-kayıtlı ikincil ve duyarlılık analizlerinin hepsinin raporlanmasını öngörür. Tablo~\ref{tab:t9-ikincil} bunları dört Aile-D kartı ve rakip için val ve test hedeflerinde verir (S1 yalnız GCN kazancı, S2 yalnız SAGE kazancı, S3 kalan paya bölünmüş kazanç; yalnız doğrulukla ölçülen 16 graf; diğer satırların tanımı Bölüm~\ref{sec:yontem-istatistik}'da). Hiçbiri bir kartın kararını değiştirmez. H02 ikincil korelasyonlarda da en yüksek değerleri verir (S3'te 0.78, Pearson 0.75), ama rakibe karşı hiçbir farkının GA'sı sıfırı dışlamaz; LOO hatası rakibinkinden küçüktür (5.69'a karşı 6.14~pp), fakat kart TUT almadığından bu bir kalibrasyon iddiası değildir. H04'ün maks-$R$'ye karşı GA'sı val'de ve testte sıfırın altında kalır; maks-$R$ her örnekte en iyi ölçüyü seçtiği için bu karşılaştırma çok muhafazakârdır. On bölünmelik ortalama doğrulayıcı değildir (Bölüm~\ref{sec:yontem-istatistik}).
+
+\input{../evidence/tables/T9_ikincil}
+
+\paragraph{Keşif haritasının denetim tabloları.} Bölüm~\ref{sec:bulgular-kesif}'te özetlenen vekil, etkili gözlem ve çatallanan yollar denetimlerinin tam değerleri Tablo~\ref{tab:t8a-vekil}, Tablo~\ref{tab:t8b-disarida} ve Tablo~\ref{tab:t8c-catallanma}'tedir.
+
+\input{../evidence/tables/T8a_vekil}
+\input{../evidence/tables/T8b_disarida}
+\input{../evidence/tables/T8c_catallanma}
+\input{../evidence/tables/T8d_plasebo}
+
+% ev: software_manifest.md "Veri Setleri"
+\paragraph{Veri ve kod erişimi.} On dokuz grafın tamamı herkese açıktır ve PyG yükleyicileriyle indirilir; tekrarlı düğümleri ayıklanmış chameleon ve squirrel sürümleri Platonov vd.'nin dağıttığı dosyalardan okunur~\cite{platonov_2023_critical}. Grafların kaynak atıfları Bölüm~\ref{sec:deney}'te, özellikleri Tablo~\ref{tab:t2-graflar}'de verilmiştir. Bölünme şemaları, kurucu komutlar ve veri dosyalarının özetleri deney dizinindeki \texttt{data/data\_manifest.md} dosyasında kayıtlıdır. Betikler, kilit kaydı, koşum yapılandırmaları ve kanıt dosyalarını içeren deney dizini yazardan talep üzerine paylaşılır.

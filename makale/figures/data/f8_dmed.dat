@@ -1,0 +1,5 @@
+# F8 [d_med X || AX] rho (val, GA; test); d_med = graf basina medyan derece
+# kaynak: <DW>/sonuclar/k6_hakem/m6_rho_tablo.csv
+# uretici: <WS>/figures/scripts/f8_alfa.py
+x rho_val lo hi rho_test ep em
+8.1 0.5368421053 0.1132603318 0.8186755199 0.4263157895 0.2818334146 0.4235817735

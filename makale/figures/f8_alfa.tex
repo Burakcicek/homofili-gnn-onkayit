@@ -1,0 +1,49 @@
+% Üretici: figures/scripts/f8_alfa.py (elle düzenlemeyin; veriyi yeniden üretin)
+% ev: E-H6-M6-ego0-A-*, E-H6-M6-alfa-*-*, E-H6-M6-alfa-dmed-*, E-H6-M6-ego-A-*, E-H6-M6-blok-birim-*, E-RKP-train-h_kr-*-rho
+\providecommand{\figdatadir}{figures/data}
+\begin{figure}[!htbp]
+\centering
+\definecolor{aileK}{HTML}{E69F00}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.4cm, height=6.8cm, xmin=-0.5, xmax=8.70, ymin=-0.42, ymax=1.14, clip=false,
+  xtick={0,1,2,3,4,5,6.60,8.10}, xticklabels={{0},{0.1},{0.3},{1},{3},{10},{unit-norm\\blocks},{$\lambda{=}d_{\mathrm{med}}$\\per graph}},
+  x tick label style={align=center},
+  ytick={-0.4,-0.2,0,0.2,0.4,0.6,0.8,1}, ymajorgrids, grid style={gray!20},
+  tick label style={font=\small}, label style={font=\small},
+  xlabel={Ego-block weight $\lambda$ in $[\lambda X\,\|\,AX]$}, ylabel={Spearman $\rho$ with $\Delta^{*}$},
+  legend style={font=\small, draw=none, at={(0.5,-0.26)}, anchor=north, legend columns=2, column sep=0.4cm},
+  legend cell align=left]
+  \draw[gray!60, densely dotted, line width=0.8pt] (axis cs:5.80,-0.42) -- (axis cs:5.80,1.14);
+  \addplot[black, line width=1.4pt, domain=-0.5:8.70, samples=2] {0.490813};
+  \addlegendentry{rival train CPM-KR, val}
+  \addplot[black, densely dashed, line width=1.0pt, domain=-0.5:8.70, samples=2] {0.449989};
+  \addlegendentry{rival train CPM-KR, test (not blind)}
+  \addplot[aileK!85!black, line width=1.4pt, mark=diamond*, mark size=2.8pt,
+    error bars/.cd, y dir=both, y explicit, error bar style={line width=0.8pt}]
+    table[x=x, y=rho_val, y error plus=ep, y error minus=em] {\figdatadir/f8_alfa.dat};
+  \addlegendentry{$[\lambda X\|AX]$, val (95\% CI)}
+  \addplot[aileK!85!black, densely dashed, line width=1.0pt, mark=diamond, mark size=2.8pt, mark options={solid, fill=white}]
+    table[x=x, y=rho_test] {\figdatadir/f8_alfa.dat};
+  \addlegendentry{$[\lambda X\|AX]$, test (not blind)}
+  \addplot[only marks, aileK!85!black, mark=square*, mark size=2.4pt, forget plot,
+    error bars/.cd, y dir=both, y explicit, error bar style={line width=0.8pt}]
+    table[x=x, y=rho_val, y error plus=ep, y error minus=em] {\figdatadir/f8_birim.dat};
+  \addplot[only marks, aileK!85!black, mark=square, mark size=2.4pt, mark options={fill=white}, forget plot]
+    table[x=x, y=rho_test] {\figdatadir/f8_birim.dat};
+  \addplot[only marks, aileK!85!black, mark=triangle*, mark size=2.8pt, forget plot,
+    error bars/.cd, y dir=both, y explicit, error bar style={line width=0.8pt}]
+    table[x=x, y=rho_val, y error plus=ep, y error minus=em] {\figdatadir/f8_dmed.dat};
+  \addplot[only marks, aileK!85!black, mark=triangle, mark size=2.8pt, mark options={fill=white}, forget plot]
+    table[x=x, y=rho_test] {\figdatadir/f8_dmed.dat};
+  \node[anchor=south, font=\small, fill=white, inner sep=1pt] at (axis cs:3,0.9813)
+    {grid peak 0.86 at $\lambda=1$ (exploratory (i))};
+  \node[anchor=south west, font=\small, fill=white, inner sep=1pt] at (axis cs:-0.42,0.8772) {$\lambda=0$: $AX$ (H01)};
+\end{axis}
+\end{tikzpicture}}
+\caption{Ego bloğu ölçeği $\lambda$'ya duyarlılık: $[\lambda X\|AX]$ haritasının $\rho$'su; ızgara $\approx$3 kat aralıklı, tepe $\lambda=1$
+yalnız taranan ızgarada. $\lambda\to\infty$'da ego bloğu baskınlaşır; komşu katkısı ve kazanç sinyali sıfıra gider. Sağda blok-birim ve
+$\lambda=d_{\mathrm{med}}$ (graf başına medyan derece). Aile-K, post-hoc.}
+\label{fig:f8-alfa}
+\end{figure}

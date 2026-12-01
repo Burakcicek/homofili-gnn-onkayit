@@ -1,0 +1,9 @@
+# F7 en iyi gecerli rho_val (TUT yok; tum turlarda train CPM-KR)
+# kaynak: <DW>/sonuclar/karar_duman.json; <DW>/sonuclar/karar_H01.json
+# uretici: <WS>/figures/scripts/f7_butce.py
+tur rho_gecerli
+-0.35 0.4908131098
+0 0.4908131098
+1 0.4908131098
+2 0.4908131098
+2.35 0.4908131098

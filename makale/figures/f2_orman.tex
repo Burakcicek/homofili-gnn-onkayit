@@ -1,0 +1,36 @@
+% Üretici: figures/scripts/f2_orman.py (elle düzenlemeyin; veriyi yeniden üretin)
+% ev: E-D-H0x-val-drho(+GA), E-D-H0x-test-drho(+GA), E-K-i-*-drho, E-K-ii-*-drho
+\providecommand{\figdatadir}{figures/data}
+\begin{figure}[!htbp]
+\centering
+\definecolor{aileD}{HTML}{0072B2}
+\definecolor{aileK}{HTML}{E69F00}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.4cm, height=6.6cm,
+  xmin=-0.95, xmax=0.95, ymin=-0.05, ymax=7.25,
+  ytick={6,5,4,3,1.5,0.5}, yticklabels={{H01},{H02},{H03},{H04},{$[X\,\|\,AX]$},{$D^{-1}AX$}}, y tick label style={font=\small},
+  tick label style={font=\small}, label style={font=\small},
+  xlabel={$\Delta\rho$ relative to train CPM-KR (95\% graph-bootstrap CI)},
+  xmajorgrids, grid style={gray!20}, axis on top=false,
+  legend style={font=\small, draw=none, at={(0.5,-0.24)}, anchor=north, legend columns=4, column sep=0.3cm},
+  legend cell align=left]
+  \draw[gray!70, dashed, line width=0.8pt] (axis cs:0,-0.05) -- (axis cs:0,7.25);
+  \draw[gray!50, line width=0.5pt] (axis cs:-0.95,2.3) -- (axis cs:0.95,2.3);
+  \node[anchor=south west, font=\small, text=aileD, fill=white, inner sep=1pt] at (axis cs:-0.93,6.42) {D: confirmatory, pre-registered (Holm $m=4$)};
+  \node[anchor=north west, font=\small, text=aileK!80!black, fill=white, inner sep=1pt] at (axis cs:-0.93,2.24) {K: exploratory (no selection correction)};
+    \addplot[only marks, mark=*, mark size=2.2pt, color=aileD, line width=0.8pt, restrict expr to domain={\thisrow{fam}}{-0.5:0.5}, unbounded coords=discard, error bars/.cd, x dir=both, x explicit, error bar style={line width=1.3pt}, error mark=|] table[x=dv, y=yv, x error minus=dv_em, x error plus=dv_ep] {\figdatadir/f2_orman.dat};
+    \addlegendentry{D, val}
+    \addplot[only marks, mark=square, mark size=2.2pt, color=aileD, line width=0.8pt, fill=white, restrict expr to domain={\thisrow{fam}}{-0.5:0.5}, unbounded coords=discard, error bars/.cd, x dir=both, x explicit, error bar style={line width=1.3pt}, error mark=|] table[x=dt, y=yt, x error minus=dt_em, x error plus=dt_ep] {\figdatadir/f2_orman.dat};
+    \addlegendentry{D, test (not blind)}
+    \addplot[only marks, mark=diamond*, mark size=2.2pt, color=aileK!80!black, line width=0.8pt, restrict expr to domain={\thisrow{fam}}{0.5:1.5}, unbounded coords=discard, error bars/.cd, x dir=both, x explicit, error bar style={line width=1.3pt}, error mark=|] table[x=dv, y=yv, x error minus=dv_em, x error plus=dv_ep] {\figdatadir/f2_orman.dat};
+    \addlegendentry{K, val}
+    \addplot[only marks, mark=diamond, mark size=2.2pt, color=aileK!80!black, line width=0.8pt, fill=white, restrict expr to domain={\thisrow{fam}}{0.5:1.5}, unbounded coords=discard, error bars/.cd, x dir=both, x explicit, error bar style={line width=1.3pt}, error mark=|] table[x=dt, y=yt, x error minus=dt_em, x error plus=dt_ep] {\figdatadir/f2_orman.dat};
+    \addlegendentry{K, test (not blind)}
+\end{axis}
+\end{tikzpicture}}
+\caption{Rakip train CPM-KR'ye göre $\Delta\rho$ (Spearman farkı) ve \%95 graf-bootstrap GA'sı ($B=5000$, $n=19$).
+Dolu işaretçi val hedefi, boş işaretçi test hedefi (kör değil). Kesikli çizgi: fark yok. D/K: Aile-D/Aile-K.}
+\label{fig:f2-orman}
+\end{figure}

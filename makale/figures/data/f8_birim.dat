@@ -1,0 +1,5 @@
+# F8 blok-birim [X/|X| || AX/|AX|] rho (val, GA; test)
+# kaynak: <DW>/sonuclar/k6_hakem/m6_rho_tablo.csv
+# uretici: <WS>/figures/scripts/f8_alfa.py
+x rho_val lo hi rho_test ep em
+6.6 0.501754386 0.01598297105 0.8225494892 0.4701754386 0.3207951032 0.4857714149

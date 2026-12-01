@@ -1,0 +1,17 @@
+% Üretici: evidence/scripts/build_tables.py (elle düzenlemeyin; evidence.json'dan yeniden üretin)
+% ev: E-P-citeseer-bulgu_kosulu_i, E-P-citeseer-d_star_val_H05, E-P-citeseer-d_star_val_random20, E-P-citeseer-dd_star, E-P-citeseer-dd_star-ga-alt, E-P-citeseer-dd_star-ga-ust, E-P-citeseer-esik_2std, E-P-citeseer-m_star_H05, E-P-cora-bulgu_kosulu_i, E-P-cora-d_star_val_H05, E-P-cora-d_star_val_random20, E-P-cora-dd_star, E-P-cora-dd_star-ga-alt, E-P-cora-dd_star-ga-ust, E-P-cora-esik_2std, E-P-cora-m_star_H05, E-P-pubmed-bulgu_kosulu_i, E-P-pubmed-d_star_val_H05, E-P-pubmed-d_star_val_random20, E-P-pubmed-dd_star, E-P-pubmed-dd_star-ga-alt, E-P-pubmed-dd_star-ga-ust, E-P-pubmed-esik_2std, E-P-pubmed-m_star_H05, E-TUR-F3-azalan
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Aile-P (protokol, H05): Planetoid split şeması random20'den \%60/20/20'ye geçince $\Delta^{*}{}_{\mathrm{val}}$ [pp]. Renk: \kotu{kırmızı eğik} ön-kayıtlı BULGU eşiğini aşar.}\label{tab:t7a-h05}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc}
+\toprule
+Graf & random20 (K3) & \%60/20/20 (H05) & $\Delta\Delta^{*}$ [\%95 GA] & $2\sigma$ eşiği & $m^{*}$ (H05) \\
+\midrule
+Cora & 27.4 & 13.9 & \kotu{$-$13.5 [$-$16.3, $-$10.7]} & 3.3 & SAGE \\
+CiteSeer & 13.2 & 3.3 & \kotu{$-$9.9 [$-$14.5, $-$5.3]} & 7.6 & SAGE \\
+PubMed & 6.5 & 1.6 & $-$4.9 [$-$8.8, $-$0.9] & 6.3 & SAGE \\
+\botrule
+\end{tabular*}
+\footnotetext{BULGU ölçütü (i): $|\Delta\Delta^{*}|>2\sigma_{\mathrm{split}}$ ve GA 0'ı dışlar (ön-kayıtlı protokol kuralı). Planetoid'in 15 split'inin 15'inde $\Delta^{*}$ azaldı.}
+\end{table}

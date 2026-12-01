@@ -1,0 +1,34 @@
+% Üretici: evidence/scripts/build_tables.py (elle düzenlemeyin; evidence.json'dan yeniden üretin)
+% ev: E-K-a-C-kismi_i, E-K-a-C-kismi_rakip, E-K-a-C-rho_c_hedef, E-K-a-C-rho_c_i, E-K-a-auc_mi-kismi_i, E-K-a-auc_mi-kismi_i-ga-alt, E-K-a-auc_mi-kismi_i-ga-ust, E-K-a-auc_mi-kismi_rakip, E-K-a-auc_mi-rho_c_hedef, E-K-a-auc_mi-rho_c_i, E-K-a-coklu-d_ort-d_cv-log10_d_maks-ga-alt, E-K-a-coklu-d_ort-d_cv-log10_d_maks-ga-ust, E-K-a-coklu-d_ort-d_cv-log10_d_maks-kismi_i, E-K-a-coklu-d_ort-d_cv-log10_d_maks-kismi_rakip, E-K-a-coklu-log10_n-d_ort-C-auc_mi-ga-alt, E-K-a-coklu-log10_n-d_ort-C-auc_mi-ga-ust, E-K-a-coklu-log10_n-d_ort-C-auc_mi-kismi_i, E-K-a-coklu-log10_n-d_ort-C-auc_mi-kismi_rakip, E-K-a-coklu-log10_oz_boyut-oz_yogunluk-auc_mi-ga-alt, E-K-a-coklu-log10_oz_boyut-oz_yogunluk-auc_mi-ga-ust, E-K-a-coklu-log10_oz_boyut-oz_yogunluk-auc_mi-kismi_i, E-K-a-coklu-log10_oz_boyut-oz_yogunluk-auc_mi-kismi_rakip, E-K-a-coklu-wA_medyan-log10_n-ga-alt, E-K-a-coklu-wA_medyan-log10_n-ga-ust, E-K-a-coklu-wA_medyan-log10_n-kismi_i, E-K-a-coklu-wA_medyan-log10_n-kismi_rakip, E-K-a-d_cv-kismi_i, E-K-a-d_cv-kismi_i-ga-alt, E-K-a-d_cv-kismi_i-ga-ust, E-K-a-d_cv-kismi_rakip, E-K-a-d_cv-rho_c_hedef, E-K-a-d_cv-rho_c_i, E-K-a-d_medyan-kismi_i, E-K-a-d_medyan-kismi_rakip, E-K-a-d_medyan-rho_c_hedef, E-K-a-d_medyan-rho_c_i, E-K-a-d_ort-kismi_i, E-K-a-d_ort-kismi_rakip, E-K-a-d_ort-rho_c_hedef, E-K-a-d_ort-rho_c_i, E-K-a-etiket_orani-kismi_i, E-K-a-etiket_orani-kismi_rakip, E-K-a-etiket_orani-rho_c_hedef, E-K-a-etiket_orani-rho_c_i, E-K-a-izole_oran-kismi_i, E-K-a-izole_oran-kismi_rakip, E-K-a-izole_oran-rho_c_hedef, E-K-a-izole_oran-rho_c_i, E-K-a-log10_d_maks-kismi_i, E-K-a-log10_d_maks-kismi_rakip, E-K-a-log10_d_maks-rho_c_hedef, E-K-a-log10_d_maks-rho_c_i, E-K-a-log10_n-kismi_i, E-K-a-log10_n-kismi_rakip, E-K-a-log10_n-rho_c_hedef, E-K-a-log10_n-rho_c_i, E-K-a-log10_oz_boyut-kismi_i, E-K-a-log10_oz_boyut-kismi_i-ga-alt, E-K-a-log10_oz_boyut-kismi_i-ga-ust, E-K-a-log10_oz_boyut-kismi_rakip, E-K-a-log10_oz_boyut-rho_c_hedef, E-K-a-log10_oz_boyut-rho_c_i, E-K-a-log_oran_AX_X-kismi_i, E-K-a-log_oran_AX_X-kismi_rakip, E-K-a-log_oran_AX_X-rho_c_hedef, E-K-a-log_oran_AX_X-rho_c_i, E-K-a-oz_yogunluk-kismi_i, E-K-a-oz_yogunluk-kismi_i-ga-alt, E-K-a-oz_yogunluk-kismi_i-ga-ust, E-K-a-oz_yogunluk-kismi_rakip, E-K-a-oz_yogunluk-rho_c_hedef, E-K-a-oz_yogunluk-rho_c_i, E-K-a-resnet_val_norm-kismi_i, E-K-a-resnet_val_norm-kismi_rakip, E-K-a-resnet_val_norm-rho_c_hedef, E-K-a-resnet_val_norm-rho_c_i, E-K-a-wA_medyan-kismi_i, E-K-a-wA_medyan-kismi_rakip, E-K-a-wA_medyan-rho_c_hedef, E-K-a-wA_medyan-rho_c_i, E-K-a-wD_medyan-kismi_i, E-K-a-wD_medyan-kismi_rakip, E-K-a-wD_medyan-rho_c_hedef, E-K-a-wD_medyan-rho_c_i
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Aile-K keşfi $[X\|AX]$ için vekil denetimi: etiketsiz graf istatistikleriyle Spearman ve kısmi Spearman $\rho$ ($n=19$, val). Betimsel; renk yok.}\label{tab:t8a-vekil}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc}
+\toprule
+Karıştırıcı $c$ & $\rho(c,\Delta^{*})$ & $\rho(c,\mathrm{(i)})$ & kısmi (i) [\%95 GA] & kısmi rakip \\
+\midrule
+$\log_{10} n$ & 0.30 & 0.11 & 0.88 & 0.55 \\
+ortalama derece & $-$0.05 & 0.01 & 0.86 & 0.49 \\
+medyan derece & 0.11 & 0.19 & 0.86 & 0.52 \\
+derece CV & $-$0.44 & $-$0.39 & 0.84 [0.53, 0.96] & 0.42 \\
+$\log_{10}$ maks. derece & $-$0.08 & $-$0.10 & 0.86 & 0.49 \\
+izole düğüm oranı & 0.22 & 0.25 & 0.86 & 0.55 \\
+sınıf sayısı $C$ & 0.03 & 0.08 & 0.86 & 0.52 \\
+metrik = ROC AUC & 0.37 & 0.29 & 0.85 [0.56, 0.96] & 0.48 \\
+$\log_{10}$ öznitelik boyutu & $-$0.64 & $-$0.40 & 0.86 [0.62, 0.96] & 0.59 \\
+öznitelik yoğunluğu & 0.49 & 0.27 & 0.87 [0.62, 0.97] & 0.61 \\
+$w_A$ (medyan) & 0.00 & 0.06 & 0.86 & 0.51 \\
+$w_D$ (medyan) & $-$0.05 & $-$0.05 & 0.86 & 0.57 \\
+$\log\|AX\|/\|X\|$ (medyan) & 0.02 & 0.07 & 0.86 & 0.52 \\
+train etiket oranı & $-$0.05 & 0.07 & 0.87 & 0.51 \\
+ResNet$_{\mathrm{norm}}$ (yalnız tanı) & $-$0.35 & $-$0.24 & 0.86 & 0.37 \\
+\midrule
+$\{\log n$, $\bar d$, $C$, AUC$\}$ & -- & -- & 0.85 [0.54, 0.97] & 0.68 \\
+$\{w_A$, $\log n\}$ & -- & -- & 0.88 [0.64, 0.97] & 0.56 \\
+$\{\bar d$, CV, $\log$ maks$\}$ & -- & -- & 0.85 [0.52, 0.96] & 0.49 \\
+$\{\log$ boyut, yoğunluk, AUC$\}$ & -- & -- & 0.86 [0.58, 0.97] & 0.58 \\
+\botrule
+\end{tabular*}
+\footnotetext{Kısmi (i): $\rho(\mathrm{(i)},\Delta^{*}\mid c)$; kısmi rakip: $\rho(\mathrm{rakip},\Delta^{*}\mid c)$. Alt blok: çoklu kontrol kümeleri. GA: graf-bootstrap. $\log_{10}$ öznitelik boyutunun $\rho(c,\Delta^{*})$ değeri 15 karıştırıcı arasından seçilmiş en büyük değerdir (post-hoc; iddia değil).}
+\end{table}

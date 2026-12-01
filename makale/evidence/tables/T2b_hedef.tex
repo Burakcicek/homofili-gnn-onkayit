@@ -1,0 +1,42 @@
+% Üretici: evidence/scripts/build_tables.py (elle düzenlemeyin; evidence.json'dan yeniden üretin)
+% ev: E-DST-actor-mstar, E-DST-actor-p, E-DST-actor-test, E-DST-actor-test-std, E-DST-actor-val, E-DST-amazon-computers-mstar, E-DST-amazon-computers-p, E-DST-amazon-computers-test, E-DST-amazon-computers-test-std, E-DST-amazon-computers-val, E-DST-amazon-photo-mstar, E-DST-amazon-photo-p, E-DST-amazon-photo-test, E-DST-amazon-photo-test-std, E-DST-amazon-photo-val, E-DST-amazon-ratings-mstar, E-DST-amazon-ratings-p, E-DST-amazon-ratings-test, E-DST-amazon-ratings-test-std, E-DST-amazon-ratings-val, E-DST-chameleon-filtered-mstar, E-DST-chameleon-filtered-p, E-DST-chameleon-filtered-test, E-DST-chameleon-filtered-test-std, E-DST-chameleon-filtered-val, E-DST-citeseer-mstar, E-DST-citeseer-p, E-DST-citeseer-test, E-DST-citeseer-test-std, E-DST-citeseer-val, E-DST-coauthor-cs-mstar, E-DST-coauthor-cs-p, E-DST-coauthor-cs-test, E-DST-coauthor-cs-test-std, E-DST-coauthor-cs-val, E-DST-coauthor-physics-mstar, E-DST-coauthor-physics-p, E-DST-coauthor-physics-test, E-DST-coauthor-physics-test-std, E-DST-coauthor-physics-val, E-DST-cora-mstar, E-DST-cora-p, E-DST-cora-test, E-DST-cora-test-std, E-DST-cora-val, E-DST-cornell-mstar, E-DST-cornell-p, E-DST-cornell-test, E-DST-cornell-test-std, E-DST-cornell-val, E-DST-minesweeper-mstar, E-DST-minesweeper-p, E-DST-minesweeper-test, E-DST-minesweeper-test-std, E-DST-minesweeper-val, E-DST-ozet-n_p_t_test_lt_005, E-DST-ozet-n_pozitif_test, E-DST-ozet-ort_test, E-DST-ozet-ort_val, E-DST-ozet-spearman_val_test, E-DST-pubmed-mstar, E-DST-pubmed-p, E-DST-pubmed-test, E-DST-pubmed-test-std, E-DST-pubmed-val, E-DST-questions-mstar, E-DST-questions-p, E-DST-questions-test, E-DST-questions-test-std, E-DST-questions-val, E-DST-roman-empire-mstar, E-DST-roman-empire-p, E-DST-roman-empire-test, E-DST-roman-empire-test-std, E-DST-roman-empire-val, E-DST-squirrel-filtered-mstar, E-DST-squirrel-filtered-p, E-DST-squirrel-filtered-test, E-DST-squirrel-filtered-test-std, E-DST-squirrel-filtered-val, E-DST-texas-mstar, E-DST-texas-p, E-DST-texas-test, E-DST-texas-test-std, E-DST-texas-val, E-DST-tolokers-mstar, E-DST-tolokers-p, E-DST-tolokers-test, E-DST-tolokers-test-std, E-DST-tolokers-val, E-DST-wikics-mstar, E-DST-wikics-p, E-DST-wikics-test, E-DST-wikics-test-std, E-DST-wikics-val, E-DST-wisconsin-mstar, E-DST-wisconsin-p, E-DST-wisconsin-test, E-DST-wisconsin-test-std, E-DST-wisconsin-val, E-GRF-actor-nsplit, E-GRF-amazon-computers-nsplit, E-GRF-amazon-photo-nsplit, E-GRF-amazon-ratings-nsplit, E-GRF-chameleon-filtered-nsplit, E-GRF-citeseer-nsplit, E-GRF-coauthor-cs-nsplit, E-GRF-coauthor-physics-nsplit, E-GRF-cora-nsplit, E-GRF-cornell-nsplit, E-GRF-minesweeper-nsplit, E-GRF-pubmed-nsplit, E-GRF-questions-nsplit, E-GRF-roman-empire-nsplit, E-GRF-squirrel-filtered-nsplit, E-GRF-texas-nsplit, E-GRF-tolokers-nsplit, E-GRF-wikics-nsplit, E-GRF-wisconsin-nsplit
+\begin{table}[!htbp]
+\centering\small
+\caption{Graf düzeyi hedef $\Delta^{*}$ = $m^{*}$ $-$ ResNet [pp]; $m^{*}$ val ile seçildi. $p$: split-eşli $t$-testi. Betimsel; renk yok.}\label{tab:t2b-hedef}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc}
+\toprule
+Graf & $m^{*}$ & $\Delta^{*}{}_{\mathrm{val}}$ & $\Delta^{*}{}_{\mathrm{test}}$$^{\dagger}$ $\pm$ std & $p$$^{\dagger}$ & $|S_g|$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Platonov vd. (yeni)}} \\
+\quad amazon-ratings & SAGE & 7.00 & 6.54 $\pm$ 0.80 & $<$0.001 & 5 \\
+\quad minesweeper & SAGE & 41.42 & 42.82 $\pm$ 1.22 & $<$0.001 & 10 \\
+\quad questions & SAGE & 4.89 & 5.72 $\pm$ 0.69 & $<$0.001 & 5 \\
+\quad roman-empire & SAGE & 20.16 & 19.92 $\pm$ 0.86 & $<$0.001 & 10 \\
+\quad tolokers & SAGE & 8.44 & 9.36 $\pm$ 0.99 & $<$0.001 & 5 \\
+\multicolumn{6}{l}{\textit{Platonov vd. (filtrelenmiş)}} \\
+\quad chameleon-filtered & GCN & 3.83 & 2.55 $\pm$ 4.57 & 0.280 & 5 \\
+\quad squirrel-filtered & GCN & 1.34 & 0.66 $\pm$ 1.47 & 0.369 & 5 \\
+\multicolumn{6}{l}{\textit{Planetoid}} \\
+\quad citeseer & SAGE & 13.16 & 13.54 $\pm$ 2.39 & $<$0.001 & 5 \\
+\quad cora & SAGE & 27.36 & 24.46 $\pm$ 2.88 & $<$0.001 & 5 \\
+\quad pubmed & SAGE & 6.48 & 6.78 $\pm$ 3.38 & 0.011 & 5 \\
+\multicolumn{6}{l}{\textit{WebKB}} \\
+\quad cornell & SAGE & $-$3.73 & $-$1.08 $\pm$ 5.60 & 0.688 & 5 \\
+\quad texas & SAGE & 4.07 & 0.00 $\pm$ 5.41 & 1.000 & 5 \\
+\quad wisconsin & SAGE & $-$1.00 & $-$3.53 $\pm$ 4.88 & 0.181 & 5 \\
+\multicolumn{6}{l}{\textit{Actor}} \\
+\quad actor & SAGE & 2.99 & 3.45 $\pm$ 1.14 & 0.002 & 5 \\
+\multicolumn{6}{l}{\textit{Amazon ortak satın alma}} \\
+\quad amazon-computers & GCN & 6.70 & 6.39 $\pm$ 0.54 & $<$0.001 & 5 \\
+\quad amazon-photo & SAGE & 4.10 & 4.11 $\pm$ 0.55 & $<$0.001 & 5 \\
+\multicolumn{6}{l}{\textit{Coauthor}} \\
+\quad coauthor-cs & SAGE & 0.11 & 0.19 $\pm$ 0.60 & 0.514 & 5 \\
+\quad coauthor-physics & SAGE & 0.89 & 0.77 $\pm$ 0.10 & $<$0.001 & 5 \\
+\multicolumn{6}{l}{\textit{WikiCS}} \\
+\quad wikics & SAGE & 6.68 & 5.70 $\pm$ 0.49 & $<$0.001 & 5 \\
+\midrule
+Ortalama (19 graf) & & 8.15 & 7.81 & & \\
+\botrule
+\end{tabular*}
+\footnotetext{$^{\dagger}$Test hedefi kör değil: $\Delta^{*}{}_{\mathrm{test}}$ K3 ve K3.5'te görüldü; kararlar yalnız val'den verilir. $\Delta^{*}{}_{\mathrm{test}}>0$: 16/19 graf; $p<0.05$: 13/19; Spearman(val, test) = 0.95.}
+\end{table}

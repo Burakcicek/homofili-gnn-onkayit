@@ -1,0 +1,44 @@
+{
+ "graflar": {
+  "cora": {
+   "rand": 27.360001802444458,
+   "h05": 13.874541521072388,
+   "dd": -13.48546028137207,
+   "ga": [
+    -16.26964637581942,
+    -10.701274186924719
+   ],
+   "azalan_split": 5,
+   "m_star_H05": "sage"
+  },
+  "citeseer": {
+   "rand": 13.160001039505005,
+   "h05": 3.2732725143432617,
+   "dd": -9.886728525161743,
+   "ga": [
+    -14.464121098849827,
+    -5.309335951473659
+   ],
+   "azalan_split": 5,
+   "m_star_H05": "sage"
+  },
+  "pubmed": {
+   "rand": 6.479998826980591,
+   "h05": 1.6075050830841064,
+   "dd": -4.872493743896484,
+   "ga": [
+    -8.8273154446331,
+    -0.9176720431598673
+   ],
+   "azalan_split": 5,
+   "m_star_H05": "sage"
+  }
+ },
+ "toplam_azalan_split": 15,
+ "toplam_split": 15,
+ "kaynak": [
+  "<DW>/sonuclar/hata-analizi/delta_split.csv",
+  "<DW>/sonuclar/delta_split_H05.csv",
+  "<DW>/sonuclar/h05_sonuc.json"
+ ]
+}

@@ -1,0 +1,10 @@
+# F7 tur basina adaylar; fam 0 = Aile-D (on-kayitli), 1 = Aile-K (kesif)
+# kaynak: <DW>/gunluk/deney-gunlugu.md; <DW>/sonuclar/karar_H01.json; <DW>/sonuclar/karar_H02.json; <DW>/sonuclar/karar_H03.json; <DW>/sonuclar/karar_H04.json; <DW>/sonuclar/ablasyon_H02.json
+# uretici: <WS>/figures/scripts/f7_butce.py
+x tur ad fam rho
+0.91 1 H01 0 0.4877192982
+0.91 1 H02 0 0.6210526316
+0.91 1 H03 0 0.4175438596
+1.91 2 H04 0 0.1473684211
+2.09 2 i 1 0.8631578947
+2.09 2 ii 1 0.498245614

@@ -1,0 +1,1257 @@
+%% Springer Nature (sn-jnl) — Türkçe makale; tek .tex (bölümler, tablolar ve figür kodları gömülü).
+%% Derleme: tectonic main.tex  (ya da: latexmk -pdf main.tex). Gerekli: sn-jnl.cls, sn-mathphys-num.bst,
+%% references.bib ve figures/data/*.dat bu klasörde.
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{dsfont}
+\usepackage{xcolor}
+\usepackage{booktabs,array,tabularx}
+\usepackage[title]{appendix}
+\usepackage{placeins}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots,statistics,fillbetween}
+\usetikzlibrary{arrows.meta,calc,plotmarks}
+
+\definecolor{iyiRenk}{RGB}{0,84,159}
+\definecolor{kotuRenk}{RGB}{178,24,43}
+\newcommand{\iyi}[1]{\textcolor{iyiRenk}{\textbf{#1}}}
+\newcommand{\kotu}[1]{\textcolor{kotuRenk}{\textit{#1}}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\figdatadir}{figures/data}
+\def\keywordname{Anahtar Kelimeler}
+\providecommand{\burl}[1]{\url{#1}}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Homofili ölçüleri ve GNN kazancı]{Homofili ölçüleri ve düğüm sınıflandırmasında GCN ile GraphSAGE kazancı: On dokuz grafta önceden kilitlenmiş analiz planıyla sızıntısız bir değerlendirme}
+
+%% SABİT YAZAR — varsayılan olarak değiştirme (kullanıcı: Ufuk ASIL)
+\author*[1]{\fnm{Ufuk} \sur{ASIL}}
+\affil*[1]{\orgname{Ostim Technical University},
+  \orgaddress{\street{OSTİM, 100. Yıl Bulvarı, 55/F}, \postcode{06374},
+  \city{Yenimahalle}, \state{Ankara}, \country{Türkiye}}}
+
+\abstract{Homofili ölçüleri, graf sinir ağlarının (graph neural networks, GNN) graf kullanmayan bir tabana göre kazancını model eğitmeden kestirmek için kullanılır. Gerçek graflarda bildirilen ilişkiler zayıftır; ölçülerin çoğu test etiketlerini de okur ve öngörücüler bağımlı korelasyon testi ya da çoklu karşılaştırma düzeltmesi olmadan sıralanır. Sekiz aileden 19 gerçek grafta, graf evrişimli ağ (graph convolutional network, GCN) ve GraphSAGE'in artık ağ (residual network, ResNet) tabanına göre bölünme-eşli kazancını hedef alan, analiz planı önceden kilitlenmiş, sızıntısız bir değerlendirme çerçevesi kurduk. On mevcut ölçü yalnız eğitim etiketleriyle de hesaplandı; dört yeni öngörücü, hedefle korelasyonları görülmeden kilitlenip Williams $T_2$, graf-bootstrap ve Holm düzeltmesiyle sınandı. Dört öngörücünün hiçbiri en iyi rakipten (eğitim etiketli sınıflandırıcı tabanlı ölçü, Spearman $\rho_{\mathrm{val}}=0.49$) ayırt edilemedi (Holm $p\geq0.95$); $n=19$'da \%80 güçle saptanabilir en küçük fark $\Delta\rho\approx 0.29$--$0.44$ olduğundan ve rakiple zayıf ilişkili adayda bu güce ulaşılamadığından sonuç belirsizdir. Planetoid'de bölünme şemasını değiştirmek kazancı \%49--75 küçülttü ve ölçülerin hedefle korelasyonlarını, karar sonrası bir plaseboya göre bölünme gürültüsünden fazla oynattı; plan dışı $[X\|AX]$ haritası $\rho_{\mathrm{val}}=0.86$'ya ulaştı, ancak seçim düzeltmeli $p=0.056$--$0.355$'tir ve uyum ego bloğunun ölçeğine duyarlıdır. Bulgular, ölçü karşılaştırmalarının graf sayısı ve bölünme protokolü raporlanmadan yorumlanamayacağına işaret eder; $[X\|AX]$ ise bağımsız graflarda ön-kayıtlı tek bir testle doğrulanması gereken bir keşiftir.}
+
+\keywords{Graf sinir ağları, Düğüm sınıflandırması, Homofili ölçüleri, Bağımlı korelasyon testi, Saptanabilir en küçük etki, Önceden kilitlenmiş analiz planı}
+
+\maketitle
+
+\section{Giriş}\label{sec:giris}
+
+Graf sinir ağları (graph neural networks, GNN) düğüm sınıflandırmasında her düğümün temsilini komşularından gelen bilgiyle günceller; graf evrişimli ağ (graph convolutional network, GCN)~\cite{kipf_2017_gcn} ve GraphSAGE~\cite{hamilton_2017_graphsage} bu ilkenin yaygın iki örneğidir. Komşu bilgisinin yararı ise graftan grafa değişir. Komşuların çoğunlukla farklı sınıflardan geldiği heterofilik graflarda, grafı hiç kullanmayan çok katmanlı algılayıcı (multilayer perceptron, MLP) GCN'e yetişebilir, hatta onu geçebilir~\cite{zhu_2020_beyond,zheng_2022_survey}. Ayar ve değerlendirme düzeni düzeltildiğinde model sıralamaları yeniden değişir~\cite{platonov_2023_critical,luo_2024_classic}. Uygulayıcının sorusu bu yüzden somuttur: bir grafta GNN, graf kullanmayan güçlü bir tabana göre ne kadar kazandırır ve bu kazanç model eğitilmeden kestirilebilir mi?
+
+Homofili ölçüleri bu soruya ucuz bir yanıt vaat eder. Etiket ile yapı arasındaki uyumu graf başına tek bir sayıya indirirler~\cite{zhu_2020_beyond,pei_2020_geomgcn,lim_2021_large}; öznitelik-bilgili türevler hesaba düğüm özniteliklerini de katar~\cite{luan_2023_when,zheng_2024_missing}. Bir ölçünün karar aracı olabilmesi için grafları GNN kazancına göre tutarlı biçimde sıralaması gerekir. Soruyu bu nedenle bir sıralama sorusu olarak kuruyoruz. $P(g)$, $g$ grafında yalnız öznitelikler, yapı ve eğitim etiketleriyle hesaplanan bir ölçü; $\Delta^{*}(g)$ ise doğrulama skoruyla seçilen GNN'in aynı bölünmede graf kullanmayan tabana göre farkı olsun (Bölüm~\ref{sec:yontem-hedef}). Sorduğumuz, $P$ ile $\Delta^{*}$ arasındaki Spearman korelasyonunun graflar üzerinde ne kadar yüksek olduğu ve yeni bir ölçünün bu korelasyonda en güçlü mevcut ölçüden istatistiksel olarak ayırt edilip edilemeyeceğidir.
+
+Literatürün yanıtı üç noktada zayıf kalır. İlk olarak, gerçek graflarda ilişki zayıf ve tutarsızdır: 31 gerçek veri setinde GCN$-$MLP farkı için bildirilen en yüksek Pearson korelasyonu $r=0.36$'dır~\cite{zheng_2024_missing}; diğer GNN$-$MLP farklarında da değerler zayıf kalır. Daha yüksek korelasyonlar ise sentetik graflarda ya da kazanç yerine mutlak doğruluk hedefinde bildirilir~\cite{platonov_2023_characterizing,zheng_2024_missing}. İkinci olarak, ölçülerin çoğu bütün düğüm etiketleriyle hesaplanır; sınıflandırıcı tabanlı ölçünün örneklemi de benchmark bölünmesinden bağımsız çekilir~\cite{luan_2023_when}. Karar kuralına dönüşen böyle bir ölçü test etiketlerini okumuş olur; bu, tekrarlı düğümlerin heterofilik benchmark'larda yarattığı sızıntıya benzer bir değerlendirme kusurudur~\cite{platonov_2023_critical}. Üçüncü olarak, ölçüler korelasyon büyüklüğüne ya da hatalı karar sayısına göre sıralanır~\cite{zheng_2024_missing,luan_2023_when}. Aynı hedefi paylaşan iki korelasyonu karşılaştıran bağımlı korelasyon testleri de, çoklu karşılaştırma düzeltmesi de bu sıralamalarda kullanılmaz. Oysa bölünme şeması gibi protokol seçimleri model sıralamasını değiştirebilir~\cite{shchur_2018_pitfalls} ve açıklanmayan analiz esnekliği yanlış pozitifleri artırır~\cite{nosek_2018_preregistration}.
+
+Bu boşlukları önceden kilitlenmiş bir analiz planı ve sızıntısız bir protokolle ele alıyoruz. Sekiz aileye ayrılan 19 gerçek grafta Platonov vd.'nin protokolü~\cite{platonov_2023_critical} izlenerek GCN, GraphSAGE ve grafı kullanmayan MLP-tipi artık ağ (residual network, ResNet) eğitildi. Ölçülen kazanç graftan grafa değişen ayar kararlarını yansıtmasın diye protokolü bütün graflarda sabit tuttuk~\cite{luo_2024_classic}. On mevcut ölçünün her biri iki modda, bütün etiketlerle ve yalnız eğitim etiketleriyle hesaplandı. Rakiplerden türetilen dört yeni öngörücü (H01--H04), hedefle korelasyonları hesaplanmadan önce analiz planıyla birlikte kilitlendi. Bu düzeni iç ön-kayıt diye adlandırıyoruz: plan yerel ve yalnız ekleme yapılan bir kayıtta SHA-256 özetiyle sabitlendi, üçüncü taraf bir kayıt sunucusunda zaman damgalanmadı. Hedefin protokole duyarlılığını Planetoid'in bölünme şemasını değiştiren ön-kayıtlı bir protokol kartıyla ölçtük. Kararlardan sonra, ön-kayıtlı kararları değiştirmeyen iki betimsel analiz ekledik: olumsuz sonucun çözünürlüğü için saptanabilir en küçük etkiyi (minimum detectable effect, MDE) benzetimle hesapladık, protokol etkisini de aynı şemadaki bölünme gürültüsünü taklit eden bir plaseboyla kıyasladık. Test hedefi önceki aşamalarda görüldüğünden bütün kararlar doğrulama (val) hedefinden verildi (Bölüm~\ref{sec:yontem-onkayit}).
+
+Bildiğimiz kadarıyla bu çalışma, graf düzeyi homofili ölçülerinin GNN kazancını öngörme gücünü, ölçüleri yalnız eğitim etiketleriyle hesaplayarak ve öngörücüleri bağımlı korelasyon testi ile Holm düzeltmesi altında karşılaştırarak, yerel olarak kilitlenmiş bir analiz planıyla sınayan ilk çalışmadır. Ön-kayıt GNN literatüründe yeni değildir~\cite{ness_2026_disentangling}; Holm düzeltmeli testler de GNN benchmark'larında kullanılmıştır~\cite{dacosta_2026_graphnetz}. Katkımız bu bileşenlerin ölçü--kazanç sorusunda bir araya getirilmesidir.
+
+Sonuç olumsuz, ama belirsizdir. Yirmi rakip arasında en yüksek korelasyonu yalnız eğitim etiketleriyle hesaplanan sınıflandırıcı tabanlı ölçü verir ($\rho_{\mathrm{val}}=0.49$) ve bu değerin güven aralığı (GA) bile sıfıra uzanır. Dört ön-kayıtlı öngörücünün hiçbiri bu rakipten ayırt edilemez (Holm düzeltmeli $p$ val ve testte 0.952--1.000); bu, homofili ölçülerinin işe yaramadığı anlamına da gelmez. Plan dışı bir ablasyonda ego ve komşu özniteliklerini birleştiren bir harita yüksek uyum gösterdi, ama seçim düzeltmesinden sonra anlamlı değildir ve uyumu ego bloğunun ölçeğine bağlıdır.
+
+Bu çalışmanın başlıca katkıları şunlardır:
+\begin{itemize}
+  \item Bölünme-eşli GNN kazancını hedef alan; ölçüleri yalnız eğitim etiketleriyle hesaplayan, sızıntıyı etiket permütasyonuyla denetleyen ve öngörücüleri Williams $T_2$, graf-bootstrap ve Holm ile karşılaştıran kilitli bir analiz planı kuruyor, bunu 19 grafta 20 rakip ölçüye ve 4 ön-kayıtlı karta uyguluyoruz.
+  \item Dört kartın rakipten Holm düzeltmesinden sonra ayırt edilemediğini ve sonucun belirsiz kaldığını gösteriyoruz: MDE $n=19$'da $\Delta\rho\approx 0.29$--$0.40$'tır (Holm altında $0.32$--$0.44$; rakiple zayıf ilişkili H02'de \%80 güce ulaşılamaz) ve doğrulama hedefinde $\delta=0.2$ marjıyla bile aşağı kalmama (non-inferiority) gösterilemez.
+  \item Etiket oranının GNN$-$MLP farkına bilinen etkisinin~\cite{tanis_2024_introduction} ölçü--kazanç korelasyonuna uzandığını gösteriyoruz: Planetoid'de bölünme şemasını değiştirmek hedefi \%49--75 küçültür ve 20 ölçünün 8'inde hedefle korelasyonu ön-kayıtlı $0.10$ eşiğinden fazla oynatır; karar sonrası betimsel plaseboda bu sayı gürültü tabanını aşar ($P=0.039$), öndeki adayın farkındaki düşüş aşmaz.
+  \item Plan dışı $[X\|AX]$ haritasının uyumunu ($\rho_{\mathrm{val}}=0.86$) keşif olarak raporluyoruz: seçim düzeltmeli $p$ 0.056--0.355'tir, uyum taranan ızgarada ego ölçeği $\lambda=1$'de en yüksektir ($\lambda=3$'te $0.44$), ego bloğunu dereceyle ağırlıklandıran H02 büyük-ölçek tarafına düşer; doğrulama için $\lambda$'sı sabit tek bir ön-kayıtlı test öneriyoruz.
+\end{itemize}
+
+Makalenin geri kalanı şöyle düzenlenmiştir. Bölüm~\ref{sec:ilgili} ilgili çalışmaları özetler; Bölüm~\ref{sec:yontem} hedefi, ölçüleri, kartları ve istatistiksel çerçeveyi, Bölüm~\ref{sec:deney} grafları ve eğitim düzenini tanımlar. Bölüm~\ref{sec:replikasyon} taban modellerin ve rakip ölçülerin yayımlanmış sonuçlarla uyumunu sınar, Bölüm~\ref{sec:bulgular} sonuçları raporlar. Bölüm~\ref{sec:basarisiz} başarısız kartların mekanizmalarını inceler, Bölüm~\ref{sec:kayit} deney sürecini ve bütçeyi kaydeder. Bölüm~\ref{sec:tartisma} bulguları tartışır, Bölüm~\ref{sec:sinirliliklar} çıkarımın sınırlarını toplar ve Bölüm~\ref{sec:sonuc} doğrulama çalışmasının tasarımıyla kapanır; komutlar ve kilit özetleri Ek~\ref{sec:ek-tekrar}'dadır.
+
+\section{İlgili Çalışmalar}\label{sec:ilgili}
+
+\subsection{Homofili ölçüleri}\label{sec:ilgili-olculer}
+
+Homofili ölçüleri etiket ile yapı arasındaki uyumu farklı düzeylerde özetler; heterofili altında önerilen ölçü ve mimarilerin kapsamlı bir dökümü Zheng vd.'nin derlemesindedir~\cite{zheng_2022_survey}. Kenar homofilisi (edge homophily, $h_{\mathrm{edge}}$) aynı sınıftan iki düğümü bağlayan kenarların oranıdır~\cite{zhu_2020_beyond}. Düğüm homofilisi ($h_{\mathrm{node}}$) bu oranı her düğümde hesaplayıp ortalar~\cite{pei_2020_geomgcn}; sınıf homofilisi ($h_{\mathrm{class}}$) her sınıfta homofilinin sınıf payını aşan kısmını toplar ve ilk iki ölçünün sınıf sayısına ve dengesine duyarlılığını hafifletir~\cite{lim_2021_large}. Aynı amaçla, assortatiflik katsayısının sınıf etiketli biçimi olan düzeltilmiş homofili ($h_{\mathrm{adj}}$) ile komşu etiketinin düğüm etiketi hakkında taşıdığı bilgiyi ölçen etiket bilgilendiriciliği (label informativeness, LI) önerilmiştir~\cite{platonov_2023_characterizing}. Yedi arzu edilen özelliğin tümünü yalnız yansız homofili ($h_{\mathrm{unb}}$) sağlar; yazarları ölçünün GNN başarısını öngördüğünü ileri sürmez~\cite{mironov_2025_revisiting}.
+
+İkinci aile öznitelikleri de hesaba katar: toplama homofilisi ($h_{\mathrm{agg}}$)~\cite{luan_2022_revisiting}, sınıflandırıcı tabanlı performans metriği (classifier-based performance metric, CPM)~\cite{luan_2023_when} ve Tri-Hom~\cite{zheng_2024_missing}. CPM, çekirdek regresyonu (KR) ya da Gauss naif Bayes (GNB) sınıflandırıcısını (sırasıyla CPM-KR ve CPM-GNB) ham öznitelikler $X$ ve komşu-toplanmış öznitelikler üzerinde ayrı ayrı eğitip karşılaştırır. Makale komşu haritasını öz-döngülü ve satır-normalize biçimde tanımlar~\cite{luan_2023_when}; biz izlediğimiz resmî kod\footnote{\url{https://github.com/SitaoLuan/When-Do-GNNs-Help}, commit \texttt{399b09a}.} gibi normalize edilmemiş komşuluk $A$ ile $AX$ kullanırız. Graf düzeyindeki tek bir sayının sınırları da gösterilmiştir: homofili GNN başarısı için zorunlu değildir, çünkü sınıflar arası komşuluk dağılımları ayırt ediciyse heterofilik graflarda da GCN iyi çalışabilir~\cite{ma_2022_homophily}; graf düzeyi ortalama ise yerel homofilisi farklı düğüm grupları arasındaki büyük performans farklarını gizler~\cite{mao_2023_demystifying,loveland_2024_performance}. Bu ölçülerin çoğu tüm düğüm etiketlerini kullanır, CPM'in örneklemi de benchmark bölünmesinden bağımsız seçilir~\cite{luan_2023_when}; bu yüzden her ölçüyü ayrıca yalnız eğitim etiketleriyle hesaplıyoruz.
+
+\subsection{Ölçü ile performans arasındaki ilişki}\label{sec:ilgili-iliski}
+
+Bildirilen ilişkinin büyüklüğü hedef değişkene ve verinin türüne bağlıdır. Platonov vd.~\cite{platonov_2023_characterizing} stokastik blok modeli graflarında LI ile mutlak doğruluk arasında $0.76$--$0.93$ Spearman korelasyonu bulur, gerçek graflar için sayısal korelasyon vermez. Zheng vd.~\cite{zheng_2024_missing} 31 gerçek veri setinde mutlak doğruluk hedefinde, incelediği üç GNN için Tri-Hom ile $0.62$--$0.67$ Pearson korelasyonu raporlar. Hedef GNN ile MLP arasındaki fark olunca tablo değişir: GCN$-$MLP farkında en yüksek değer CPM-KR'nin $r = 0.36$'sıdır ($p = 0.048$, çoklu karşılaştırma düzeltmesi olmadan), CPM-KR üç fark hedefinde en iyi ortalama sırayı alır, $h_{\mathrm{adj}}$ ve LI ise $0.15$'in altında kalır. Tri-Hom'u ve bileşeni yapısal homofiliyi ($h_S$) bu yüzden rakip kümesine almadık. Tri-Hom mutlak performans öngörücüsü olarak türetilmiştir ve fark hedefinde CPM-KR'nin gerisinde kalır; $h_S$ ise fark hedeflerindeki en yüksek korelasyonunu bu çalışmanın model kümesinde bulunmayan graf dikkat ağının (graph attention network, GAT) farkıyla verir~\cite{zheng_2024_missing}.
+
+Luan vd.~\cite{luan_2023_when} soruyu ikili bir karar olarak kurar ve ölçüleri hatalı karar sayısıyla kıyaslar. Aynı grup ölçüleri sentetik üreteçlerde nicel olarak da karşılaştırır ve heterofilik benchmark'ları zararlı (malignant), zararsız (benign) ve belirsiz (ambiguous) diye ayırır~\cite{luan_2024_revealing}. Daha genel bir eleştiri, yaygın yedi homofilik benchmark'ın beşinde iyi ayarlanmış bir MLP karşısında graf yapısının az fayda sağladığını, yani bu setlerin yapıdan çok öznitelikleri sınadığını ileri sürer~\cite{katsman_2024_revisiting}. İncelediğimiz çalışmaların hiçbiri iki ölçünün korelasyonunu, ortak hedeften doğan bağımlılığı hesaba katan bir testle karşılaştırmaz. Biz öngörücüleri sabit protokolle elde edilmiş, bölünme-eşli sürekli bir hedef üzerinde ve bağımlı korelasyon testiyle karşılaştırıyoruz.
+
+\subsection{Değerlendirme protokolü ve tekrarlanabilirlik}\label{sec:ilgili-protokol}
+
+Aynı veri setinin farklı bölünmeleri model sıralamasını değiştirebilir~\cite{shchur_2018_pitfalls}; Planetoid'in sınıf başına sabit etiketli genel bölünmesi~\cite{kipf_2017_gcn} ile Geom-GCN'in yüzdelik rastgele bölünmeleri~\cite{pei_2020_geomgcn} bu yüzden doğrudan karşılaştırılamaz. Etiket oranı da farkı belirler: GNN'in MLP'ye üstünlüğü az etiketli homofilik graflarda en büyüktür ve etiket oranı arttıkça daralır~\cite{tanis_2024_introduction}. Ayar tercihleri de GNN$-$MLP farkını oynatır: roman-empire'da GCN için daha önce bildirilen $73.69$ doğruluk, yeniden ayarla $91.27$'ye çıkar~\cite{luo_2024_classic}. Chameleon ve squirrel'deki tekrarlı düğümler eğitim--test sızıntısı yaratır; sızıntı giderildiğinde ResNet+adj'in chameleon doğruluğu $71.07$'den $38.67$'ye düşer~\cite{platonov_2023_critical}. Heterofilik graf öğrenmenin yeniden değerlendirilmesi de yetersiz hiperparametre ayarının ve ayırt edici olmayan veri setlerinin ilerleme iddialarını yanıltabildiğini gösterir~\cite{luan_2024_revealing}. Bu uyarıların hepsi model sıralaması düzeyindedir. Çalışmamız bölünme duyarlılığını ölçü--kazanç korelasyonu düzeyinde sınar, tüm etiketlerle hesaplanan ölçüyü bir sızıntı kaynağı sayar ve sızıntının yokluğunu etiket permütasyon testiyle denetler.
+
+\subsection{Ön-kayıt ve çoklu karşılaştırma}\label{sec:ilgili-onkayit}
+
+Ön-kayıt doğrulayıcı analizi keşif analizinden ayırır; önceden ilan edilmiş tek bir hipotez bile veriye bağlı analiz seçimleriyle (çatallanan yollar) örtük bir çoklu karşılaştırmaya dönüşüp yanlış pozitifleri artırabilir~\cite{nosek_2018_preregistration}. GNN alanında iki yakın ön-baskı var. Ness vd.~\cite{ness_2026_disentangling}, homofili ile nadirliğin (rarity) GNN hatalarına katkısını Open Science Framework (OSF) üzerinde ön-kayıtlı bir tasarımla, beş veri seti ile altı GNN ve bir MLP tabanında düğüm düzeyinde ayrıştırır; yerel homofiliyi tüm etiketlerle hesaplar ve çoklu karşılaştırma düzeltmesi uygulamaz. GraphNetz~\cite{dacosta_2026_graphnetz} model--model farklarını önceden sabitlenmiş bir planla, eşleştirilmiş testler ve Holm--Bonferroni düzeltmesiyle sınar, harici bir kayıt belirtmez. Ortak değişkeni paylaşan bağımlı korelasyonlar için Williams testi ve aile-bazlı hata oranını denetleyen Holm prosedürü klasik araçlardır; farkımız bunları kilitli bir planda ölçü--kazanç sorusuna birlikte uygulamaktır (Bölüm~\ref{sec:giris}).
+
+\subsection{Ego ve komşu temsillerinin ayrılması}\label{sec:ilgili-ego}
+
+Düğümün kendi temsilini komşularınınkinden ayrı tutmak mimari tarafta yerleşik bir fikirdir. GraphSAGE düğüm temsilini komşulardan derlenen temsille toplamak yerine birleştirir (CONCAT)~\cite{hamilton_2017_graphsage}. H2GCN bu ego--komşu ayrımını heterofili için temel tasarım ilkesi yapar~\cite{zhu_2020_beyond}; Platonov vd.~\cite{platonov_2023_critical} ayrık (-sep) varyantlarını aynı ilkeyle kurar, LINKX ise yapıyı ve öznitelikleri ayrı ağlarla gömüp birleştirir~\cite{lim_2021_large}. Ölçü tarafında CPM $X$ ile $AX$'i ayrı ayrı değerlendirir; ego--komşu birleştirmesini bir homofili ölçüsünün öznitelik haritasına koyan bir çalışmaya taradığımız literatürde rastlamadık. Keşif ablasyonumuz bu ilkeyi ham komşu toplamı $AX$ ile CPM'e aktarır (Bölüm~\ref{sec:yontem-aileK}).
+
+\section{Yöntem}\label{sec:yontem}
+
+Soru graflar arası bir sıralama sorusu olduğundan (Bölüm~\ref{sec:giris}) analiz birimi graftır: $\mathcal{G}$ incelenen $|\mathcal{G}|=19$ grafı, $g\in\mathcal{G}$ bunlardan birini gösterir. Her grafta $A$ simetrik (yönsüz), öz-döngüleri çıkarılmış ve normalize edilmemiş komşuluk matrisi, $D$ derece matrisi, $X$ düğüm öznitelik matrisi, $y_v\in\{1,\dots,C\}$ düğüm etiketi ve $C$ sınıf sayısıdır. Bir $s$ bölünmesi (split) düğümleri eğitim, doğrulama ve test kümelerine ayırır: $\mathcal{T}_s$, $\mathcal{V}_s$, $\mathcal{U}_s$. $G[\mathcal{T}_s]$, yalnız eğitim düğümlerinden ve aralarındaki kenarlardan oluşan altgraftır.
+
+Çalışma dört aşamada ilerledi. K3'te sabit protokolle eğitilen modellerden hedef değişken ve rakip ölçüler üretildi; K3.5'te hedef ile rakip ölçüler arasındaki ilişki betimsel bir hata analiziyle incelendi. Bu analizden türetilen hipotezler, bağlayıcı bir analiz planıyla birlikte ve hiçbir hipotez öngörücüsü hesaplanmadan kilitlendi. K4'te doğrulayıcı kararlar yalnız doğrulama hedefiyle verildi, K5'te ise test hedefi bir kez hesaplandı. Her hipotez koşumdan önce yazılan ve sonradan değiştirilmeyen bir kartla kaydedildi: formül, yön, beklenen etki aralığı ve öldürme kuralı. Sınamalar üç aileye ayrılır: ön-kayıtlı doğrulayıcı kartlar (Aile-D: H01--H04), protokol kartı (Aile-P: H05) ve karar üretmeyen keşif ablasyonları (Aile-K). Kanıt bu yüzden iki türdür. Ön-kayıtlı karar kanıtı yalnız Aile-D ve Aile-P kartlarının önceden kaydedilmiş ölçütlerinden gelir. K3.5 hata analizi ve kararlardan sonra eklenen bütün denetimler (plasebo, MDE, ölçek taraması, dört hücreli ayrıştırma) ise karar sonrası betimsel destektir: hiçbir ön-kayıtlı kararı değiştirmez ve metinde bu etiketle anılır. Modeller, graflar ve eğitim ayrıntıları deney düzeneğinde verilir (Bölüm~\ref{sec:deney}).
+
+\subsection{Hedef değişken: bölünme-eşli GNN kazancı}\label{sec:yontem-hedef}
+
+$a_{\kappa}(m,g,s)$, $m$ modelinin $g$ grafının $s$ bölünmesinde $\kappa\in\{\mathrm{val},\mathrm{test}\}$ kümesindeki skorudur. Skor yüzde puandır; grafın benchmark metriğine göre doğruluk ya da alıcı işletim karakteristiği eğrisi altındaki alandır (receiver operating characteristic area under the curve, ROC AUC). Taban, Platonov vd.'nin graf kullanmayan, artık bağlantılı ileri beslemeli ağı ResNet'tir~\cite{platonov_2023_critical}. GNN adayları GCN~\cite{kipf_2017_gcn} ve GraphSAGE'dir (SAGE)~\cite{hamilton_2017_graphsage}: $\mathcal{M}=\{\mathrm{GCN},\mathrm{SAGE}\}$. Bölünme-eşli fark aynı bölünmede ve aynı kümede alınır:
+\begin{equation}\label{eq:delta-split}
+\Delta_{m,\kappa}(g,s) = a_{\kappa}(m,g,s) - a_{\kappa}(\mathrm{ResNet},g,s), \qquad m\in\mathcal{M}.
+\end{equation}
+Eşleme, bölünmeye özgü kolaylığın ya da zorluğun iki modele birlikte yansımasını ve farktan düşmesini sağlar. GNN her graf için yalnız doğrulama skoruyla seçilir ve hedef bu seçimle tanımlanır:
+\begin{equation}\label{eq:mstar}
+m^{*}(g) = \operatorname*{arg\,max}_{m\in\mathcal{M}} \frac{1}{|S_g|}\sum_{s\in S_g} a_{\mathrm{val}}(m,g,s),
+\end{equation}
+\begin{equation}\label{eq:dstar}
+\Delta^{*}{}_{\kappa}(g) = \frac{1}{|S_g|}\sum_{s\in S_g} \Delta_{m^{*}(g),\kappa}(g,s).
+\end{equation}
+$S_g$ koşulan bölünmelerin kümesidir: roman-empire ve minesweeper için $\{0,\dots,9\}$, diğer 17 graf için $\{0,\dots,4\}$. Hedefe K3'ün 315 koşumu girer.
+$m^{*}$ K3.5'te sabitlendi ve doğrulayıcı analiz boyunca değiştirilmedi.
+
+Birincil hedef $\Delta^{*}{}_{\mathrm{val}}$'dir ve bütün Aile-D kararları onunla verilir; $\Delta^{*}{}_{\mathrm{test}}$ yalnız K5'te kullanılan ikinci hedeftir. $m^{*}$ iki modelin doğrulama ortalamalarının büyüğü olduğu için $\Delta^{*}{}_{\mathrm{val}}$ hafif iyimserdir. Bu yanlılık bütün öngörücülere aynı hedef üzerinden yansır; ama iyimserlik GCN ile SAGE'in doğrulama ortalamalarının yakın olduğu graflarda daha büyük olduğundan sıralamayı bir miktar oynatabilir ve bu etki ayrıca ölçülmedi. Üç ikincil hedef yalnız betimsel olarak raporlanır: $\Delta_{\mathrm{GCN},\mathrm{val}}$, $\Delta_{\mathrm{SAGE},\mathrm{val}}$ ve ResNet'in kalan payına bölünmüş fark, yani $\Delta_{m^{*}(g),\mathrm{val}}(g,s)/\bigl(100-a_{\mathrm{val}}(\mathrm{ResNet},g,s)\bigr)$ oranının $S_g$ üzerindeki ortalaması. Hiçbir kart birincil hedefi sonradan bunlardan birine çeviremez; bu kural hedef değiştirerek anlamlılık aramayı önler. Doğruluk ve ROC AUC grafları birincil hedefte aynı puan ölçeğinde karışır; yalnız-doğruluk altkümesi ön-kayıtlı duyarlılık analizlerinin arasındadır (Tablo~\ref{tab:t9-ikincil}).
+
+\subsection{Rakip ölçüler ve sızıntı yasağı}\label{sec:yontem-olculer}
+
+Bölünme $s$ için hesaplanan bir öngörücü $P_s(g)$ yalnız bütün düğümlerin öznitelikleri $X$'i, yapı $A$'yı, $\mathcal{T}_s$'deki düğümlerin etiketlerini, $C$'yi ve metrik türünü okuyabilir. Test etiketleri gibi doğrulama etiketleri de yasaktır, çünkü birincil hedef doğrulama kümesinde ölçülür. Model skorları ve koşum çıktıları da okunamaz: ResNet skoru $\Delta$'nın içinde eksi işaretle bulunduğundan, onu kullanan bir öngörücü hedefle mekanik bir korelasyon üretir. Graf düzeyindeki değer, sonlu bölünme değerlerinin ortalamasıdır: $P(g)=\operatorname{ort}\{P_s(g): s\in S_g,\ P_s(g)\ \text{sonlu}\}$. Dejenere değerler (ör. az etiketli bir grafta neredeyse kenarsız $G[\mathcal{T}_s]$) ayıklanmaz ve sonradan graf çıkarmak yasaktır; bu değerlerin etkisi aile-dışarıda-bırakma analiziyle görünür kılınır (Bölüm~\ref{sec:yontem-istatistik}).
+
+Rakip kümesi $\mathcal{R}$, graf düzeyinde tek bir skaler veren ve yalnız eğitim etiketleriyle de hesaplanabilen on yayımlanmış ölçüden oluşur: $h_{\mathrm{edge}}$~\cite{zhu_2020_beyond}, izole düğümleri ortalamaya katmayan $h_{\mathrm{node}}$~\cite{pei_2020_geomgcn}, $h_{\mathrm{class}}$~\cite{lim_2021_large}, $h_{\mathrm{adj}}$, $\mathrm{LI}_{\mathrm{edge}}$, $\mathrm{LI}_{\mathrm{node}}$~\cite{platonov_2023_characterizing}, $h_{\mathrm{unb}}$~\cite{mironov_2025_revisiting}, $h_{\mathrm{agg}}$~\cite{luan_2022_revisiting}, CPM-KR ($h_{\mathrm{KR}}$) ve CPM-GNB ($h_{\mathrm{GNB}}$)~\cite{luan_2023_when}. Tanımlar ve Tri-Hom ile $h_S$'nin dışarıda kalma gerekçesi İlgili Çalışmalar'dadır (Bölüm~\ref{sec:ilgili-olculer}, Bölüm~\ref{sec:ilgili-iliski}). Her ölçü iki modda hesaplanır ve böylece $|\mathcal{R}|=20$ olur. Tam mod literatürdeki kullanımı izler ve bütün etiketleri okur; test etiketlerini içerdiği için sızıntı kuralına uymaz ve yalnız literatürle köprü kurmak için raporlanır. Eğitim modunda (tablolarda \emph{train}) yedi etiket--yapı ölçüsü $G[\mathcal{T}_s]$ üzerinde hesaplanır. $h_{\mathrm{agg}}$ ile CPM ise bütün grafın yapısını ve özniteliklerini kullanır, etiket olarak yalnız $\mathcal{T}_s$'yi görür.
+
+CPM, etiketi kullanılabilir aday küme $\mathcal{K}$ (tam modda bütün düğümler, eğitim modunda $\mathcal{T}_s$) üzerinde $R=100$ tekrarla hesaplanır. Her $r$ tekrarında $\mathcal{K}$'den en çok 500 düğümlük sınıf-dengeli bir alt örnek çekilir ve bu örnek sınıf-tabakalı olarak \%60 eğitim ve \%40 değerlendirme diye ikiye ayrılır. Aynı sınıflandırıcı bir kez ham öznitelikler $X$, bir kez graf-farkında harita $\phi(X)$ üzerinde eğitilir; değerlendirme doğrulukları $a_X(r)$ ve $a_{\phi}(r)$'dir. Rakip CPM'de $\phi(X)=AX$'tir: uygulamamız resmî kodun akışını (Bölüm~\ref{sec:ilgili-olculer}) izler ve komşu toplamını normalize edilmemiş $A$ ile alır. Resmî kodun komşuluğu da simetriktir; tek fark, ham dosyalardaki öz-döngüleri bizim çıkarmamızdır ve resmî kodda bu düğümlerin $AX$ satırı kendi özniteliklerini de içerir (etkilenen düğüm sayıları ve tam-mod değerlerin yayımlanmış değerlerle karşılaştırması: Bölüm~\ref{sec:replikasyon}). KR, tek katmanlı arc-cosine sinir ağı Gauss süreci (neural network Gaussian process, NNGP) çekirdeğiyle, NumPy sözde-tersine dayanan çekirdek regresyonudur; GNB için scikit-learn sınıflandırıcısı kullanılır. Bu çalışmadaki bütün CPM skorlarının tek tanımı, iki doğruluk dizisini karşılaştıran Welch $t$-testinin (SciPy) çift yönlü $p$ değerinin yöne göre katlanmış biçimidir:
+\begin{equation}\label{eq:cpm}
+h = \begin{cases}
+1 - p/2, & \text{eğer } \frac{1}{R}\sum_{r=1}^{R}\mathds{1}\bigl[a_{\phi}(r) > a_X(r)\bigr] > 1/2,\\[2pt]
+p/2, & \text{aksi hâlde}.
+\end{cases}
+\end{equation}
+Büyük $h$, graf-farkında haritanın ham özniteliklerden daha iyi sınıflandırdığını söyler. Çoğunluk yönü ortalama doğruluk farkının işaretiyle aynı olduğunda $h$, Luan vd.'nin~\cite{luan_2023_when} kullandığı tek yönlü testin $p$ değerine ($H_0$: $\bar a_{\phi}\ge\bar a_X$) eşittir; Tablo~\ref{tab:t10-olcu-replikasyon}'teki ölçek budur. Eğitim modunda $s$ bölünmesi için KR'nin rastgelelik tohumu $1000(s+1)$, GNB'ninki bunun bir fazlasıdır. Sözde-tersin kötü koşulluluğu nedeniyle iş parçacığı sayısı sabitlendi (Bölüm~\ref{sec:deney}).
+
+Doğrulayıcı karşılaştırmanın rakibi ön-kayıtta sabitlendi: eğitim-modu CPM-KR. Bu ölçüyü $z(g)=h^{\mathrm{train}}{}_{\mathrm{KR}}(g)$ ile gösteriyoruz. Seçim gerekçesi, sızıntı kuralına uyan ölçüler arasında K3.5'te hem doğrulama hem test hedefinde en yüksek Spearman korelasyonunu vermesidir; dolayısıyla rakibin kimliği test hedefi görülerek belirlenmiştir (Bölüm~\ref{sec:yontem-onkayit}). Kimlik sonradan değiştirilmez. Yalnız raporlama için iki ikincil karşılaştırma vardır: tam-mod CPM-GNB ve her bootstrap örneğinde $\mathcal{R}$'nin 20 ölçüsünden en yükseğini alan R-maks. R-maks rakibi her örnekte en elverişli ölçüyle değiştirdiği için en sıkı karşılaştırmadır.
+
+\subsection{Ön-kayıtlı türevler (Aile-D)}\label{sec:yontem-aileD}
+
+Dört kart, rakip kümesindeki bir ebeveyn ölçüden yalnız bir bileşeni değiştirerek yeni bir öngörücü tanımlar. Kartlar hedefi görülmüş aynı 19 graftan türetildiği için üç kısıt kondu: formül serbest parametre içermez, yön önceden ``artan'' (büyük değer, büyük GNN kazancı) olarak kaydedilir ve işaret ters çıkarsa mutlak değer alınmaz. Bu türevler önerilen bir yöntem değil, sınanan hipotezlerdir; sonuçları ve başarısızlık mekanizmaları ayrı bir bölümde incelenir (Bölüm~\ref{sec:basarisiz}). Aşağıda $\bar a_{\phi}$, $a_{\phi}(r)$ doğruluklarının CPM'in $R$ tekrarı üzerindeki ortalamasıdır.
+
+\emph{H01 (sürekli CPM-KR kazancı).} Ebeveyn eğitim-modu CPM-KR'dır. Değişen tek şey çıktıdır: katlanmış $p$ değeri yerine aynı alt örneklerdeki ortalama doğruluk farkı,
+\begin{equation}\label{eq:h01}
+\mathrm{H01}_s = 100\,\bigl(\bar a_{AX} - \bar a_{X}\bigr).
+\end{equation}
+Gerekçe: $p$ tabanlı skor 0'a ya da 1'e doyar ve sıralamada bağlar üretir; doğruluk farkı süreklidir.
+
+\emph{H02 (ego--komşu ayrık CPM).} Ebeveyn H01'dir; değişen tek şey öznitelik haritasıdır:
+\begin{equation}\label{eq:h02}
+\phi(X) = \bigl[\,X \,\|\, D^{-1}AX\,\bigr], \qquad \mathrm{H02}_s = 100\,\bigl(\bar a_{\phi} - \bar a_{X}\bigr).
+\end{equation}
+Burada $\|$ sütun yönünde birleştirmedir; izole bir düğümün komşu bloğu sıfırdır. Harita SAGE'in ego ve ortalama-komşu girdisidir~\cite{hamilton_2017_graphsage}. $AX$ düğümün kendi özniteliğini toplamın içinde eritir; kart, ego--komşu ayrımının heterofilideki yararının~\cite{zhu_2020_beyond,platonov_2023_critical} ölçüye de taşınıp taşınmadığını sınar. Birleştirme ve $D^{-1}$ normalizasyonu tek karar olarak kaydedildi; iki bileşen Aile-K'da ayrılır.
+
+\emph{H03 (kalan-pay ağırlıklı düzeltilmiş homofili).} Ebeveyn eğitim-modu $h_{\mathrm{adj}}$'dır:
+\begin{equation}\label{eq:h03}
+\mathrm{H03}_s = h^{\mathrm{train}}{}_{\mathrm{adj},s}\,\bigl(1-\hat a_{\mathrm{norm},s}\bigr), \qquad
+\hat a_{\mathrm{norm},s} = \min\Bigl\{1,\ \max\Bigl\{0,\ \frac{\bar a_X - 1/C}{1-1/C}\Bigr\}\Bigr\}.
+\end{equation}
+$\bar a_X$, yalnız öznitelik kullanan KR'nin CPM iç bölmesindeki ortalama doğruluğudur ve yalnız eğitim etiketleriyle hesaplanır. Alt örnek sınıf-dengeli olduğu için şans düzeyi $1/C$'dir. Gerekçe: GNN kazancı, özniteliklerin tek başına çözemediği pay ile grafın bu payı kapatma gücünün birleşimi olarak düşünülebilir; etiket homofilisi yalnız ikincisini görür. ResNet skoru bu yüzden çarpana girmez; yerine eğitim etiketli iç doğrulama kullanılır.
+
+\emph{H04 (çoğunluk-homofilik düğüm oranı).} Ebeveyn eğitim-modu $h_{\mathrm{node}}$'dur. $h_v$, $v$'nin $G[\mathcal{T}_s]$'deki komşuları arasında aynı etiketlilerin oranı, $d_{\mathcal{T}_s}(v)$ ise bu altgraftaki derecesidir:
+\begin{equation}\label{eq:h04}
+\mathrm{H04}_s = \frac{\bigl|\{v\in\mathcal{T}_s : d_{\mathcal{T}_s}(v)\ge 1,\ h_v > 1/2\}\bigr|}{\bigl|\{v\in\mathcal{T}_s : d_{\mathcal{T}_s}(v)\ge 1\}\bigr|}.
+\end{equation}
+Ebeveyn $h_v$'lerin ortalamasını alırken H04 yalnız graf düzeyine indirgeme biçimini değiştirir. Eşik çoğunluk kuralından gelir ve ayarlanmaz. Kart, homofilik graflarda toplayıcı GNN'lerin komşu çoğunluğu kendi sınıfında olan düğümlerde kazandığı gözlemine dayanır~\cite{mao_2023_demystifying}; yüksek yerel homofilinin tek başına yüksek başarı getirmediği de gösterilmiştir~\cite{loveland_2024_performance}.
+
+\subsection{Protokol kartı (Aile-P)}\label{sec:yontem-aileP}
+
+H05, hedefin ve ölçü sıralamasının bölünme protokolüne duyarlı olup olmadığını sınar. Değişen tek şey Planetoid ailesindeki üç grafın bölünme şemasıdır: sınıf başına 20 eğitim, 500 doğrulama ve 1000 test düğümlü rastgele bölünme (random20) yerine sınıf-tabakalı \%60/20/20 bölünme, tohumlar 0--4. Model, katman sayısı, adım sayısı, öğrenme oranı, model tohumu ve en iyi doğrulama adımının seçimi aynıdır. Üç graf, üç model ve beş bölünme yeniden eğitildi; eğitim-modu ölçüler yeni bölünmelerde yeniden hesaplandı. Birincil hedef tablosu değişmez, H05'in çıktısı ayrı bir tablodur ve yalnız doğrulama kümesini kullanır. Kartın gerekçesi, random20'nin eğitim kümesini sınıf başına 20 düğümle sınırlayan az etiketli bir rejim olmasıdır (graflar arası etiket oranları: Tablo~\ref{tab:t2-graflar}). Etiketi az olan ResNet'in açığını GNN etiketsiz komşu özniteliklerini yayarak kapatabilir; bu durumda ölçülen kazanç grafın yapısından çok etiket kıtlığını yansıtır.
+
+Ön-kayıtlı çıktılar üçtür: (i) her Planetoid grafında $\Delta\Delta^{*}=\Delta^{*}{}_{\mathrm{val}}(\text{\%60/20/20})-\Delta^{*}{}_{\mathrm{val}}(\text{random20})$, bölünmeler üzerinden eşleştirilmiş ortalama ve \%95 $t$ GA'sıyla; eşleştirme tohum indeksiyle yapılır, çünkü iki şemada aynı indeksin model tohumu ortaktır. (ii) $\mathcal{R}$'deki 20 ölçünün $\rho(\cdot,\Delta^{*}{}_{\mathrm{val}})$ değişimi; (iii) en iyi rakibin kimliği. Karar etiketi BULGU'dur, ancak ve ancak en az bir grafta $|\Delta\Delta^{*}|$ bölünmeler arası standart sapmanın (iki protokolün büyüğü) iki katını aşıp GA 0'ı dışlıyorsa, ya da herhangi bir rakip ölçüde $|\Delta\rho_{\mathrm{val}}|\ge 0.10$ ise, ya da en iyi rakibin kimliği değişiyorsa. Aksi hâlde etiket BULGU-YOK'tur; mekanik hata ya da beklenti ihlali İPTAL üretir. Aile-P betimseldir ve çoklu karşılaştırma düzeltmesi içermez. Aile-D kartları da yeni hedef tablosunda yeniden hesaplanır, ama kararları değişmez.
+
+Aynı şemada yalnız bölünme örneklemi değiştiğinde de $\rho$ oynar; ölçü sıralamasındaki değişimi yorumlamak için bu yüzden bir gürültü tabanı gerekir. Tabanı, kararlardan sonra eklenen ve grafik işlem birimi (GPU) koşumu gerektirmeyen bir plaseboyla ölçtük. Plasebo H05'in yapısını taklit eder: yalnız Planetoid'in üç grafı değişir ve her grafta random20'nin beş bölünmesinden üçü kalan ikisiyle karşılaştırılır. $10^3$ kombinasyonun tümünde hedef, $m^{*}$ ve eğitim-modu ölçüler alt kümelerden yeniden hesaplanır. Daha az bölünmeye dayandığı için bu farkın gürültüsü H05'in beşe beş karşılaştırmasınınkinden büyüktür, yani test muhafazakârdır. H05'in gözlenen değerleri (eşiği aşan ölçü sayısı, en büyük ve medyan $|\Delta\rho|$, H02'nin rakibe farkındaki değişim) bu dağılımın kuyruğuyla karşılaştırılır.
+
+\subsection{Keşif ablasyonları (Aile-K)}\label{sec:yontem-aileK}
+
+H02'nin kartı, ayrılması gereken iki bileşen için ablasyon planını H02 değerleri hesaplanmadan önce yazdı: (i) yalnız birleştirme, $\phi(X)=[X\,\|\,AX]$, ve (ii) yalnız normalizasyon, $\phi(X)=D^{-1}AX$. İkisi de H02'den tek bir farkla ayrılır ve CPM akışı (alt örnekleme, iç bölme, tohumlar) birebir aynıdır. Formüller önceden yazılmış olsa da bu öngörücülerin koşulması ve öne çıkarılması H02'nin sonucu görüldükten sonra kararlaştırıldı. Bu yüzden Aile-K karar üretmez, Aile-D'nin Holm ailesine girmez ve hiçbir doğrulayıcı iddiaya kanıt olmaz. H03'ün çarpanı $(1-\hat a_{\mathrm{norm}})$ da tek başına aynı statüde raporlanır. (i) önceden yayılmış öznitelik kullanan mimarilerdeki normalize komşuluk yerine ham komşu toplamını kullanır.
+
+(i), ego bloğunun ölçeği $\lambda$ olan $\phi_{\lambda}(X)=[\lambda X\,\|\,AX]$ ailesinin ham ölçekteki ($\lambda=1$) üyesidir; $\lambda=0$'da ego bloğu sıfırlanır ve harita H01'in $AX$'ine denk düşer. Ego ölçeğini, anlamlılık düzeyi $\alpha$ ile karışmasın diye $\lambda$ ile gösteriyoruz (Şekil~\ref{fig:f8-alfa}). Kart (i)'yi $\lambda=1$ ile tanımladı, ölçek veriden seçilmedi. Kararlardan sonra (i)'nin ölçeğe duyarlılığı, komşu noktaları yaklaşık üç kat aralıklı $\lambda\in\{0, 0.1, 0.3, 1, 3, 10\}$ ızgarasıyla ve her düğümde $x_v/\lVert x_v\rVert$ ile $(AX)_v/\lVert (AX)_v\rVert$'yi birleştiren blok-birim haritasıyla incelendi. Bu tarama aynı 19 grafta yapıldığı için yeni bir aday üretmez, yalnız (i)'nin kırılganlığını ölçer.
+
+İki bileşenin etkileşimi, KR çekirdeğinin bir özelliğinden beklenebilir. Arc-cos çekirdeği pozitif homojendir: $a,b>0$ için $k(af, bg)=ab\,k(f,g)$. Aynı özellik ölçek taramasının büyük-$\lambda$ ucunu belirler: $\lambda\to\infty$'da $[\lambda X\|AX]$ çekirdeği $\lambda^{2}K_X$'e yakınsar, tahminler yalnız $X$ kullanan sınıflandırıcınınkilere yaklaşır ve $100(\bar a_{\phi}-\bar a_X)$ bütün graflarda sıfıra gider. Taramanın bu ucundaki uyum kaybı kısmen yapısaldır ve kırılganlığın kanıtı sayılmaz. Tek bloklu bir haritanın satırları $c_v>0$ ile ölçeklenirse ($S=\operatorname{diag}(c)$) çekirdek $SKS$ olur. $\mathcal{T}^{\mathrm{in}}$ CPM'in iç eğitim düğümlerini, $Y$ onların tek-sıcak etiket matrisini, $K_{\mathrm{in}}$ de bu düğümler arasındaki çekirdek matrisini göstersin. $K_{\mathrm{in}}$ tersinir olduğunda bir değerlendirme düğümü $t$'nin sınıf skorları
+\begin{equation}\label{eq:olcek}
+c_t\,k_{t\mathcal{T}^{\mathrm{in}}}\,S\,(S K_{\mathrm{in}} S)^{-1} Y = c_t\,k_{t\mathcal{T}^{\mathrm{in}}}\,K_{\mathrm{in}}{}^{-1}\,(S^{-1}Y)
+\end{equation}
+biçimini alır ve $c_t>0$ argmax'ı değiştirmez. $D^{-1}$ için $c_i=1/d_i$ olduğundan (ii), $AX$ çekirdeğinde iç eğitim etiketlerini dereceyle ağırlıklayan KR'ye denktir: satır ölçeklemesi çekirdeğin açılarını değil, yalnız etiket ağırlıklarını değiştirir. Denklik iki durumda yalnız yaklaşıktır. İzole düğümlerde $S$ tekilleşir. $K_{\mathrm{in}}$ sayısal olarak tekil olduğunda ise KR sözde-ters kullanır ve $(SK_{\mathrm{in}}S)^{+}=S^{-1}K_{\mathrm{in}}{}^{+}S^{-1}$ genelde sağlanmaz; $AX$ çekirdeği graflarımızın çoğunda bu durumdadır, bu yüzden denkliği sayısal olarak ayrıca denetledik (Bölüm~\ref{sec:bulgular-kesif}). Birleştirilmiş haritada ise $[X\,\|\,D^{-1}AX]=D^{-1}[DX\,\|\,AX]$ olduğundan H02, düğüm başına ego ölçeği $\lambda_v=d_v$ olan bir haritaya denktir; düğümden düğüme değişen bu ağırlık vektörler arasındaki açıları değiştirir. Türetim, $D^{-1}$'in çekirdek geometrisine yalnız birleştirilmiş haritada girebileceğini, dolayısıyla bir etkileşim olacağını nitel olarak öngörür; etkileşimin yönünü ve (ii) ile H01'in sıralama gücünün yakın çıkacağını öngörmez. Yön ancak ölçek taramasıyla birlikte, betimsel olarak okunabilir (Bölüm~\ref{sec:tartisma-kesif}). Etkileşim, $\{D^{-1}\ \text{var/yok}\}\times\{\text{ego var/yok}\}$ dört hücresinin graf-bootstrap GA'larıyla ölçülür.
+
+Doğrulayıcı kartlarda $|\rho|\ge 0.80$ İNCELE tetikler (Bölüm~\ref{sec:yontem-istatistik}). Aile-K'da karar yoktur; yine de bu eşiği aşan bir öngörücüye aynı soruşturmanın beş bileşenli bir karşılığı uygulanır. (a) Vekil ve karıştırıcı: 15 graf istatistiğiyle (derece dağılımı, düğüm sayısı, $C$, metrik türü, öznitelik boyutu ve yoğunluğu, etiket oranı, komşu bloğunun ağırlığı, $\lVert AX\rVert/\lVert X\rVert$ oranı ve tanı amaçlı ResNet skoru) Spearman ve kısmi Spearman korelasyonları hesaplanır. Komşu bloğunun ağırlığı $w_A(v)=\lVert(AX)_v\rVert^2/(\lVert x_v\rVert^2+\lVert(AX)_v\rVert^2)$ oranının graf medyanıdır. Kısmi Spearman, sıraların karıştırıcı sıralarına göre artıkları arasındaki Pearson korelasyonudur. (b) Dışarıda bırakma: aileyi dışarıda bırakma (leave-one-family-out, LOFO; 8 altküme), grafı dışarıda bırakma (leave-one-graph-out, LOGO; 19 altküme) ve iki grafı dışarıda bırakma (leave-two-out, L2O; 171 çift) altında $\rho$ ve $\Delta\rho$ dağılımları incelenir. (c) Çatallanan yollar~\cite{nosek_2018_preregistration}: Holm düzeltmesi iki ablasyonu da içeren altı adaya ($m=6$), Bonferroni düzeltmesi K4'te $\Delta^{*}{}_{\mathrm{val}}$'a karşı puanlanan 12 niceliğin tümüne genişletilir; ayrıca altı aday üzerinde merkezlenmiş max-$|T|$ bootstrap ile seçim-düzeltmeli $p$ ve eşzamanlı GA hesaplanır. K3.5'teki betimsel keşif korelasyonları ve 15 karıştırıcı bu düzeltmelere girmez; düzeltilmiş $p$ değerleri seçimin bedelinin bu yüzden alt sınırıdır. (d) Mekanizma ve yapaylık: (i) ile H01 arasındaki fark, çekirdeğin koşul sayısı ve ego ölçeği taramasıyla incelenir; çekirdekteki sayısal alt sınır (EPS) on kat büyütülüp küçültülerek ve izole düğümler dışlanarak veri yolu yapaylığı aranır. (e) Protokol: öngörücü H05 hedef tablosunda yeniden değerlendirilir. Bu denetim bir sızıntı ya da hesap hatasını dışlamaya yöneliktir; seçim düzeltmesinin yerini tutmaz.
+
+\subsection{İstatistiksel çerçeve}\label{sec:yontem-istatistik}
+
+Her karşılaştırmanın girdisi yeni öngörücü $x(g)=P(g)$, rakip $z(g)$ ve hedef $y(g)=\Delta^{*}{}_{\mathrm{val}}(g)$'dir. Bütün istatistikler üçünün de sonlu olduğu $\mathcal{G}^{*}$ graf kümesinde ve eşleştirilmiş olarak hesaplanır; $n=|\mathcal{G}^{*}|$. Birincil ilişki ölçüsü Spearman sıra korelasyonudur; bağlarda ortalama sıra kullanılır. $\rho(x,y)$, $\rho(z,y)$ ve $r_{xz}=\rho(x,z)$ birlikte raporlanır, Pearson ve Kendall $\tau_b$ ikincildir. Sıra korelasyonu seçildi, çünkü soru ölçünün kazancı kalibre etmesi değil, grafları kazanca göre sıralamasıdır. Karşılaştırma ölçütü
+\begin{equation}\label{eq:delta-rho}
+\Delta\rho = \rho(x,y) - \bigl|\rho(z,y)\bigr|
+\end{equation}
+olarak tanımlanır.
+
+Belirsizlik graf düzeyinde yüzdelik bootstrap ile ölçülür. $B=5000$ satırlık indeks matrisi $20261019$ tohumuyla bir kez çekilir ve bütün öngörücülerde ve K3.5'te aynıdır; böylece K3.5 güven aralıkları birebir yeniden üretilebilir. Her $b$ örneğinde $\Delta\rho_b=\rho_b(x,y)-\sigma\,\rho_b(z,y)$ hesaplanır; $\sigma=\operatorname{sign}\rho(z,y)$ tam örneklemde belirlenir. $x$, $z$ ya da $y$'nin sabit kaldığı örnekler atlanır ve atlanan sayı raporlanır. \%95 GA yüzdelik yöntemiyle alınır ve çift yönlü bootstrap $p$ değeri
+\begin{equation}\label{eq:pboot}
+p_{\mathrm{B}} = \min\Bigl\{1,\ \frac{2\,\min\bigl(\#\{\Delta\rho_b\le 0\},\ \#\{\Delta\rho_b\ge 0\}\bigr)}{B_{\text{geçerli}}}\Bigr\}
+\end{equation}
+olarak tanımlanır; $p_{\mathrm{B}}<0.05$ ancak ve ancak GA 0'ı dışladığında sağlanır.
+
+İki korelasyon aynı hedefi paylaştığı için bağımsız değildir. Bu bağımlılık örtüşen bağımlı korelasyonlar için klasik Williams $T_2$ testiyle hesaba katılır. $r_{12}=\rho(x,y)$, $r_{13}=\sigma\rho(z,y)$ ve $r_{23}=\sigma\rho(x,z)$ olmak üzere
+\begin{equation}\label{eq:williams}
+T_2 = (r_{12}-r_{13})\sqrt{\frac{(n-1)(1+r_{23})}{2\,\frac{n-1}{n-3}\,|R| + \bar r^{2}(1-r_{23})^{3}}}
+\end{equation}
+istatistiği $n-3$ serbestlik dereceli $t$ dağılımıyla çift yönlü sınanır ($p_{\mathrm{W}}$). Burada $|R| = 1-r_{12}{}^{2}-r_{13}{}^{2}-r_{23}{}^{2}+2r_{12}r_{13}r_{23}$ üç korelasyonun oluşturduğu matrisin determinantı, $\bar r=(r_{12}+r_{13})/2$ ise karşılaştırılan iki korelasyonun ortalamasıdır. Test Pearson korelasyonları için türetilmiştir ve benzetim çalışmalarında o durumda değerlendirilmiştir; sıra korelasyonlarına uygulanması bir yaklaşıklıktır. Bu yüzden karar her iki testin de geçilmesini ister ve bootstrap Williams testinin dağılım varsayımı içermeyen eşi olarak çalışır.
+
+Çoklu karşılaştırma Aile-D içinde Holm'un sıralı reddetme prosedürüyle denetlenir. Ön-kayıtlı liste dört karttan oluşur ve $m=4$ sabittir. Sıralanmış $p_{(1)}\le\dots\le p_{(m)}$ için düzeltilmiş değer
+\begin{equation}\label{eq:holm}
+\tilde p_{(i)} = \max_{j\le i}\ \min\bigl\{1,\ (m-j+1)\,p_{(j)}\bigr\}
+\end{equation}
+olarak Williams ve bootstrap için ayrı ayrı hesaplanır ($\tilde p_{\mathrm{W}}$, $\tilde p_{\mathrm{B}}$). Ara kararlarda henüz koşulmamış kartların $p$ değeri 1 sayılır. Yer tutucunun gerçek değerle değişmesi düzeltilmiş $p$'leri yalnız küçültebileceği için ara bir TUT kararı sonradan geri alınmaz. Aileye kart eklemek ancak planın yeni bir sürümüyle ve kart koşulmadan önce mümkündür.
+
+İki ikincil ölçüt karar kuralına girmez. Birini dışarıda bırakma (leave-one-out, LOO) izotonik hatasında her graf için diğer $n-1$ grafta artan yönlü izotonik regresyon ($x\to y$, aralık dışı değerler kırpılarak) kurulur ve dışarıda kalan grafın kazancı tahmin edilir. Ortalama mutlak hata (mean absolute error, MAE) rakip ve diğer grafların ortalamasını veren sabit tahminciyle birlikte raporlanır. LOGO karar doğruluğu ise ``$\Delta^{*}{}_{\mathrm{val}}>0 \Leftrightarrow x>t$'' kuralının doğru sınıfladığı graf sayısıdır; $t$, dışarıda bırakılan graf hariç doğruluğu en yüksek yapan eşiktir ve sonuç çoğunluk tabanıyla yan yana verilir.
+
+Sağlamlık iki kuralla nitelenir. \texttt{aile\_saglam}, $\Delta\rho$'nun adlandırılmış üç altkümenin üçünde de (WebKB hariç, Planetoid hariç, ikisi birden hariç) ve sekiz LOFO altkümesinin en az altısında pozitif olmasıdır. Bu altkümeler önceden seçildi: WebKB negatif kazançlı grafları, Planetoid ise eğitim-modu ölçülerin dejenere olduğu grafları barındırır. Sekiz aileyi yeniden örnekleyen aile-blok bootstrap ($B=5000$) yalnız raporlanır. Graf ortalaması alınınca bir $s'$ bölünmesinin eğitim etiketleri $s$ bölünmesinin doğrulama düğümlerini içerebilir. Bunu dışlayan katı analizde her $s\in\{0,\dots,4\}$ için $\rho_s=\rho_g\bigl(P_s(g),\,\Delta^{*}{}_{\mathrm{val}}(g,s)\bigr)$ hesaplanır; \texttt{split\_saglam}, ortalama $\Delta\rho_s$'nin pozitif olması ve beş bölünmenin en az dördünde $\Delta\rho_s>0$ olmasıdır. Diğer önceden kaydedilmiş duyarlılıklar on bölünmelik öngörücü ortalaması, yalnız-doğruluk altkümesi, kalan-paya bölünmüş hedef ve Pearson ile Kendall korelasyonlarıdır; hepsi Tablo~\ref{tab:t9-ikincil}'de raporlanır.
+
+Her Aile-D kartının kararı tek bir betik tarafından şu sırayla üretilir:
+\begin{enumerate}
+  \item Permütasyon testi ya da kod denetimi başarısızsa İNCELE (Bölüm~\ref{sec:yontem-onkayit}).
+  \item $n<17$ ise YETERSİZ; karar ertelenir.
+  \item $|\rho(x,y)|\ge 0.80$ ise ya da LOGO karar doğruluğu $n/n$ ise İNCELE; sızıntı ve aile karıştırıcısı soruşturulur, sızıntı bulunmazsa kart dördüncü adıma döner.
+  \item $\Delta\rho\le 0$ ya da $\tilde p_{\mathrm{W}}\ge 0.05$ ya da $\tilde p_{\mathrm{B}}\ge 0.05$ ise ÖLDÜR.
+  \item Aksi hâlde TUT.
+\end{enumerate}
+Üçüncü adımdaki eşik, literatürde gerçek graflarda GNN$-$MLP farkı için bildirilen en yüksek korelasyonun~\cite{zheng_2024_missing} çok üstündeki bir değerin önce hata olarak soruşturulması gerektiği düşüncesiyle kondu. Bir öngörücünün rakipten daha iyi olduğu iddiası yalnız TUT, \texttt{aile\_saglam} ve \texttt{split\_saglam} birlikte sağlandığında kurulur; LOO hatası rakibinkinden küçükse TUT ayrıca kalibrasyon destekli sayılır. K5'te aynı betik aynı tanımlarla test hedefinde bir kez koşulur. K4'te TUT alan bir kart testte $\Delta\rho>0$ ve Holm düzeltmeli $p_{\mathrm{B}}<0.05$ verirse ``doğrulama ve testte TUT'', vermezse ``testte doğrulanmadı'' diye raporlanır.
+
+Gözlenen etkiyle hesaplanan güç, gözlenen $p$ değerinin birebir bir dönüşümüdür; olumsuz bir sonucu açıklamaz. Olumsuz sonucun çözünürlüğü bu yüzden kararlardan sonra hesaplanan MDE ile verilir: $n=19$ grafta Williams testinin \%80 güçle reddettiği en küçük $\Delta\rho$ (çift yönlü $\alpha=0.05$; ayrıca Holm, $m=4$). Benzetimde Spearman korelasyonları $2\sin(\pi\rho/6)$ dönüşümüyle Pearson'a çevrilir ve veriler Gauss kopulasından üretilir; kurgu, bağımlı korelasyon testlerinin Monte Carlo karşılaştırmalarını izler. Rakibin hedefle korelasyonu gözlenen değerde tutulur, $r_{xz}$ birkaç senaryoda taranır ve rakipteki sıfır bağları ayrıca modellenir. Kartların rakipten aşağı kalmadığı (non-inferiority) ise bootstrap ile sınanır: $\Delta\rho$'nun \%90 GA'sının alt ucu $-\delta$'dan büyükse ($\delta\in\{0.1, 0.2\}$) kart rakipten aşağı kalmıyor sayılır. Gözlenen ve yarıya indirilmiş etkideki güç eğrileri (yarı etki senaryosunda yalnız $\rho(x,y)$, $\rho(z,y)+\Delta\rho/2$'ye çekilir) yalnız doğrulama çalışmasının graf sayısını planlamak için raporlanır; sonuçlar Bulgular'dadır (Bölüm~\ref{sec:bulgular}).
+
+\subsection{Ön-kayıt ve bütünlük zinciri}\label{sec:yontem-onkayit}
+
+Analiz planı H02 ve sonraki kartlardan önce yazıldı ve H01'in başvurduğu bütün tanımları içerir; kart ile plan çelişirse plan geçerlidir. Plan sonradan düzenlenmez; değişiklik ancak tarih, gerekçe ve o anda görülmüş sonuçları belirten yeni bir sürüm dosyasıyla yapılabilir. Plan bir görülmüş/görülmemiş beyanı taşır~\cite{nosek_2018_preregistration}. Yazıldığı anda K3 koşumlarının doğrulama ve test skorları, $\Delta^{*}{}_{\mathrm{val}}$ ve $\Delta^{*}{}_{\mathrm{test}}$ tabloları ve rakip ölçülerin bütün korelasyonları görülmüştü. H01--H04 öngörücülerinin hedefle hiçbir korelasyonu ise hesaplanmamıştı.
+
+Kilit, deney dizininde yalnız ekleme yapılan bir kayıt dosyasıdır ve SHA-256 özetlerini tutar. İlk kartın koşulmasından önce planın, kartların, hedef tablosunun ve iki rakip ölçü tablosunun özetleri yazıldı. Kartların ``Sonuç'' kısmı koşumdan sonra doldurulduğundan, ön-kayıt kısımlarının özetleri ayrıca saklandı. Her öngörücü için sıra zorunludur: öngörücü tablosu hedef tablosuna dokunulmadan üretilir, özeti, üretim saati ve betiğin özeti kilide eklenir, ancak bundan sonra karar betiği çalışır. Betik, kilitli bir dosya değişmiş ya da silinmişse veya öngörücünün özeti kilitte yoksa durur. Herhangi bir kart koşulmadan önce betiğin K3.5'teki rakip korelasyonlarını, güven aralıklarını ve LOO hatalarını $10^{-3}$ toleransla yeniden ürettiği de doğrulandı. Kilit OSF gibi üçüncü taraf bir kayıt sunucusunda zaman damgalanmadı; H01--H03'te bütün-dosya özeti ile ön-kayıt kısmının özeti arasındaki köprü de yeniden kurulamaz (Bölüm~\ref{sec:kayit}, Bölüm~\ref{sec:sinirliliklar}).
+
+Sızıntı iki yoldan denetlenir. Etiket permütasyon testinde roman-empire ve cora'nın 0. bölünmesinde, $20261019$ tohumuyla, etiketler üç biçimde karıştırılır ve öngörücü yeniden hesaplanır. Doğrulama ve test düğümlerinin etiketleri kendi aralarında karıştırıldığında da eğitim dışındaki bütün düğümlerin etiketleri karıştırıldığında da değer bit düzeyinde aynı kalmalıdır. Yalnız eğitim etiketleri karıştırıldığında ise değer değişmelidir. Bu son koşul öngörücünün etiketi gerçekten okuduğunu gösterir; değer değişmiyorsa ölçü etiketsizdir ve kart mekanizması geçersizdir. Kod denetiminde öngörücü betikleri, koşum çıktılarına, hedef tablolarına ve doğrulama ile test maskelerine işaret eden dizgiler için taranır. Maskeler yalnız permütasyon modülünde okunabilir; rakip ölçü kodu içe aktarılabilir ama değiştirilemez. Son olarak her öngörücü iki kez koşulur ve iki çıktının özetleri aynı olmalıdır.
+
+Test hedefine erişim de kilitlidir: karar betiği test hedefini yalnız açık bir kilit-açma bayrağıyla kabul eder ve bu kilit K5'te, bütün Aile-D kartlarının doğrulama kararları verildikten sonra bir kez açıldı. Test kümesi bu çalışmada kör değildir. $\Delta^{*}{}_{\mathrm{test}}$ değerleri K3'teki replikasyon kapısında ve K3.5 hata analizinde görüldü ve en iyi rakibin seçimine de girdi. Bu nedenle K5'teki test hesabı kilitli bir dış sınama değil, aynı tanımlarla hesaplanan ikinci bir hedeftir. Bütün kararlar doğrulama hedefinden verilir ve test hesabından sonra hiçbir seçim, eşik ya da formül değiştirilmedi.
+
+\section{Deneysel Kurulum}\label{sec:deney}
+
+\paragraph{Graflar.}
+Değerlendirme, sekiz aileye ayrılan 19 düğüm sınıflandırma grafında yapıldı (Tablo~\ref{tab:t2-graflar}): Platonov vd.'nin beş heterofilik grafı ve tekrarlı düğümleri ayıklanmış chameleon ile squirrel sürümleri~\cite{platonov_2023_critical}, Planetoid~\cite{kipf_2017_gcn}, WebKB ve Actor~\cite{pei_2020_geomgcn}, Amazon ve Coauthor~\cite{shchur_2018_pitfalls} ve WikiCS. Bütün graflar PyTorch Geometric (PyG) kütüphanesinin~\cite{fey_2019_pyg} standart yükleyicileriyle indirildi, öz-döngüleri kaldırıldı ve yönsüzleştirildi. Üç ikili grafta (minesweeper, tolokers, questions) başarı ölçütü ROC AUC, diğerlerinde doğruluktur. Her graf kendi varsayılan bölünme şemasıyla kullanıldı; eğitim etiket oranı bu yüzden pubmed'deki \%0.3 ile Amazon ve Coauthor'daki \%60.0 arasında değişir. Yelpazenin az etiketli ucu Planetoid random20 şemasıdır ve protokol kartında değiştirilir (Bölüm~\ref{sec:yontem-aileP}). roman-empire ve minesweeper'da 10, diğer graflarda 5 bölünme kullanıldı.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{On dokuz düğüm sınıflandırma grafı (sekiz aile): düğüm, yönsüz kenar, ortalama derece, öznitelik boyutu, sınıf, metrik, varsayılan split ve train etiket oranı. Betimsel.}\label{tab:t2-graflar}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc}
+\toprule
+Graf & $n$ & Kenar & $\bar d$ & Öznitelik & $C$ & Metrik & Split & Etiket [\%] \\
+\midrule
+\multicolumn{9}{l}{\textit{Platonov vd. (yeni)}} \\
+amazon-ratings & 24\,492 & 93\,050 & 7.6 & 300 & 5 & acc & resmî & 50.0 \\
+minesweeper & 10\,000 & 39\,402 & 7.9 & 7 & 2 & AUC & resmî & 50.0 \\
+questions & 48\,921 & 153\,540 & 6.3 & 301 & 2 & AUC & resmî & 50.0 \\
+roman-empire & 22\,662 & 32\,927 & 2.9 & 300 & 18 & acc & resmî & 50.0 \\
+tolokers & 11\,758 & 519\,000 & 88.3 & 10 & 2 & AUC & resmî & 50.0 \\
+\multicolumn{9}{l}{\textit{Platonov vd. (filtrelenmiş)}} \\
+chameleon-filtered & 890 & 8\,854 & 19.9 & 2\,325 & 5 & acc & resmî & 47.4 \\
+squirrel-filtered & 2\,223 & 46\,998 & 42.3 & 2\,089 & 5 & acc & resmî & 47.6 \\
+\multicolumn{9}{l}{\textit{Planetoid}} \\
+citeseer & 3\,327 & 4\,552 & 2.7 & 3\,703 & 6 & acc & random20 & 3.6 \\
+cora & 2\,708 & 5\,278 & 3.9 & 1\,433 & 7 & acc & random20 & 5.2 \\
+pubmed & 19\,717 & 44\,324 & 4.5 & 500 & 3 & acc & random20 & 0.3 \\
+\multicolumn{9}{l}{\textit{WebKB}} \\
+cornell & 183 & 277 & 3.0 & 1\,703 & 5 & acc & Geom-GCN & 47.5 \\
+texas & 183 & 279 & 3.0 & 1\,703 & 5 & acc & Geom-GCN & 47.5 \\
+wisconsin & 251 & 450 & 3.6 & 1\,703 & 5 & acc & Geom-GCN & 47.8 \\
+\multicolumn{9}{l}{\textit{Actor}} \\
+actor & 7\,600 & 26\,659 & 7.0 & 932 & 5 & acc & Geom-GCN & 48.0 \\
+\multicolumn{9}{l}{\textit{Amazon ortak satın alma}} \\
+amazon-computers & 13\,752 & 245\,861 & 35.8 & 767 & 10 & acc & \%60/20/20 & 60.0 \\
+amazon-photo & 7\,650 & 119\,081 & 31.1 & 745 & 8 & acc & \%60/20/20 & 60.0 \\
+\multicolumn{9}{l}{\textit{Coauthor}} \\
+coauthor-cs & 18\,333 & 81\,894 & 8.9 & 6\,805 & 15 & acc & \%60/20/20 & 60.0 \\
+coauthor-physics & 34\,493 & 247\,962 & 14.4 & 8\,415 & 5 & acc & \%60/20/20 & 60.0 \\
+\multicolumn{9}{l}{\textit{WikiCS}} \\
+wikics & 11\,701 & 215\,603 & 36.9 & 300 & 10 & acc & resmî & 5.0 \\
+\botrule
+\end{tabular*}
+\footnotetext{Kenarlar öz-döngüsüz, yönsüzleştirilmiş grafta sayılır (data\_manifest). Etiket oranı: split başına train düğümü / $n$.}
+\end{table}
+
+\paragraph{Hedef.}
+Hedef $\Delta^{*}$, val ile seçilen GNN'in ($m^{*}$) ResNet'e göre bölünme-eşli skor farkıdır ve yüzde puanı (pp) cinsinden verilir (tanım: Bölüm~\ref{sec:yontem}). Seçim 16 grafta SAGE'i, 3 grafta GCN'i verdi (Tablo~\ref{tab:t2b-hedef}). $\Delta^{*}{}_{\mathrm{val}}$ 19 grafın 17'sinde pozitiftir ve ortalaması 8.15~pp'dir; iki negatif değer WebKB'dedir (cornell $-3.73$, wisconsin $-1.00$). Değerler 0.11~pp (coauthor-cs) ile 41.42~pp (minesweeper) arasındadır. Kör olmayan test hedefinin (Bölüm~\ref{sec:bulgular}) özet istatistikleri yalnız bilgi olarak tablodadır.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Graf düzeyi hedef $\Delta^{*}$ = $m^{*}$ $-$ ResNet [pp]; $m^{*}$ val ile seçildi. $p$: split-eşli $t$-testi. Betimsel; renk yok.}\label{tab:t2b-hedef}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc}
+\toprule
+Graf & $m^{*}$ & $\Delta^{*}{}_{\mathrm{val}}$ & $\Delta^{*}{}_{\mathrm{test}}$$^{\dagger}$ $\pm$ std & $p$$^{\dagger}$ & $|S_g|$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Platonov vd. (yeni)}} \\
+\quad amazon-ratings & SAGE & 7.00 & 6.54 $\pm$ 0.80 & $<$0.001 & 5 \\
+\quad minesweeper & SAGE & 41.42 & 42.82 $\pm$ 1.22 & $<$0.001 & 10 \\
+\quad questions & SAGE & 4.89 & 5.72 $\pm$ 0.69 & $<$0.001 & 5 \\
+\quad roman-empire & SAGE & 20.16 & 19.92 $\pm$ 0.86 & $<$0.001 & 10 \\
+\quad tolokers & SAGE & 8.44 & 9.36 $\pm$ 0.99 & $<$0.001 & 5 \\
+\multicolumn{6}{l}{\textit{Platonov vd. (filtrelenmiş)}} \\
+\quad chameleon-filtered & GCN & 3.83 & 2.55 $\pm$ 4.57 & 0.280 & 5 \\
+\quad squirrel-filtered & GCN & 1.34 & 0.66 $\pm$ 1.47 & 0.369 & 5 \\
+\multicolumn{6}{l}{\textit{Planetoid}} \\
+\quad citeseer & SAGE & 13.16 & 13.54 $\pm$ 2.39 & $<$0.001 & 5 \\
+\quad cora & SAGE & 27.36 & 24.46 $\pm$ 2.88 & $<$0.001 & 5 \\
+\quad pubmed & SAGE & 6.48 & 6.78 $\pm$ 3.38 & 0.011 & 5 \\
+\multicolumn{6}{l}{\textit{WebKB}} \\
+\quad cornell & SAGE & $-$3.73 & $-$1.08 $\pm$ 5.60 & 0.688 & 5 \\
+\quad texas & SAGE & 4.07 & 0.00 $\pm$ 5.41 & 1.000 & 5 \\
+\quad wisconsin & SAGE & $-$1.00 & $-$3.53 $\pm$ 4.88 & 0.181 & 5 \\
+\multicolumn{6}{l}{\textit{Actor}} \\
+\quad actor & SAGE & 2.99 & 3.45 $\pm$ 1.14 & 0.002 & 5 \\
+\multicolumn{6}{l}{\textit{Amazon ortak satın alma}} \\
+\quad amazon-computers & GCN & 6.70 & 6.39 $\pm$ 0.54 & $<$0.001 & 5 \\
+\quad amazon-photo & SAGE & 4.10 & 4.11 $\pm$ 0.55 & $<$0.001 & 5 \\
+\multicolumn{6}{l}{\textit{Coauthor}} \\
+\quad coauthor-cs & SAGE & 0.11 & 0.19 $\pm$ 0.60 & 0.514 & 5 \\
+\quad coauthor-physics & SAGE & 0.89 & 0.77 $\pm$ 0.10 & $<$0.001 & 5 \\
+\multicolumn{6}{l}{\textit{WikiCS}} \\
+\quad wikics & SAGE & 6.68 & 5.70 $\pm$ 0.49 & $<$0.001 & 5 \\
+\midrule
+Ortalama (19 graf) & & 8.15 & 7.81 & & \\
+\botrule
+\end{tabular*}
+\footnotetext{$^{\dagger}$Test hedefi kör değil: $\Delta^{*}{}_{\mathrm{test}}$ K3 ve K3.5'te görüldü; kararlar yalnız val'den verilir. $\Delta^{*}{}_{\mathrm{test}}>0$: 16/19 graf; $p<0.05$: 13/19; Spearman(val, test) = 0.95.}
+\end{table}
+
+\paragraph{Modeller ve eğitim.}
+Modeller Platonov vd.'nin protokolünden alındı~\cite{platonov_2023_critical}: graf kullanmayan, artık bağlantılı ve katman normalizasyonlu ileri beslemeli ResNet, GCN~\cite{kipf_2017_gcn} ve GraphSAGE~\cite{hamilton_2017_graphsage}. Resmî kod\footnote{\url{https://github.com/yandex-research/heterophilous-graphs}, commit \texttt{a431395}.} Deep Graph Library (DGL) kütüphanesine bağlıdır ve DGL bu ortamda kurulamadığından mimari PyG ve \texttt{torch.sparse} ile taşındı; port ile resmî katmanlar arasındaki en büyük sayısal fark birim testlerinde $5\times10^{-7}$'dir, portun bütünü ise replikasyon kapısıyla sınandı (Bölüm~\ref{sec:replikasyon}). Resmî hiperparametreler kullanıldı: gizli boyut 512, dropout 0.2, LayerNorm, GELU, ileri besleme çarpanı 1; AdamW, sabit öğrenme oranı $3\times10^{-5}$, ağırlık azaltımı 0, ısınma yok, 1000 adım; skor en iyi val adımından raporlanır. Her (graf, model, bölünme) üçlüsü ayrı bir süreçte, bölünme indeksini tohum alarak koşulur; resmî kod ise tek süreçte 0 tohumunu kullanır. Katman sayısı, roman-empire ve minesweeper'ın ilk bölünmesindeki taramadan yalnız val skoruna dayanan ön-kayıtlı kuralla seçildi ve diğer graflara aktarıldı: ResNet için $L=3$, SAGE için $L=5$, GCN için $L=1$; GCN yalnız minesweeper'da kendi taramasının verdiği $L=2$ ile koşuldu; $L=1$'in homofilik graflardaki etkisi Bölüm~\ref{sec:replikasyon}'te ele alınır. GAT yalnız replikasyon ön-uçuşundaki 21 koşumda yer aldı ve ana deneye bütçe nedeniyle girmedi; $\Delta^{*}$ yalnız GCN ve SAGE'den oluşur.
+
+\paragraph{Ölçüler ve istatistik.}
+On rakip ölçü tam graf ve yalnız-eğitim etiket modlarında hesaplandı (Bölüm~\ref{sec:yontem}). CPM tabanlı öngörücüler bölünme başına 100 iç tekrarla hesaplanır ve sabit iş parçacığı sayısında deterministiktir. CPM-KR'nin çekirdek regresyonu kötü koşullu bir sözde-ters içerir: aynı hesap roman-empire'ın ilk bölünmesinde temel doğrusal cebir altyordamlarının (Basic Linear Algebra Subprograms, BLAS) 1, 2 ve 4 iş parçacığıyla 0.447, 0.448 ve 0.447 verdi. Bu nedenle bütün merkezi işlem birimi (CPU) hesapları 2 iş parçacığında sabitlendi; korelasyonlar iki ondalıkla raporlanır ve yaklaşık $\pm0.03$ belirsizlik taşır.
+
+\paragraph{Donanım ve yazılım.}
+Bütün koşumlar tek bir NVIDIA GTX 1650 Ti (4~GB), Intel i7-10750H işlemci ve 15.8~GB RAM taşıyan bir Windows~10 bilgisayarda, karma hassasiyet kullanılmadan yapıldı. Yazılım yığını Python 3.12.10, PyTorch 2.7.1 (CUDA 11.8), PyG 2.8.1, NumPy 2.5.4, SciPy 1.18.1, scikit-learn 1.9.1 ve pandas 3.0.6'dır. Deneyler 2026-10-14 ile 2026-10-19 arasında yürütüldü ve K5 sonuna kadar 23.90 hesaplama saati tuttu (ön-kayıtlı tavan 24 saat); kararlardan sonraki tahliller ve aşamalar Bölüm~\ref{sec:kayit}'dedir.
+
+\section{Taban Model Replikasyonu}\label{sec:replikasyon}
+
+Hedef $\Delta^{*}$ bir GNN ile ResNet arasındaki farktır. Port resmî protokolden saparsa ölçü--hedef korelasyonları ölçülerin değil portun özelliğini taşır. Bu nedenle ana koşumlardan önce, Platonov vd.'nin kendi graflarında beş kapı ve bir türetilmiş fark, literatür standart sapmasının iki katı olan ön-kayıtlı toleransla sınandı (Tablo~\ref{tab:t1-replikasyon}). Altı karşılaştırmanın altısı da tolerans içinde kaldı. SAGE'in roman-empire doğruluğu 85.73 $\pm$ 0.78 ile yayımlanan 85.74 $\pm$ 0.67'den 0.01 puan uzaktadır; en büyük sapma ResNet'in minesweeper skorunda görülür ve 0.15 puanla $\pm$2.78'lik toleransın içindedir. Hedefin doğrudan karşılığı olan SAGE $-$ ResNet farkı roman-empire'da 19.92~pp'dir ve literatürden türetilen 19.86~pp'ye $\pm$1.54~pp'lik tolerans içinde eşittir.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Baseline replikasyon kapısı: bizim test skorlarımız (ort $\pm$ std, split sayısı) ve aynı resmî kodla yayımlanmış değerler [\%]. Hepsi tolerans içinde; renk yok.}\label{tab:t1-replikasyon}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X ccccc}
+\toprule
+Kapı & Bizim & Literatür & $|$fark$|$ & Tolerans & Karar \\
+\midrule
+SAGE, roman-empire (acc) & 85.73 $\pm$ 0.78 (10) & 85.74 $\pm$ 0.67 & 0.01 & $\pm$1.34 & YEŞİL \\
+ResNet, roman-empire (acc) & 65.81 $\pm$ 0.40 (10) & 65.88 $\pm$ 0.38 & 0.07 & $\pm$0.76 & YEŞİL \\
+GCN, minesweeper (AUC) & 89.82 $\pm$ 0.56 (10) & 89.75 $\pm$ 0.52 & 0.07 & $\pm$1.04 & YEŞİL \\
+ResNet, minesweeper (AUC) & 50.74 $\pm$ 1.41 (10) & 50.89 $\pm$ 1.39 & 0.15 & $\pm$2.78 & YEŞİL \\
+GCN, chameleon-filtered (acc)$^{a}$ & 40.83 $\pm$ 3.57 (5) & 40.89--41.31 & 0.06 & $\pm$8.24 & YEŞİL \\
+SAGE $-$ ResNet, roman-empire [pp] & 19.92 & 19.86$^{b}$ & 0.06 & $\pm$1.54 & YEŞİL \\
+\botrule
+\end{tabularx}
+\footnotetext{Literatür sütunu kaynak çalışmanın~\cite{platonov_2023_critical} 4. tablosundandır ($^{a}$aynı çalışmanın 2. tablosu ile~\cite{luo_2024_classic} çalışmasının 3. tablosu arasındaki aralık, yalnız bilgi).$^{b}$Türetilmiş: 85.74 $-$ 65.88. Tolerans: 2$\sigma$ (fark için $2\,(\sigma_1{}^2+\sigma_2{}^2)^{1/2}$). Ölçü replikasyonu (yedi etiket--yapı ölçüsü): 95/99 YEŞİL; CPM-KR/GNB ve $h_{\mathrm{agg}}$ için bkz. Tablo~\ref{tab:t10-olcu-replikasyon}.}
+\end{table}
+
+Ölçü uygulaması iki ayrı sınavdan geçirildi. Etiket ile yapıyı kullanan yedi ölçü ($h_{\mathrm{edge}}$, $h_{\mathrm{node}}$, $h_{\mathrm{class}}$, $h_{\mathrm{adj}}$, $h_{\mathrm{unb}}$, $\mathrm{LI}_{\mathrm{edge}}$, $\mathrm{LI}_{\mathrm{node}}$) yayımlanmış değerlere karşı 99 kontrolde sınandı ve 95'i tolerans içinde kaldı. Kalan dört sapmanın hepsi klasik Geom-GCN setlerindedir (texas, wisconsin ve cornell'de $h_{\mathrm{edge}}$, actor'da $h_{\mathrm{node}}$) ve önişleme farkından gelir: yayımlanan değerler ham, yönlü ve öz-döngülü graflarda hesaplanmıştır, bu çalışma ise Platonov protokolünü izleyerek yönsüz ve öz-döngüsüz grafı kullanır. $h_{\mathrm{node}}$'da ayrıca izole düğüm konvansiyonu farkı vardır: DGL ve PyG izole düğümü 0 sayar, birincil tanım ise izole düğümleri dışlar.
+
+Öznitelik kullanan üç ölçü ($h_{\mathrm{agg}}$, $h_{\mathrm{KR}}$, $h_{\mathrm{GNB}}$) bu 99 kontrolün dışındadır. Ana karşılaştırmanın rakibi CPM-KR ile ikincil karşılaştırmanın CPM-GNB'si bu yüzden ayrıca, iki yayına karşı sınandı (Tablo~\ref{tab:t10-olcu-replikasyon}): 19 grafın hepsini kapsayan Zheng vd.~\cite{zheng_2024_missing} ve yedi ortak grafı olan Luan vd.~\cite{luan_2023_when}. Yayımlanmış değerler yalnız tam modda vardır; ana rakip olan eğitim modu yalnız örnekleme havuzunu daraltır. $p$-skoru değerleri çoğunlukla 0 ya da 1'e doyduğundan kıyas, Luan vd.'nin üç kategorili karar eşiği düzeyinde yapıldı. Zheng vd.'ne karşı iki ölçüde de 19 grafın 18'i eşleşti; ayrışan hücreler tolokers'ta CPM-KR ve amazon-ratings'te CPM-GNB'dir. Luan vd.'ne karşı eşleşme CPM-KR'de 5/7, CPM-GNB'de 6/7'dir. Ayrışan üç Luan hücresi (citeseer ve pubmed'de CPM-KR, pubmed'de CPM-GNB), iki yayının birbirinden de ayrıştığı hücrelerdir: Luan ile Zheng aynı yedi grafta 5/7 ve 6/7 eşleşir.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Rakip ölçü replikasyonu: tam-mod CPM-KR ve CPM-GNB değerlerimiz ile yayımlanmış değerler (p-değeri ölçeği). Renk yok; $^{\times}$ karar düzeyinde ayrışma.}\label{tab:t10-olcu-replikasyon}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc}
+\toprule
+& \multicolumn{3}{c}{CPM-KR ($h_{\mathrm{KR}}$)} & \multicolumn{3}{c}{CPM-GNB ($h_{\mathrm{GNB}}$)} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Graf & Bizim & Zheng & Luan & Bizim & Zheng & Luan & Öz-döngü \\
+\midrule
+\multicolumn{8}{l}{\textit{Platonov vd. (yeni)}} \\
+\quad amazon-ratings & 1.00 & 1.00 & -- & 0.99 & 0.03$^{\times}$ & -- & -- \\
+\quad minesweeper & 1.00 & 1.00 & -- & 1.00 & 1.00 & -- & -- \\
+\quad questions & 0.00 & 0.00 & -- & 0.43 & 0.63 & -- & -- \\
+\quad roman-empire & 0.00 & 0.00 & -- & 0.00 & 0.00 & -- & -- \\
+\quad tolokers & 0.00 & 1.00$^{\times}$ & -- & 0.00 & 0.00 & -- & -- \\
+\multicolumn{8}{l}{\textit{Platonov vd. (filtrelenmiş)}} \\
+\quad chameleon-filtered & 1.00 & 0.99 & -- & 1.00 & 1.00 & -- & -- \\
+\quad squirrel-filtered & 1.00 & 1.00 & -- & 1.00 & 1.00 & -- & -- \\
+\multicolumn{8}{l}{\textit{Planetoid}} \\
+\quad citeseer & 0.00 & 0.00 & 1.00$^{\times}$ & 1.00 & 1.00 & 1.00 & 124 \\
+\quad cora & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0 \\
+\quad pubmed & 0.00 & 0.00 & 1.00$^{\times}$ & 0.00 & 0.00 & 1.00$^{\times}$ & 3 \\
+\multicolumn{8}{l}{\textit{WebKB}} \\
+\quad cornell & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 3 \\
+\quad texas & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 16 \\
+\quad wisconsin & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 16 \\
+\multicolumn{8}{l}{\textit{Actor}} \\
+\quad actor & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 93 \\
+\multicolumn{8}{l}{\textit{Amazon ortak satın alma}} \\
+\quad amazon-computers & 0.00 & 0.00 & -- & 0.00 & 0.00 & -- & -- \\
+\quad amazon-photo & 0.00 & 0.00 & -- & 0.00 & 0.00 & -- & -- \\
+\multicolumn{8}{l}{\textit{Coauthor}} \\
+\quad coauthor-cs & 0.00 & 0.00 & -- & 0.00 & 0.00 & -- & -- \\
+\quad coauthor-physics & 0.00 & 0.00 & -- & 0.00 & 0.00 & -- & -- \\
+\multicolumn{8}{l}{\textit{WikiCS}} \\
+\quad wikics & 0.00 & 0.00 & -- & 0.00 & 0.00 & -- & -- \\
+\midrule
+Karar eşleşmesi (bizim) & & 18/19 & 5/7 & & 18/19 & 6/7 & \\
+Luan ile Zheng arasında & & \multicolumn{2}{c}{5/7} & & \multicolumn{2}{c}{6/7} & \\
+\botrule
+\end{tabular*}
+\footnotetext{Zheng: kaynak çalışmanın~\cite{zheng_2024_missing} ekindeki 3. tablo (19 graf); Luan: kaynak çalışmanın~\cite{luan_2023_when} 1. tablosu (7 ortak graf). Ölçek: Denklem~(\ref{eq:cpm})'teki CPM skoru $h$, yani $a_{\phi}(r)$ ile $a_X(r)$ doğruluk dizilerini karşılaştıran Welch $t$-testinin çift yönlü $p$ değerinin yöne göre katlanmış biçimi: tekrarların çoğunluğunda $a_{\phi}(r)>a_X(r)$ ise $1-p/2$, aksi hâlde $p/2$; iki ondalık. Çoğunluk yönü ortalama farkın işaretiyle aynı olduğunda bu, Luan vd.'nin tek yönlü $p$'sine ($H_0$: toplanmış öznitelikle doğruluk $\ge$ ham öznitelikle doğruluk) denktir. Karar eşiği (Luan vd. Ek H): $p<0.05$ $\to$ 0, $p>0.95$ $\to$ 1, arası belirsiz. Bizim değerler tam-mod (tüm etiketli düğümler); ana rakip olan eğitim-modu yalnız örnekleme havuzunu daraltır ve literatür karşılığı yoktur. Luan'ın resmî koduyla tek önişleme farkı öz-döngülerdir: ham dosyadaki öz-döngüler orada korunur, bizde çıkarılır (son sütun: düğüm sayısı); köşegen dışı komşuluk 7/7 grafta özdeştir. $h_{\mathrm{agg}}$ iki kaynakla da eşleşmedi (tanım farkı; kaynaklar da birbiriyle uyuşmuyor).}
+\end{table}
+
+Luan vd.'nin resmî kodundaki (Bölüm~\ref{sec:ilgili-olculer}) komşuluk kurulumu yerel ham dosyalarda yeniden üretildiğinde köşegen dışı komşuluk yedi ortak grafın hepsinde bizimkiyle özdeş çıktı. Tek önişleme farkı öz-döngülerdir: resmî kod ham dosyadaki öz-döngüleri korur, bu çalışma çıkarır (citeseer'da 124, actor'da 93, texas ve wisconsin'de 16'şar, cornell ve pubmed'de 3'er düğüm). Bu farkın CPM değerlerine etkisi ayrıca ölçülmedi. $h_{\mathrm{agg}}$ ise iki kaynakla da eşleşmedi ve kaynaklar da birbirini tutmuyor; cornell'de değerimiz 0.705, Zheng vd.'ninki 0.410, Luan vd.'ninki 0.803'tür. Tanım farkı olası olduğundan bu bir uygulama hatası diye okunamaz, ama $h_{\mathrm{agg}}$ rakip kümesinde replike edilmemiş tek ölçüdür.
+
+Replikasyon kapılarının yanında koşulan bir sağlık denetimi beklenti dışı bir değer verdi. Platonov mimarisinde tek katmanlı GCN, Cora'nın random20 bölünmesinde \%69.1 test doğruluğuna ulaştı; bu, Kipf ve Welling'in bildirdiği \%81.5'e~\cite{kipf_2017_gcn} dayanan [70, 90] sağlık aralığının altındadır. Değer önce bir boru hattı hatası hipotezi olarak soruşturuldu. Aynı bölünmede Kipf ayarlı referans PyG GCN'i \%78.5--82.5 verdi; veri ve bölünme doğrudur. Platonov mimarisi iki katmanla \%75.5, aynı mimari Kipf'in eğitim ayarıyla (iki katman) \%71.7 verdi. Sapmanın kaynağı, artık bağlantılı ve katman normalizasyonlu mimarinin az etiketli rejimdeki davranışı ile iki heterofilik graftan aktarılan $L=1$ seçimidir. Eşik gevşetilmedi, değer olduğu gibi raporlandı. Cora'da $m^{*}$ SAGE olduğundan (Tablo~\ref{tab:t2b-hedef}) bu sapma birincil hedefe girmez; GCN'e özgü katman seçimi (H06) koşulmadığı için etkisi sınırlılık olarak ele alınır.
+
+\section{Bulgular}\label{sec:bulgular}
+
+\textbf{Test hedefi kör değildir.} $\Delta^{*}{}_{\mathrm{test}}$ değerleri K3 ve K3.5'te görüldü; ön-kayıtlı kararların hepsi val hedefinden verildi ve K5'teki tek test hesabından sonra hiçbir seçim değişmedi (Bölüm~\ref{sec:yontem-onkayit}).
+
+\subsection{Rakip ölçüler}\label{sec:bulgular-rakip}
+
+Yirmi rakip ölçünün hiçbirinin $\rho_{\mathrm{val}}$ GA'sı sıfırı dışlamıyor (Tablo~\ref{tab:t3-rakip}). Ön-kayıtlı rakip yalnız-eğitim modundaki CPM-KR'dir: $\rho_{\mathrm{val}}=0.49$ [$-0.01$, $0.82$], $\rho_{\mathrm{test}}=0.45$.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Yirmi rakip ölçünün $\Delta^{*}$ ile Spearman $\rho$'su ($n=19$) ve H05 protokolündeki değişimi. Renk yok; $^{\S}$ ve $^{*}$ işaretleri dipnotta.}\label{tab:t3-rakip}\label{tab:t7b-h05-rho}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X ccccc}
+\toprule
+& \multicolumn{2}{c}{Ana protokol (K3.5)} & \multicolumn{3}{c}{H05 (Planetoid \%60/20/20)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Ölçü & $\rho_{\mathrm{val}}$ [\%95 GA] & $\rho_{\mathrm{test}}$$^{\dagger}$ & $\rho_{\mathrm{val}}$ & $\Delta\rho$ & plasebo \%95 \\
+\midrule
+\multicolumn{6}{l}{\textit{Tam graf etiketleri}} \\
+\quad $h_{\mathrm{edge}}$ & 0.15 [$-$0.36, 0.64] & 0.28 & 0.07 & $-$0.08$^{*}$ & 0.04 \\
+\quad $h_{\mathrm{node}}$ & 0.13 [$-$0.39, 0.64] & 0.25 & 0.06 & $-$0.07$^{*}$ & 0.03 \\
+\quad $h_{\mathrm{class}}$ & 0.06 [$-$0.44, 0.57] & 0.15 & $-$0.06 & $-$0.12$^{\S\,*}$ & 0.05 \\
+\quad $h_{\mathrm{adj}}$ & 0.18 [$-$0.38, 0.65] & 0.29 & 0.06 & $-$0.12$^{\S\,*}$ & 0.06 \\
+\quad $\mathrm{LI}_{\mathrm{edge}}$ & $-$0.12 [$-$0.55, 0.40] & $-$0.12 & $-$0.24 & $-$0.12$^{\S\,*}$ & 0.04 \\
+\quad $\mathrm{LI}_{\mathrm{node}}$ & $-$0.15 [$-$0.56, 0.37] & $-$0.16 & $-$0.24 & $-$0.09$^{*}$ & 0.03 \\
+\quad $h_{\mathrm{unb}}$ & 0.09 [$-$0.46, 0.61] & 0.18 & 0.00 & $-$0.09$^{*}$ & 0.02 \\
+\quad $h_{\mathrm{agg}}$ & 0.00 [$-$0.45, 0.47] & 0.01 & $-$0.10 & $-$0.10$^{*}$ & 0.05 \\
+\quad CPM-KR ($h_{\mathrm{KR}}$) & 0.27 [$-$0.26, 0.71] & 0.26 & 0.31 & $+$0.04 & 0.04 \\
+\quad CPM-GNB ($h_{\mathrm{GNB}}$) & 0.38 [$-$0.10, 0.76] & 0.38 & 0.28 & $-$0.11$^{\S\,*}$ & 0.05 \\
+\multicolumn{6}{l}{\textit{Yalnız train etiketleri (sızıntısız)}} \\
+\quad $h_{\mathrm{edge}}$ & 0.17 [$-$0.32, 0.64] & 0.21 & 0.07 & $-$0.10 & 0.17 \\
+\quad $h_{\mathrm{node}}$ & 0.15 [$-$0.33, 0.63] & 0.20 & 0.06 & $-$0.09 & 0.17 \\
+\quad $h_{\mathrm{class}}$ & 0.01 [$-$0.44, 0.51] & 0.03 & $-$0.05 & $-$0.06 & 0.13 \\
+\quad $h_{\mathrm{adj}}$ & 0.18 [$-$0.33, 0.62] & 0.21 & 0.03 & $-$0.15$^{\S}$ & 0.16 \\
+\quad $\mathrm{LI}_{\mathrm{edge}}$ & $-$0.01 [$-$0.48, 0.49] & 0.02 & $-$0.23 & $-$0.22$^{\S\,*}$ & 0.15 \\
+\quad $\mathrm{LI}_{\mathrm{node}}$ & $-$0.05 [$-$0.51, 0.45] & $-$0.02 & $-$0.25 & $-$0.20$^{\S\,*}$ & 0.16 \\
+\quad $h_{\mathrm{unb}}$ & 0.11 [$-$0.42, 0.58] & 0.13 & 0.02 & $-$0.09 & 0.16 \\
+\quad $h_{\mathrm{agg}}$ & $-$0.25 [$-$0.62, 0.20] & $-$0.28 & $-$0.05 & $+$0.20$^{\S\,*}$ & 0.12 \\
+\quad CPM-KR ($h_{\mathrm{KR}}$)$^{\ddagger}$ & 0.49 [$-$0.01, 0.82] & 0.45 & 0.46 & $-$0.03 & 0.11 \\
+\quad CPM-GNB ($h_{\mathrm{GNB}}$) & 0.32 [$-$0.19, 0.74] & 0.32 & 0.22 & $-$0.10$^{*}$ & 0.09 \\
+\botrule
+\end{tabularx}
+\footnotetext{$^{\dagger}$Test hedefi kör değil: $\Delta^{*}{}_{\mathrm{test}}$ K3 ve K3.5'te görüldü; kararlar yalnız val'den verilir. GA: graf-bootstrap, $B=5000$; hiçbir $\rho_{\mathrm{val}}$ GA'sı 0'ı dışlamaz ve ölçüler arası fark test edilmedi ($\rho$ sütunlarında renk yok). $^{\ddagger}$Ön-kayıtlı rakip: sızıntı kuralına uyan ölçüler arasında en yüksek $\rho$; seçim val ve test görülerek yapıldı. $\Delta\rho=\rho_{\mathrm{H05}}-\rho_{\mathrm{K3.5}}$. $^{\S}$Ön-kayıtlı eşik $|\Delta\rho|\ge0.10$ aşıldı (8/20 ölçü). $^{*}$$|\Delta\rho|$ kendi P-a plasebo \%95'inin üstünde (13/20 ölçü). Plasebo \%95: aynı şemada bölünmelerin yeniden örneklenmesinin ürettiği $|\Delta\rho|$'nun \%95'liği (Tablo~\ref{tab:t8d-plasebo}). İşaretler tam değere göredir ve yön taşımaz: $\Delta\rho$'nun artışı ya da azalışı iyi ya da kötü değil, protokol duyarlılığıdır. 0.10 görünen $^{\S}$'siz hücrelerde $|\Delta\rho|<0.10$'dur. CPM ölçüleri iki ondalıkla (BLAS duyarlılığı).}
+\end{table}
+
+Rakibin kabalığı Şekil~\ref{fig:f1-sacilim}(a)'da görülür: eğitim-modu CPM-KR 19 grafın 9'unda tam 0'dır ve bu graflar tek bir sıraya bağlanır; aralarında $\Delta^{*}{}_{\mathrm{val}}$'i 20.16~pp olan roman-empire de vardır. Panel (b) ve (c) aynı graflara sürekli değer veren iki CPM türevidir: ön-kayıtlı H02 (0.62) ve plan dışı $[X\|AX]$ (0.86).
+
+\begin{figure}[!htbp]
+\centering
+\definecolor{c0}{HTML}{0072B2}
+\definecolor{c1}{HTML}{56B4E9}
+\definecolor{c2}{HTML}{D55E00}
+\definecolor{c3}{HTML}{CC79A7}
+\definecolor{c4}{HTML}{000000}
+\definecolor{c5}{HTML}{E69F00}
+\definecolor{c6}{HTML}{009E73}
+\definecolor{c7}{HTML}{7F7F7F}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=0.75cm, y descriptions at=edge left},
+  width=4.6cm, height=5.0cm, scale only axis=false,
+  ymin=-8, ymax=46, grid=major, grid style={gray!20},
+  tick label style={font=\small}, label style={font=\small},
+  title style={font=\small, align=center},
+  ylabel={$\Delta^{*}{}_{\mathrm{val}}$ [pp]},
+  legend style={font=\small, draw=none, column sep=0.25cm},
+  legend cell align=left]
+\nextgroupplot[title={(a) Rival: train CPM-KR\\$\rho_{\mathrm{val}}=0.49$},
+  xlabel={$h_{\mathrm{KR}}$ (train labels)}, xmin=-0.08, xmax=1.08,
+  legend to name=f1lejant, legend columns=4]
+    \addplot[only marks, mark=o, mark size=2.1pt, line width=0.7pt, color=c0, fill=c0!45, restrict expr to domain={\thisrow{ai}}{-0.5:0.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{Platonov-new}
+    \addplot[only marks, mark=square, mark size=2.1pt, line width=0.7pt, color=c1, fill=c1!45, restrict expr to domain={\thisrow{ai}}{0.5:1.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{Platonov-filtered}
+    \addplot[only marks, mark=triangle, mark size=2.1pt, line width=0.7pt, color=c2, fill=c2!45, restrict expr to domain={\thisrow{ai}}{1.5:2.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{Planetoid}
+    \addplot[only marks, mark=diamond, mark size=2.1pt, line width=0.7pt, color=c3, fill=c3!45, restrict expr to domain={\thisrow{ai}}{2.5:3.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{WebKB}
+    \addplot[only marks, mark=star, mark size=2.1pt, line width=0.7pt, color=c4, fill=c4!45, restrict expr to domain={\thisrow{ai}}{3.5:4.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{Actor}
+    \addplot[only marks, mark=otimes, mark size=2.1pt, line width=0.7pt, color=c5, fill=c5!45, restrict expr to domain={\thisrow{ai}}{4.5:5.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{Amazon}
+    \addplot[only marks, mark=pentagon, mark size=2.1pt, line width=0.7pt, color=c6, fill=c6!45, restrict expr to domain={\thisrow{ai}}{5.5:6.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{Coauthor}
+    \addplot[only marks, mark=+, mark size=2.1pt, line width=0.7pt, color=c7, fill=c7!45, restrict expr to domain={\thisrow{ai}}{6.5:7.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{WikiCS}
+    \node[font=\small, align=center, fill=white, inner sep=1pt, anchor=south] (not) at (axis cs:0.45,31) {9 graphs\\tied at $h_{\mathrm{KR}}=0$};
+    \draw[-{Latex[length=1.6mm]}, line width=0.6pt] (not.south west) -- (axis cs:0.03,21.5);
+\nextgroupplot[title={(b) H02 (D)\\$\rho_{\mathrm{val}}=0.62$},
+  xlabel={CPM gain [pp]}, xmin=-8, xmax=25]
+    \addplot[only marks, mark=o, mark size=2.1pt, line width=0.7pt, color=c0, fill=c0!45, restrict expr to domain={\thisrow{ai}}{-0.5:0.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=square, mark size=2.1pt, line width=0.7pt, color=c1, fill=c1!45, restrict expr to domain={\thisrow{ai}}{0.5:1.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=triangle, mark size=2.1pt, line width=0.7pt, color=c2, fill=c2!45, restrict expr to domain={\thisrow{ai}}{1.5:2.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=diamond, mark size=2.1pt, line width=0.7pt, color=c3, fill=c3!45, restrict expr to domain={\thisrow{ai}}{2.5:3.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=star, mark size=2.1pt, line width=0.7pt, color=c4, fill=c4!45, restrict expr to domain={\thisrow{ai}}{3.5:4.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=otimes, mark size=2.1pt, line width=0.7pt, color=c5, fill=c5!45, restrict expr to domain={\thisrow{ai}}{4.5:5.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=pentagon, mark size=2.1pt, line width=0.7pt, color=c6, fill=c6!45, restrict expr to domain={\thisrow{ai}}{5.5:6.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=+, mark size=2.1pt, line width=0.7pt, color=c7, fill=c7!45, restrict expr to domain={\thisrow{ai}}{6.5:7.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+\nextgroupplot[title={(c) $[X\,\|\,AX]$ (K)\\$\rho_{\mathrm{val}}=0.86$},
+  xlabel={CPM gain [pp]}, xmin=-8, xmax=25]
+    \addplot[only marks, mark=o, mark size=2.1pt, line width=0.7pt, color=c0, fill=c0!45, restrict expr to domain={\thisrow{ai}}{-0.5:0.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=square, mark size=2.1pt, line width=0.7pt, color=c1, fill=c1!45, restrict expr to domain={\thisrow{ai}}{0.5:1.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=triangle, mark size=2.1pt, line width=0.7pt, color=c2, fill=c2!45, restrict expr to domain={\thisrow{ai}}{1.5:2.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=diamond, mark size=2.1pt, line width=0.7pt, color=c3, fill=c3!45, restrict expr to domain={\thisrow{ai}}{2.5:3.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=star, mark size=2.1pt, line width=0.7pt, color=c4, fill=c4!45, restrict expr to domain={\thisrow{ai}}{3.5:4.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=otimes, mark size=2.1pt, line width=0.7pt, color=c5, fill=c5!45, restrict expr to domain={\thisrow{ai}}{4.5:5.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=pentagon, mark size=2.1pt, line width=0.7pt, color=c6, fill=c6!45, restrict expr to domain={\thisrow{ai}}{5.5:6.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=+, mark size=2.1pt, line width=0.7pt, color=c7, fill=c7!45, restrict expr to domain={\thisrow{ai}}{6.5:7.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+\end{groupplot}
+\node[anchor=north] at ($(group c2r1.south)+(0,-0.95cm)$) {\pgfplotslegendfromname{f1lejant}};
+\end{tikzpicture}}
+\caption{On dokuz grafta $\Delta^{*}{}_{\mathrm{val}}$ (GNN $-$ ResNet, puan) ile üç öngörücü: (a) rakip train CPM-KR,
+(b) Aile-D kartı H02, (c) Aile-K keşif haritası $[X\|AX]$. Renk ve işaretçi graf ailesini gösterir.}
+\label{fig:f1-sacilim}
+\end{figure}
+
+\subsection{Ön-kayıtlı kartlar (Aile-D)}\label{sec:bulgular-aileD}
+
+Dört ön-kayıtlı kartın hiçbiri rakibi Holm düzeltmesinden ($m=4$) sonra geçmiyor; düzeltilmiş $p$ değerleri val'de ve testte 0.952--1.000 aralığındadır (Tablo~\ref{tab:t4-aileD}). Pozitif $\Delta\rho$ veren tek kart H02'dir ($+0.13$ [$-0.32$, $0.65$]; düzeltmesiz Williams $p=0.593$). Şekil~\ref{fig:f2-orman}'de Aile-D'nin dört GA'sı val'de ve testte sıfırı içerir; yalnız Aile-K'daki $[X\|AX]$'in val GA'sı düzeltmesiz olarak sıfırı dışlar ($[0.03, 0.80]$), test GA'sı dışlamaz ($[-0.01, 0.77]$). LOGO eşik kuralıyla hiçbir kart çoğunluk tabanını (val 17/19) aşmıyor. Ön-kayıtlı ikincil ve duyarlılık analizlerinin hiçbiri bu kararları değiştirmedi (Ek~\ref{sec:ek-tekrar}, Tablo~\ref{tab:t9-ikincil}).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Aile-D (doğrulayıcı, ön-kayıtlı) kartları: rakibe göre $\Delta\rho$, \%95 GA, Holm ($m=4$) $p$ ve LOGO işaret kararı. Renk: \kotu{ÖLDÜR}; anlamlı fark yok.}\label{tab:t4-aileD}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc}
+\toprule
+Kart & Hedef & $\rho$ & $\Delta\rho$ [\%95 GA] & Holm $p$ (W/B) & LOGO & Karar \\
+\midrule
+H01 & val & 0.49 & $-$0.00 [$-$0.26, 0.26] & 1.000/1.000 & 17/19 & \kotu{ÖLDÜR} \\
+ & test$^{\dagger}$ & 0.54 & $+$0.09 [$-$0.19, 0.41] & 1.000/1.000 & 16/19 &  \\
+\addlinespace[2pt]
+H02 & val & 0.62 & $+$0.13 [$-$0.32, 0.65] & 1.000/1.000 & 16/19 & \kotu{ÖLDÜR} \\
+ & test$^{\dagger}$ & 0.57 & $+$0.12 [$-$0.31, 0.59] & 1.000/1.000 & 15/19 &  \\
+\addlinespace[2pt]
+H03 & val & 0.42 & $-$0.07 [$-$0.60, 0.45] & 1.000/1.000 & 15/19 & \kotu{ÖLDÜR} \\
+ & test$^{\dagger}$ & 0.38 & $-$0.07 [$-$0.65, 0.51] & 1.000/1.000 & 16/19 &  \\
+\addlinespace[2pt]
+H04 & val & 0.15 & $-$0.34 [$-$0.86, 0.25] & 1.000/0.952 & 17/19 & \kotu{ÖLDÜR} \\
+ & test$^{\dagger}$ & 0.19 & $-$0.26 [$-$0.83, 0.34] & 1.000/1.000 & 13/19 &  \\
+\midrule
+Rakip$^{a}$ & val & 0.49 & referans & -- & 17/19 & -- \\
+ & test$^{\dagger}$ & 0.45 & referans & -- & -- & -- \\
+\botrule
+\end{tabular*}
+\footnotetext{$^{\dagger}$Test hedefi kör değil: $\Delta^{*}{}_{\mathrm{test}}$ K3 ve K3.5'te görüldü; kararlar yalnız val'den verilir. $^{a}$Rakip: train-modu CPM-KR. H01: CPM-KR sürekli doğruluk farkı; H02: CPM, $\phi=[X\|D^{-1}AX]$; H03: $h^{\mathrm{train}}{}_{\mathrm{adj}}(1-\hat a_{\mathrm{norm}})$; H04: $P(h_v>0.5)$. Karar val'den (Bölüm~\ref{sec:yontem-istatistik}). LOGO: tek graf dışarıda işaret kararı doğru graf sayısı; çoğunluk tabanı val 17/19, test 16/19.}
+\end{table}
+\begin{figure}[!htbp]
+\centering
+\definecolor{aileD}{HTML}{0072B2}
+\definecolor{aileK}{HTML}{E69F00}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.4cm, height=6.6cm,
+  xmin=-0.95, xmax=0.95, ymin=-0.05, ymax=7.25,
+  ytick={6,5,4,3,1.5,0.5}, yticklabels={{H01},{H02},{H03},{H04},{$[X\,\|\,AX]$},{$D^{-1}AX$}}, y tick label style={font=\small},
+  tick label style={font=\small}, label style={font=\small},
+  xlabel={$\Delta\rho$ relative to train CPM-KR (95\% graph-bootstrap CI)},
+  xmajorgrids, grid style={gray!20}, axis on top=false,
+  legend style={font=\small, draw=none, at={(0.5,-0.24)}, anchor=north, legend columns=4, column sep=0.3cm},
+  legend cell align=left]
+  \draw[gray!70, dashed, line width=0.8pt] (axis cs:0,-0.05) -- (axis cs:0,7.25);
+  \draw[gray!50, line width=0.5pt] (axis cs:-0.95,2.3) -- (axis cs:0.95,2.3);
+  \node[anchor=south west, font=\small, text=aileD, fill=white, inner sep=1pt] at (axis cs:-0.93,6.42) {D: confirmatory, pre-registered (Holm $m=4$)};
+  \node[anchor=north west, font=\small, text=aileK!80!black, fill=white, inner sep=1pt] at (axis cs:-0.93,2.24) {K: exploratory (no selection correction)};
+    \addplot[only marks, mark=*, mark size=2.2pt, color=aileD, line width=0.8pt, restrict expr to domain={\thisrow{fam}}{-0.5:0.5}, unbounded coords=discard, error bars/.cd, x dir=both, x explicit, error bar style={line width=1.3pt}, error mark=|] table[x=dv, y=yv, x error minus=dv_em, x error plus=dv_ep] {\figdatadir/f2_orman.dat};
+    \addlegendentry{D, val}
+    \addplot[only marks, mark=square, mark size=2.2pt, color=aileD, line width=0.8pt, fill=white, restrict expr to domain={\thisrow{fam}}{-0.5:0.5}, unbounded coords=discard, error bars/.cd, x dir=both, x explicit, error bar style={line width=1.3pt}, error mark=|] table[x=dt, y=yt, x error minus=dt_em, x error plus=dt_ep] {\figdatadir/f2_orman.dat};
+    \addlegendentry{D, test (not blind)}
+    \addplot[only marks, mark=diamond*, mark size=2.2pt, color=aileK!80!black, line width=0.8pt, restrict expr to domain={\thisrow{fam}}{0.5:1.5}, unbounded coords=discard, error bars/.cd, x dir=both, x explicit, error bar style={line width=1.3pt}, error mark=|] table[x=dv, y=yv, x error minus=dv_em, x error plus=dv_ep] {\figdatadir/f2_orman.dat};
+    \addlegendentry{K, val}
+    \addplot[only marks, mark=diamond, mark size=2.2pt, color=aileK!80!black, line width=0.8pt, fill=white, restrict expr to domain={\thisrow{fam}}{0.5:1.5}, unbounded coords=discard, error bars/.cd, x dir=both, x explicit, error bar style={line width=1.3pt}, error mark=|] table[x=dt, y=yt, x error minus=dt_em, x error plus=dt_ep] {\figdatadir/f2_orman.dat};
+    \addlegendentry{K, test (not blind)}
+\end{axis}
+\end{tikzpicture}}
+\caption{Rakip train CPM-KR'ye göre $\Delta\rho$ (Spearman farkı) ve \%95 graf-bootstrap GA'sı ($B=5000$, $n=19$).
+Dolu işaretçi val hedefi, boş işaretçi test hedefi (kör değil). Kesikli çizgi: fark yok. D/K: Aile-D/Aile-K.}
+\label{fig:f2-orman}
+\end{figure}
+
+\subsection{Çözünürlük ve güç}\label{sec:bulgular-guc}
+
+Sonuç belirsizdir: veri, kartların rakipten iyi ya da kötü olduğuna karar vermeye yetmez (Tablo~\ref{tab:t8e-mde}). Kararlardan sonra eklenen güç benzetimine göre $n=19$'da \%80 güçle saptanabilir en küçük $\Delta\rho$, adayın rakiple korelasyonuna göre 0.29 ile 0.40 arasındadır (Holm altında 0.32--0.44). Rakiple zayıf ilişkili H02'de ($r_{xz}=0.15$) geçerli en büyük farkta (0.425) bile güç 0.77'dir. Aşağı kalmama da gösterilemiyor: val'de $\delta=0.2$ marjını hiçbir kart sağlamaz.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Çözünürlük: $n=19$'da \%80 güçle saptanabilir en küçük $\Delta\rho$ ve kartların rakipten kötü olmaması için gereken marj. Renk yok.}\label{tab:t8e-mde}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X cccc}
+\toprule
+\multicolumn{5}{l}{\textit{A. Saptanabilir en küçük $\Delta\rho$ (\%80 güç, $n=19$; benzetim)}} \\
+$r_{xz}$ senaryosu & $\alpha=0.05$ & $\alpha=0.05$, 9 bağ & Holm $m=4$ & gereken $\rho_{xy}$ \\
+\midrule
+\quad 0.155 (H02 gözlenen) & $>$0.425$^{a}$ & $>$0.425$^{a}$ & $>$0.425$^{a}$ & $\ge$0.92 \\
+\quad 0.50 & 0.40 & 0.40 & 0.44 & 0.89 \\
+\quad 0.548 ((i) gözlenen) & 0.40 & 0.39 & 0.43 & 0.89 \\
+\quad 0.80 & 0.31 & 0.31 & 0.34 & 0.80 \\
+\quad 0.834 (H01 gözlenen) & 0.29 & 0.29 & 0.32 & 0.78 \\
+\midrule
+\multicolumn{5}{l}{\textit{B. Rakipten kötü olmama: $\Delta\rho$ ve \%90 GA (bootstrap)}} \\
+Kart & val & gereken marj & test$^{\dagger}$ & gereken marj \\
+\quad H01 & $-$0.00 [$-$0.22, 0.21] & 0.22 & $+$0.09 [$-$0.14, 0.34] & 0.14 \\
+\quad H02 & $+$0.13 [$-$0.25, 0.55] & 0.25 & $+$0.12 [$-$0.24, 0.50] & 0.24 \\
+\quad H03 & $-$0.07 [$-$0.51, 0.35] & 0.51 & $-$0.07 [$-$0.55, 0.42] & 0.55 \\
+\quad H04 & $-$0.34 [$-$0.78, 0.15] & 0.78 & $-$0.26 [$-$0.73, 0.24] & 0.73 \\
+\botrule
+\end{tabularx}
+\footnotetext{$^{\dagger}$Test hedefi kör değil: $\Delta^{*}{}_{\mathrm{test}}$ K3 ve K3.5'te görüldü; kararlar yalnız val'den verilir. A: Gauss kopulası, Williams T2 çift yönlü, $R=4000$, $\rho_{zy}=0.49$; 9 bağ: rakibin 9 sıfırı. $^{a}$Geçerli korelasyon matrisinin izin verdiği en büyük farkta bile güç 0.77 (Holm 0.53). Gereken $\rho_{xy}=\rho_{zy}+$MDE. B: gereken marj $=-q_{05}$; $\delta=0.2$ marjında aşağı kalmama val'de hiçbir kartta, testte H01 sağlanır. Aile-K, betimsel.}
+\end{table}
+
+Şekil~\ref{fig:f4-guc} yalnız planlama içindir: gözlenen H02 farkı gerçekse onu \%80 güçle ayırt etmek 400--600 bağımsız graf ister; $[X\|AX]$ için gözlenen etki doğruysa $\approx$ 23--32, yarıya inerse $\approx$ 125 graf gerekir.
+
+\begin{figure}[!htbp]
+\centering
+\definecolor{aileD}{HTML}{0072B2}
+\definecolor{aileK}{HTML}{E69F00}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{semilogxaxis}[
+  width=12.4cm, height=6.8cm, xmin=15, xmax=1250, ymin=0, ymax=1.04,
+  xtick={19,30,50,100,200,400,1000}, xticklabels={19,30,50,100,200,400,1000}, log ticks with fixed point,
+  ytick={0,0.2,0.4,0.6,0.8,1}, grid=major, grid style={gray!20},
+  tick label style={font=\small}, label style={font=\small},
+  xlabel={Number of independent graphs $n$ (log scale)},
+  ylabel={Power (Williams $T_2$, two-sided $\alpha=0.05$)},
+  legend style={font=\small, draw=none, at={(0.5,-0.22)}, anchor=north, legend columns=3, column sep=0.3cm},
+  legend cell align=left]
+  \draw[gray!70, dashed, line width=0.8pt] (axis cs:15,0.8) -- (axis cs:1250,0.8);
+  \draw[gray!70, dotted, line width=1.0pt] (axis cs:19,0) -- (axis cs:19,1.04);
+  \node[anchor=south west, font=\small, fill=white, inner sep=1pt] at (axis cs:190,0.81) {80\% power};
+  \node[anchor=north west, font=\small, fill=white, inner sep=1pt, align=left] at (axis cs:19.6,0.47) {$n=19$};
+  \addplot[aileD, line width=1.6pt, mark=*, mark size=1.4pt] table[x=n, y=obs] {\figdatadir/f4_h02.dat};
+  \addlegendentry{H02, observed $\Delta\rho$ (D)}
+  \addplot[aileD, line width=1.6pt, dashed, mark=o, mark size=1.4pt, mark options={solid}] table[x=n, y=half] {\figdatadir/f4_h02.dat};
+  \addlegendentry{H02, half effect}
+  \addplot[draw=none, forget plot] coordinates {(19,0)};
+  \addlegendimage{empty legend}\addlegendentry{}
+  \addplot[aileK!85!black, line width=1.6pt, mark=diamond*, mark size=1.6pt] table[x=n, y=val] {\figdatadir/f4_i.dat};
+  \addlegendentry{$[X\|AX]$, observed (val; K)}
+  \addplot[aileK!85!black, line width=1.6pt, dash dot, mark=diamond, mark size=1.6pt, mark options={solid}] table[x=n, y=test] {\figdatadir/f4_i.dat};
+  \addlegendentry{$[X\|AX]$, observed (test, not blind)}
+  \addplot[aileK!85!black, line width=1.6pt, dashed, mark=diamond, mark size=1.6pt, mark options={solid}] table[x=n, y=half] {\figdatadir/f4_i.dat};
+  \addlegendentry{$[X\|AX]$, half effect}
+\end{semilogxaxis}
+\end{tikzpicture}}
+\caption{Rakip train CPM-KR'ye karşı bağımlı-korelasyon testinin gücü, graf sayısına göre (Gauss kopulası benzetimi;
+H02 için 4000, $[X\|AX]$ için 4000 tekrar). Kesikli yatay çizgi \%80 güç; noktalı dikey çizgi bu çalışmanın $n=19$'u. Yalnız planlama içindir; D/K: Aile-D/Aile-K.}
+\label{fig:f4-guc}
+\end{figure}
+
+\subsection{Protokol duyarlılığı (Aile-P)}\label{sec:bulgular-protokol}
+
+H05 altında (random20 yerine \%60/20/20; Bölüm~\ref{sec:yontem-aileP}) Planetoid'in 15 bölünmesinin 15'inde $\Delta^{*}$ küçüldü (Şekil~\ref{fig:f3-planetoid}). cora'da kazanç 27.4~pp'den 13.9~pp'ye indi ($\Delta\Delta^{*}=-13.5$ [$-16.3$, $-10.7$]); göreli küçülme cora'da \%49, citeseer ve pubmed'de \%75'tir. Ön-kayıtlı BULGU ölçütü cora ve citeseer'da sağlandı, pubmed'de $2\sigma$ eşiği aşılmadı (Tablo~\ref{tab:t7a-h05}).
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Aile-P (protokol, H05): Planetoid split şeması random20'den \%60/20/20'ye geçince $\Delta^{*}{}_{\mathrm{val}}$ [pp]. Renk: \kotu{kırmızı eğik} ön-kayıtlı BULGU eşiğini aşar.}\label{tab:t7a-h05}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc}
+\toprule
+Graf & random20 (K3) & \%60/20/20 (H05) & $\Delta\Delta^{*}$ [\%95 GA] & $2\sigma$ eşiği & $m^{*}$ (H05) \\
+\midrule
+Cora & 27.4 & 13.9 & \kotu{$-$13.5 [$-$16.3, $-$10.7]} & 3.3 & SAGE \\
+CiteSeer & 13.2 & 3.3 & \kotu{$-$9.9 [$-$14.5, $-$5.3]} & 7.6 & SAGE \\
+PubMed & 6.5 & 1.6 & $-$4.9 [$-$8.8, $-$0.9] & 6.3 & SAGE \\
+\botrule
+\end{tabular*}
+\footnotetext{BULGU ölçütü (i): $|\Delta\Delta^{*}|>2\sigma_{\mathrm{split}}$ ve GA 0'ı dışlar (ön-kayıtlı protokol kuralı). Planetoid'in 15 split'inin 15'inde $\Delta^{*}$ azaldı.}
+\end{table}
+\begin{figure}[!htbp]
+\centering
+\definecolor{h05}{HTML}{D55E00}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=0.55cm, y descriptions at=edge left},
+  width=4.7cm, height=5.4cm, xmin=-0.38, xmax=1.38, ymin=-1, ymax=34,
+  xtick={0,1}, xticklabels={{random20\\(K3)},{60/20/20\\(H05)}}, x tick label style={align=center, font=\small},
+  tick label style={font=\small}, label style={font=\small}, title style={font=\small},
+  ymajorgrids, grid style={gray!20},
+  legend style={font=\small, draw=none, at={(0.03,0.03)}, anchor=south west, fill=white}]
+\nextgroupplot[title={(a) Cora}, ylabel={$\Delta^{*}{}_{\mathrm{val}}$ [pp]}]
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s0] {\figdatadir/f3_cora.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s1] {\figdatadir/f3_cora.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s2] {\figdatadir/f3_cora.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s3] {\figdatadir/f3_cora.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s4] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s0] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s0] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s1] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s1] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s2] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s2] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s3] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s3] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s4] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s4] {\figdatadir/f3_cora.dat};
+    \addplot[black, line width=1.6pt, mark=square*, mark size=2.0pt, mark options={fill=white}] table[x=xm, y=ort] {\figdatadir/f3_cora.dat};
+    \addlegendentry{split mean}
+    \node[anchor=north east, font=\small, align=right, fill=white, inner sep=1pt] at (rel axis cs:0.97,0.97) {$\Delta\Delta^{*}=-13.5$\\[1pt]$[-16.3,\,-10.7]$};
+\nextgroupplot[title={(b) CiteSeer}]
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s0] {\figdatadir/f3_citeseer.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s1] {\figdatadir/f3_citeseer.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s2] {\figdatadir/f3_citeseer.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s3] {\figdatadir/f3_citeseer.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s4] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s0] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s0] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s1] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s1] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s2] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s2] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s3] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s3] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s4] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s4] {\figdatadir/f3_citeseer.dat};
+    \addplot[black, line width=1.6pt, mark=square*, mark size=2.0pt, mark options={fill=white}] table[x=xm, y=ort] {\figdatadir/f3_citeseer.dat};
+    \node[anchor=north east, font=\small, align=right, fill=white, inner sep=1pt] at (rel axis cs:0.97,0.97) {$\Delta\Delta^{*}=-9.9$\\[1pt]$[-14.5,\,-5.3]$};
+\nextgroupplot[title={(c) Pubmed}]
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s0] {\figdatadir/f3_pubmed.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s1] {\figdatadir/f3_pubmed.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s2] {\figdatadir/f3_pubmed.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s3] {\figdatadir/f3_pubmed.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s4] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s0] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s0] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s1] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s1] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s2] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s2] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s3] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s3] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s4] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s4] {\figdatadir/f3_pubmed.dat};
+    \addplot[black, line width=1.6pt, mark=square*, mark size=2.0pt, mark options={fill=white}] table[x=xm, y=ort] {\figdatadir/f3_pubmed.dat};
+    \node[anchor=north east, font=\small, align=right, fill=white, inner sep=1pt] at (rel axis cs:0.97,0.97) {$\Delta\Delta^{*}=-4.9$\\[1pt]$[-8.8,\,-0.9]$};
+\end{groupplot}
+\end{tikzpicture}}
+\caption{Planetoid graflarında split şeması değişince $\Delta^{*}{}_{\mathrm{val}}$: boş daire random20 (K3), dolu daire
+sınıf-tabakalı \%60/20/20 (Aile-P, H05). Gri çizgi aynı split'i birleştirir; kare ortalamadır (yana kaydırıldı). Sağ üstte ortalama fark ve \%95 GA [pp].}
+\label{fig:f3-planetoid}
+\end{figure}
+
+Küçülmeyi taban model sürükler: cora'da ResNet'in val skoru 49.5'ten 74.2'ye, SAGE'inki 76.8'den 88.1'e çıktı. Etiketler bollaşınca grafı kullanmayan model açığın çoğunu kendisi kapatır.
+
+Yeniden hesaplanan yirmi ölçünün 8'inde $\rho_{\mathrm{val}}$ ön-kayıtlı 0.10 eşiğinden fazla oynadı; en büyük değişim 0.22'dir (eğitim-modu $\mathrm{LI}_{\mathrm{edge}}$; Tablo~\ref{tab:t7b-h05-rho}, $^{\S}$ işareti). Kararlardan sonra eklenen muhafazakâr bir plasebo, mevcut beş bölünmeyi 3'e 2 alt kümelere ayırır ve bölünme ile tohum gürültüsünü birlikte içerir (Bölüm~\ref{sec:yontem-aileP}, Ek~\ref{sec:ek-tekrar}, Tablo~\ref{tab:t8d-plasebo}). Bu plaseboya göre 8 ölçünün oynaması ($P=0.039$), en büyük oynama ($P=0.007$) ve medyan oynama ($P<0.001$) gürültü tabanının üstündedir; 20 ölçünün 13'ü kendi plasebo \%95'ini aşar ($^{*}$ işareti). Asıl ilgilenilen nicelik ise tabandan ayırt edilemez: H02'nin rakipten farkı $+0.13$'ten $+0.06$'ya indi, ama bu düşüş için $P=0.097$'dir (daha liberal P-c'de 0.018). En iyi rakibin kimliği değişmedi.
+
+\subsection{Keşif: \texorpdfstring{$[X\|AX]$}{[X||AX]} haritası ve şüpheci denetim (Aile-K)}\label{sec:bulgular-kesif}
+
+Karar almayan Aile-K'nın iki ablasyon haritası, (i) $[X\|AX]$ ve (ii) $D^{-1}AX$, H01 ve H02 ile birlikte komşu bloğunda $D^{-1}$ ve ego bloğu var/yok biçiminde bir 2$\times$2 düzen kurar (Bölüm~\ref{sec:yontem-aileK}, Tablo~\ref{tab:t6-ablasyon}). Ayrıştırma bir etkileşimle uyumludur (Tablo~\ref{tab:t11-2x2}, B paneli): ego bloğunun etkisi ham toplamda $+0.38$ [$0.02$, $0.85$], $D^{-1}$ altında $+0.12$ [$-0.25$, $0.57$]'dir; etkileşim val'de $-0.25$ [$-0.55$, $-0.004$] (ham $p=0.047$), testte $-0.21$ [$-0.53$, $0.08$]. Val GA'sının üst ucu, $\rho$'nun $\pm0.03$'lük iş parçacığı belirsizliği içinde sıfırdan ayırt edilemez (Bölüm~\ref{sec:deney}). Türetimin tek bloklu harita için öngördüğü denklik (Bölüm~\ref{sec:yontem-aileK}) sayısal olarak da doğrulandı: (ii) ile dereceyle ağırlıklı etiketli $AX$-KR'nin graf değerleri arasında Spearman 1.00'dır.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Ablasyon merdiveni ve 2$\times$2 ayrıştırması ($D^{-1}$ $\times$ ego bloğu): $\rho$, rakibe göre $\Delta\rho$ ve kontrastlar; val, test, H05. Renk yok.}\label{tab:t6-ablasyon}\label{tab:t11-2x2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X cccccc}
+\toprule
+& \multicolumn{2}{c}{Val} & \multicolumn{2}{c}{Test$^{\dagger}$} & \multicolumn{2}{c}{H05 (val)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Satır: $\phi$ & $\rho$ & $\Delta\rho$ [\%95 GA] & $\rho$ & $\Delta\rho$ & $\rho$ & $\Delta\rho$ \\
+\midrule
+Rakip train CPM-KR: $p$-skoru & 0.49 & referans & 0.45 & referans & 0.46 & referans \\
+\multicolumn{7}{l}{\textit{A. Merdiven (2$\times$2 hücreleri); Aile-D ön-kayıtlı, Aile-K keşif}} \\
+\quad H01 (D): $AX$ & 0.49 & $-$0.00 [$-$0.26, 0.26] & 0.54 & $+$0.09 & 0.42 & $-$0.04 \\
+\quad (ii) (K): $D^{-1}AX$ & 0.50 & $+$0.01 [$-$0.39, 0.41] & 0.53 & $+$0.08 & 0.42 & $-$0.04 \\
+\quad (i) (K) keşif: $[X\|AX]$ & 0.86 & $+$0.37 [0.03, 0.80] & 0.79 & $+$0.34 & 0.80 & $+$0.34 \\
+\quad H02 (D): $[X\|D^{-1}AX]$ & 0.62 & $+$0.13 [$-$0.32, 0.65] & 0.57 & $+$0.12 & 0.52 & $+$0.06 \\
+\midrule
+\multicolumn{7}{l}{\textit{B. 2$\times$2 ayrıştırma (Aile-K, post-hoc): etki [\%95 GA]}} \\
+Kontrast & \multicolumn{2}{c}{Val} & \multicolumn{2}{c}{Test$^{\dagger}$} & \multicolumn{2}{c}{ham $p$ (val/test)} \\
+\quad $D^{-1}$, egosuz: (ii) $-$ H01 & \multicolumn{2}{c}{$+$0.01 [$-$0.33, 0.39]} & \multicolumn{2}{c}{$-$0.01 [$-$0.36, 0.33]} & \multicolumn{2}{c}{0.946 / 0.960} \\
+\quad $D^{-1}$, egolu: H02 $-$ (i) & \multicolumn{2}{c}{$-$0.24 [$-$0.58, 0.06]} & \multicolumn{2}{c}{$-$0.22 [$-$0.57, 0.06]} & \multicolumn{2}{c}{0.117 / 0.123} \\
+\quad ego, ham toplam: (i) $-$ H01 & \multicolumn{2}{c}{$+$0.38 [0.02, 0.85]} & \multicolumn{2}{c}{$+$0.25 [$-$0.15, 0.74]} & \multicolumn{2}{c}{0.037 / 0.225} \\
+\quad ego, $D^{-1}$ altında: H02 $-$ (ii) & \multicolumn{2}{c}{$+$0.12 [$-$0.25, 0.57]} & \multicolumn{2}{c}{$+$0.04 [$-$0.40, 0.49]} & \multicolumn{2}{c}{0.592 / 0.862} \\
+\quad ana etki $D^{-1}$ & \multicolumn{2}{c}{$-$0.12 [$-$0.43, 0.20]} & \multicolumn{2}{c}{$-$0.12 [$-$0.42, 0.16]} & \multicolumn{2}{c}{0.445 / 0.400} \\
+\quad ana etki ego & \multicolumn{2}{c}{$+$0.25 [$-$0.08, 0.69]} & \multicolumn{2}{c}{$+$0.15 [$-$0.23, 0.59]} & \multicolumn{2}{c}{0.174 / 0.475} \\
+\quad etkileşim & \multicolumn{2}{c}{$-$0.25 [$-$0.55, $-$0.004]} & \multicolumn{2}{c}{$-$0.21 [$-$0.53, 0.08]} & \multicolumn{2}{c}{0.047 / 0.142} \\
+\botrule
+\end{tabularx}
+\footnotetext{$^{\dagger}$Test hedefi kör değil: $\Delta^{*}{}_{\mathrm{test}}$ K3 ve K3.5'te görüldü; kararlar yalnız val'den verilir. Ana etki: iki koşul üzerinden ortalama fark; etkileşim: (H02 $-$ (i)) $-$ ((ii) $-$ H01). Kontrast GA'ları ve $p$'ler graf-bootstrap ($B=5000$), seçim düzeltmesiz ve betimseldir. (i)'nin rakibe göre val GA'sı düzeltmesiz 0'ı dışlar; seçim düzeltmeli $p$ 0.056--0.355 (Holm $m=6$, Bonferroni $m=12$, max-$|T|$; Tablo~\ref{tab:t8c-catallanma}). H05: Planetoid split şeması \%60/20/20.}
+\end{table}
+
+(i)'nin rakibe göre $\Delta\rho$'su val, test ve H05 hedeflerinde $+0.34$ ile $+0.37$ arasındadır. $|\rho_{\mathrm{val}}|$ ön-kayıtlı İNCELE eşiğini (0.80) aştığı için (i) dört yönden denetlendi. \textit{Vekil:} etiketsiz graf istatistiklerinin (i) ile ilişkisi mutlak değerce en çok 0.40'tır; bunlar kontrol edildiğinde (i)'nin kısmi korelasyonu 0.84--0.88 aralığında kalır (Ek~\ref{sec:ek-tekrar}, Tablo~\ref{tab:t8a-vekil}).
+
+\textit{Etkili gözlem:} LOFO, LOGO ve L2O altkümelerinde (i)'nin en küçük $\rho$'su sırasıyla 0.82, 0.84 ve 0.81'dir (Şekil~\ref{fig:f5-disarida}; Ek~\ref{sec:ek-tekrar}, Tablo~\ref{tab:t8b-disarida}); sıralama tek bir aileye ya da grafa dayanmıyor. L2O alt örnekleri 19 grafın 17'sini paylaştığından bu bağımsız kanıt değildir.
+
+\begin{figure}[!htbp]
+\centering
+\definecolor{aileD}{HTML}{0072B2}
+\definecolor{aileK}{HTML}{E69F00}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 2, vertical sep=1.9cm},
+  width=12.4cm, tick label style={font=\small}, label style={font=\small}, title style={font=\small},
+  grid style={gray!20}]
+\nextgroupplot[height=6.0cm, xmin=0.3, xmax=11.7, ymin=0.2, ymax=1.0, ymajorgrids,
+  title={(a) Spearman $\rho$ with $\Delta^{*}{}_{\mathrm{val}}$ after leaving out families, graphs or graph pairs},
+  ylabel={$\rho$}, xtick={2,6,10},
+  xticklabels={{leave one family out (8)},{leave one graph out (19)},{leave two graphs out (171)}},
+  legend to name=f5lejant, legend style={font=\small, draw=none, legend columns=4, column sep=0.3cm},
+  legend cell align=left]
+    \draw[black, dotted, line width=1.0pt] (axis cs:0.3,0.490813) -- (axis cs:11.7,0.490813);
+    \draw[aileD, dotted, line width=1.0pt] (axis cs:0.3,0.621053) -- (axis cs:11.7,0.621053);
+    \draw[aileK!85!black, dotted, line width=1.0pt] (axis cs:0.3,0.863158) -- (axis cs:11.7,0.863158);
+    \addplot[boxplot={draw position=1, box extend=0.62, draw direction=y}, draw=black, fill=black!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=rakip] {\figdatadir/f5_lofo.dat};
+    \addplot[boxplot={draw position=2, box extend=0.62, draw direction=y}, draw=aileD, fill=aileD!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=H02] {\figdatadir/f5_lofo.dat};
+    \addplot[boxplot={draw position=3, box extend=0.62, draw direction=y}, draw=aileK!85!black, fill=aileK!85!black!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=i] {\figdatadir/f5_lofo.dat};
+    \addplot[boxplot={draw position=5, box extend=0.62, draw direction=y}, draw=black, fill=black!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=rakip] {\figdatadir/f5_logo.dat};
+    \addplot[boxplot={draw position=6, box extend=0.62, draw direction=y}, draw=aileD, fill=aileD!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=H02] {\figdatadir/f5_logo.dat};
+    \addplot[boxplot={draw position=7, box extend=0.62, draw direction=y}, draw=aileK!85!black, fill=aileK!85!black!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=i] {\figdatadir/f5_logo.dat};
+    \addplot[boxplot={draw position=9, box extend=0.62, draw direction=y}, draw=black, fill=black!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=rakip] {\figdatadir/f5_l2o.dat};
+    \addplot[boxplot={draw position=10, box extend=0.62, draw direction=y}, draw=aileD, fill=aileD!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=H02] {\figdatadir/f5_l2o.dat};
+    \addplot[boxplot={draw position=11, box extend=0.62, draw direction=y}, draw=aileK!85!black, fill=aileK!85!black!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=i] {\figdatadir/f5_l2o.dat};
+    \addlegendimage{area legend, draw=black, fill=black!22}\addlegendentry{rival train CPM-KR}
+    \addlegendimage{area legend, draw=aileD, fill=aileD!22}\addlegendentry{H02 (D)}
+    \addlegendimage{area legend, draw=aileK!85!black, fill=aileK!22}\addlegendentry{$[X\|AX]$ (K)}
+    \addlegendimage{black, dotted, line width=1.0pt}\addlegendentry{all 19 graphs}
+\nextgroupplot[height=3.6cm, xmin=-0.15, xmax=0.6, ymin=0.4, ymax=2.6, xmajorgrids,
+  title={(b) Leave two graphs out: $\Delta\rho$ relative to the rival (171 pairs)},
+  xlabel={$\Delta\rho$}, ytick={1,2}, yticklabels={{H02},{$[X\|AX]$}}]
+    \draw[gray!70, dashed, line width=0.8pt] (axis cs:0,0.4) -- (axis cs:0,2.6);
+    \addplot[boxplot={draw position=1, box extend=0.5, draw direction=x}, draw=aileD, fill=aileD!22, line width=0.9pt, mark=*, mark size=0.9pt]
+      table[y=d_H02] {\figdatadir/f5_l2o.dat};
+    \addplot[boxplot={draw position=2, box extend=0.5, draw direction=x}, draw=aileK!85!black, fill=aileK!22, line width=0.9pt, mark=*, mark size=0.9pt]
+      table[y=d_i] {\figdatadir/f5_l2o.dat};
+    \node[anchor=west, font=\small, fill=white, inner sep=1pt] at (axis cs:0.36,1) {$\Delta\rho>0$: 158/171};
+    \node[anchor=west, font=\small, fill=white, inner sep=1pt] at (axis cs:-0.13,2) {$\Delta\rho>0$: 171/171};
+\end{groupplot}
+\node[anchor=north] at ($(group c1r2.south)+(0,-1.25cm)$) {\pgfplotslegendfromname{f5lejant}};
+\end{tikzpicture}}
+\caption{Dışarıda bırakma dağılımları (betimsel, Aile-K denetimi). (a) Kutu: kalan graflarda Spearman $\rho$ (bıyık 1.5 IQR);
+noktalı çizgi 19 grafın tamamı. (b) İki graf dışarıda bırakılınca rakibe göre $\Delta\rho$; kesikli çizgi fark yok. Alt örnekler örtüşür, bağımsız kanıt değildir. D/K: Aile-D/Aile-K.}
+\label{fig:f5-disarida}
+\end{figure}
+
+\textit{Veri yolu:} (i) ile H01 yalnız ego bloğunda ayrışır, ama $\rho$'ları 0.86 ve 0.49'dur; fark önce veri yolu yapaylığı olarak soruşturuldu. Ego bloğu sıfırlanınca sonuç H01'e döner, çekirdekteki norm kırpma sabiti on kat değiştirilince iki $\rho$ da değişmez, izole düğümler (4 graf) çıkarılınca (i) 0.86'da kalır. Ego bloğu eğitim çekirdeğinin koşulunu düzeltir: $AX$'te 19 grafın 11'inde sayısal olarak tekil olan çekirdek $[X\|AX]$'te yalnız birinde tekildir. Ancak (i)$-$H01 farkı tekil olan ve olmayan graflar arasında ayırt edilemez (Mann--Whitney $p=0.31$); mekanizma yalnız kısmen açıklanmıştır.
+
+\textit{Ego ölçeği:} Şekil~\ref{fig:f8-alfa}'daki üç kat aralıklı ızgarada $[\lambda X\|AX]$'in tepesi $\lambda=1$'dedir (0.86); $\rho_{\mathrm{val}}$, $\lambda=0.3$'te 0.70'e, $\lambda=3$'te 0.44'e iner, blokları ayrı ayrı birim norma getirmek 0.50 verir. Bu düşüş nokta tahminlerine dayanır: $\lambda=1$ ile $\lambda=3$'ün GA'ları ([$0.61$, $0.97$] ve [$-0.04$, $0.77$]) örtüşür. $\lambda=10$'daki 0.19 ise kırılganlık kanıtı sayılmaz: büyük $\lambda$'da harita $X$'e yakınsar ve sinyal yapısal olarak kaybolur (Bölüm~\ref{sec:yontem-aileK}). H02 eğrinin sağ koluna düşer: $[X\|D^{-1}AX]$, düğüm başına $d_v$ ego ağırlığı taşıyan $[dX\|AX]$'e denktir ve derecesi 1'i aşan düğümlerde ego ağırlığı 1'in üstündedir; tek sabitli karşılığı $[d_{\mathrm{med}}X\|AX]$ 0.54 verir (H02: 0.62). Bu, etkileşimin yönünü betimsel olarak açıklar.
+
+\begin{figure}[!htbp]
+\centering
+\definecolor{aileK}{HTML}{E69F00}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.4cm, height=6.8cm, xmin=-0.5, xmax=8.70, ymin=-0.42, ymax=1.14, clip=false,
+  xtick={0,1,2,3,4,5,6.60,8.10}, xticklabels={{0},{0.1},{0.3},{1},{3},{10},{unit-norm\\blocks},{$\lambda{=}d_{\mathrm{med}}$\\per graph}},
+  x tick label style={align=center},
+  ytick={-0.4,-0.2,0,0.2,0.4,0.6,0.8,1}, ymajorgrids, grid style={gray!20},
+  tick label style={font=\small}, label style={font=\small},
+  xlabel={Ego-block weight $\lambda$ in $[\lambda X\,\|\,AX]$}, ylabel={Spearman $\rho$ with $\Delta^{*}$},
+  legend style={font=\small, draw=none, at={(0.5,-0.26)}, anchor=north, legend columns=2, column sep=0.4cm},
+  legend cell align=left]
+  \draw[gray!60, densely dotted, line width=0.8pt] (axis cs:5.80,-0.42) -- (axis cs:5.80,1.14);
+  \addplot[black, line width=1.4pt, domain=-0.5:8.70, samples=2] {0.490813};
+  \addlegendentry{rival train CPM-KR, val}
+  \addplot[black, densely dashed, line width=1.0pt, domain=-0.5:8.70, samples=2] {0.449989};
+  \addlegendentry{rival train CPM-KR, test (not blind)}
+  \addplot[aileK!85!black, line width=1.4pt, mark=diamond*, mark size=2.8pt,
+    error bars/.cd, y dir=both, y explicit, error bar style={line width=0.8pt}]
+    table[x=x, y=rho_val, y error plus=ep, y error minus=em] {\figdatadir/f8_alfa.dat};
+  \addlegendentry{$[\lambda X\|AX]$, val (95\% CI)}
+  \addplot[aileK!85!black, densely dashed, line width=1.0pt, mark=diamond, mark size=2.8pt, mark options={solid, fill=white}]
+    table[x=x, y=rho_test] {\figdatadir/f8_alfa.dat};
+  \addlegendentry{$[\lambda X\|AX]$, test (not blind)}
+  \addplot[only marks, aileK!85!black, mark=square*, mark size=2.4pt, forget plot,
+    error bars/.cd, y dir=both, y explicit, error bar style={line width=0.8pt}]
+    table[x=x, y=rho_val, y error plus=ep, y error minus=em] {\figdatadir/f8_birim.dat};
+  \addplot[only marks, aileK!85!black, mark=square, mark size=2.4pt, mark options={fill=white}, forget plot]
+    table[x=x, y=rho_test] {\figdatadir/f8_birim.dat};
+  \addplot[only marks, aileK!85!black, mark=triangle*, mark size=2.8pt, forget plot,
+    error bars/.cd, y dir=both, y explicit, error bar style={line width=0.8pt}]
+    table[x=x, y=rho_val, y error plus=ep, y error minus=em] {\figdatadir/f8_dmed.dat};
+  \addplot[only marks, aileK!85!black, mark=triangle, mark size=2.8pt, mark options={fill=white}, forget plot]
+    table[x=x, y=rho_test] {\figdatadir/f8_dmed.dat};
+  \node[anchor=south, font=\small, fill=white, inner sep=1pt] at (axis cs:3,0.9813)
+    {grid peak 0.86 at $\lambda=1$ (exploratory (i))};
+  \node[anchor=south west, font=\small, fill=white, inner sep=1pt] at (axis cs:-0.42,0.8772) {$\lambda=0$: $AX$ (H01)};
+\end{axis}
+\end{tikzpicture}}
+\caption{Ego bloğu ölçeği $\lambda$'ya duyarlılık: $[\lambda X\|AX]$ haritasının $\rho$'su; ızgara $\approx$3 kat aralıklı, tepe $\lambda=1$
+yalnız taranan ızgarada. $\lambda\to\infty$'da ego bloğu baskınlaşır; komşu katkısı ve kazanç sinyali sıfıra gider. Sağda blok-birim ve
+$\lambda=d_{\mathrm{med}}$ (graf başına medyan derece). Aile-K, post-hoc.}
+\label{fig:f8-alfa}
+\end{figure}
+
+\textit{Çatallanan yollar:} (i)'nin rakipten farkı düzeltmesiz Williams testinde $p=0.009$'dur; aday kümesine göre düzeltilince $p$, 0.056 (Holm $m=6$, Williams) ile 0.355 (Bonferroni $m=12$, bootstrap) arasına çıkar (Ek~\ref{sec:ek-tekrar}, Tablo~\ref{tab:t8c-catallanma}); K3.5'in keşif korelasyonları düzeltmeye girmediğinden bu değerler bir alt sınırdır (Bölüm~\ref{sec:yontem-aileK}). Testte düzeltmesiz bootstrap $p$ değeri 0.056'dır.
+
+\textit{Hüküm:} Denetim sızıntı, vekil, etkili gözlem ya da veri yolu yapaylığı bulmadı. Ancak seçim düzeltmesinden sonra fark anlamlı değildir, değer taranan ölçek ızgarasının tepesindedir, test kör değildir, hipotezler aynı 19 graftan türetilmiştir ve ablasyonun bağımsız bir uygulaması yoktur. $[X\|AX]$ bu yüzden bağımsız graflarda ön-kayıtlı doğrulama bekleyen bir keşiftir (Bölüm~\ref{sec:bulgular-guc}).
+
+\section{Başarısız Denemelerin Analizi}\label{sec:basarisiz}
+
+Dört ön-kayıtlı kart (H01--H04) ön-kayıtlı karar kuralıyla ÖLDÜR aldı; plan dışı (ii) ablasyonu da rakip düzeyinde kaldı (Tablo~\ref{tab:t5-basarisiz}); her deneme için hipotez ve sonucunu açıklayan ölçüm aşağıdadır.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Başarısız denemeler: ne denendi, rakibe göre $\Delta\rho_{\mathrm{val}}$ [\%95 GA] ve ölçülen mekanizma. Renk: \kotu{ÖLDÜR}; anlamlı fark yok.}\label{tab:t5-basarisiz}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{2.9cm} >{\centering\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+Deneme (karar) & Ne denendi & $\Delta\rho_{\mathrm{val}}$ [\%95 GA] & Neden başarısız (ölçülen) \\
+\midrule
+H01\newline \kotu{ÖLDÜR} & $p$-skoru yerine sürekli CPM-KR doğruluk farkı & $-$0.00\newline [$-$0.26, 0.26] & Sıralama değişmedi: rakiple $r_{xz}=0.83$; darboğaz $p$-skoru doygunluğu değil $AX$ öznitelik haritası. \\
+\addlinespace[3pt]
+H02\newline \kotu{ÖLDÜR} & ego ve komşu blokları ayrı: $\phi=[X\|D^{-1}AX]$ & $+$0.13\newline [$-$0.32, 0.65] & Tek pozitif $\Delta\rho$, ama $n=19$'da ayırt edilemez: bu $r_{xz}$'de $\Delta\rho=0.425$ bile ancak 0.77 güçle saptanır; SAGE'e özgü öngörü desteklenmedi ($\rho$ 0.63 ile 0.66 ayırt edilemez). \\
+\addlinespace[3pt]
+H03\newline \kotu{ÖLDÜR} & $h^{\mathrm{train}}{}_{\mathrm{adj}}(1-\hat a_{\mathrm{norm}})$ kalan-pay çarpanı & $-$0.07\newline [$-$0.60, 0.45] & Homofilik altkümede ($n=8$) işareti düzeltti ($\rho$ $-$0.29 $\to$ 0.81), genelde rakibi geçmedi; çarpan tek başına $\rho=0.49$. \\
+\addlinespace[3pt]
+H04\newline \kotu{ÖLDÜR} & $h_{\mathrm{node}}$ ortalaması yerine $P(h_v>0.5)$ & $-$0.34\newline [$-$0.86, 0.25] & İndirgeme biçimi sıralamayı değiştirmedi: ebeveynle $r=0.98$ ($\rho$ 0.15 $\to$ 0.15). \\
+\addlinespace[3pt]
+(ii)\newline karar yok & Aile-K ablasyonu: yalnız $D^{-1}AX$ & $+$0.01\newline [$-$0.39, 0.41] & $D^{-1}$ tek bloklu haritada çekirdek geometrisini değiştirmez, yalnız eğitim etiketlerini dereceyle ağırlıklar ($\rho=0.50$); birleştirmeli haritada açıları değiştirir: etkileşim (Tablo~\ref{tab:t11-2x2}). \\
+\botrule
+\end{tabularx}
+\footnotetext{Kararlar ön-kayıtlı kuraldan (Holm $m=4$, Aile-D); (ii) Aile-K'dadır ve karar almaz.}
+\end{table}
+
+\paragraph{H01: \texorpdfstring{$p$}{p}-skoru yerine sürekli fark.} Hipotez, rakibin zayıflığının $p$-skoru doygunluğundan geldiğiydi (19 grafın 9'unda değer 0). H01 aynı CPM-KR akışından Welch $p$-skoru yerine sürekli doğruluk farkını aldı. Doygunluk kalktı ama sıralama değişmedi: H01 rakiple $r_{xz}=0.83$ ilişkilidir ve $\Delta\rho=-0.00$ [$-0.26$, $0.26$]. Sınırlayıcı unsur $p$-skoru değil, $X$ ile karşılaştırılan $AX$ haritasıdır: bu harita ego bilgisini komşu toplamına karıştırır; heterofilik roman-empire'da H01 $-25.3$~pp verirken $\Delta^{*}{}_{\mathrm{val}}$ 20.16~pp'dir. Haritanın eğitim çekirdeği 19 grafın 11'inde sayısal olarak tekildir, ancak bu tekillik ego bloğu eklenince görülen farkın büyüklüğünü açıklamıyor (Bölüm~\ref{sec:bulgular-kesif}).
+
+\paragraph{H02: ego ve komşu blokları ayrı.} H02, GraphSAGE'in ego--komşu ayrımını CPM'in öznitelik haritasına taşıdı ($\phi=[X\|D^{-1}AX]$). En yüksek ön-kayıtlı korelasyonu (0.62) ve tek pozitif farkı ($+0.13$ [$-0.32$, $0.65$]) verdi, aile ve bölünme sağlamlık ölçütlerini de geçti; Holm sonrası $p$ ise 1.000'dir. Sonuç bir başarısızlıktan çok belirsizliktir: GA hem sıfırı hem büyük bir üstünlüğü kapsar. H02 rakiple zayıf ilişkili olduğundan ($r_{xz}=0.15$) eşleştirilmiş farkın varyansı büyüktür; bu korelasyonda $\Delta\rho=0.425$ bile ancak 0.77 güçle saptanır ve rakipten aşağı kalmama da ancak 0.25'lik bir marjla gösterilebilir (Tablo~\ref{tab:t8e-mde}). Kartın nitel öngörüsü (b) desteklenmedi. H02 SAGE'in mekanizmasını yakalıyorsa SAGE kazancını GCN kazancından daha iyi sıralamalıydı; iki korelasyon (0.63 ve 0.66) ayırt edilemez.
+
+\paragraph{H03: kalan-pay çarpanı.} Homofilik graflarda etiket ölçüleri ters işaret verir: homofili arttıkça ResNet'in bıraktığı pay ve onunla birlikte kazanç azalır. H03 bunu, eğitim-modu $h_{\mathrm{adj}}$'yi yalnız öznitelikle eğitilen çekirdek sınıflandırıcının şans düzeltmeli doğruluğundan türeyen kalan payla, $(1-\hat a_{\mathrm{norm}})$, çarparak düzeltmeyi denedi. Homofilik altkümede ($n=8$) işaret düzeldi ($-0.29\to0.81$) ve tüm graflarda ebeveynin 0.18'lik $\rho$'su 0.42'ye çıktı, ama rakibe göre fark negatif kaldı ($\Delta\rho=-0.07$ [$-0.60$, $0.45$]). Çarpan tek başına $\rho=0.49$ verir, yani rakip düzeyindedir. Etiket homofilisiyle çarpılması 19 grafın tamamında bu bilgiye bir şey eklemedi.
+
+\paragraph{H04: indirgeme biçimi.} H04, düğüm homofilisinin ortalaması yerine $h_v>0.5$ olan düğümlerin payını kullandı. Sonuç ebeveynle neredeyse aynı çıktı ($r=0.98$; $\rho$ 0.15'te kaldı). Bu kadar yakın iki değer bir bağlantı hatasının işareti olabileceğinden önce varyantın devrede olduğu doğrulandı: aynı koşumda hesaplanan $h_v$ varyansının $\rho$'su (0.34) ebeveyninkinden farklıdır ve ebeveynin yeniden hesabı K3 değerleriyle hücre hücre eşleşti. Benzerliğin nedeni ölçülmedi. Aday bir açıklama, eğitim altgrafında derecelerin küçük olmasıdır: o durumda $h_v$ neredeyse ikili değer alır ve ortalama ile eşik üstü pay hemen hemen aynı sayıyı verir. Bu açıklama $h_v$'nin dağılımı raporlanmadan sınanmış sayılmaz ($\Delta\rho=-0.34$ [$-0.86$, $0.25$]).
+
+\paragraph{(ii): yalnız normalizasyon.} $D^{-1}AX$ haritası rakip düzeyinde kaldı ($\rho=0.50$, $\Delta\rho=+0.01$ [$-0.39$, $0.41$]). Tek bloklu haritada $D^{-1}$ yalnız eğitim etiketlerini dereceyle ağırlıklar ve ancak ego bloğuyla birleşince etkili olur (Bölüm~\ref{sec:bulgular-kesif}). (ii) ile H01'in benzer $\rho$'su bu türetimden çıkmaz: iki öngörücü arasında $\rho$ 0.57'dir. (ii) Aile-K'dadır ve karar almaz.
+
+H01, H03 ve H04'te değişikliğin sıralamaya neden az şey kattığı ayrıca ölçüldü ya da aday bir açıklamaya bağlandı; H02'de gözlenen fark $n=19$'da saptanabilir en küçük etkinin altında kaldı (Bölüm~\ref{sec:bulgular-guc}).
+
+\section{Deney Kaydı}\label{sec:kayit}
+
+\paragraph{Aşamalar ve turlar.} Deneyler önceden yazılmış bir durma kuralıyla dört aşamada (K3, K3.5, K4, K5; tanımlar: Bölüm~\ref{sec:yontem}) yürütüldü. Analiz planı ile H01--H06 kartları K3.5'ten sonra SHA-256 özetleriyle kilitlendi. K4 için en çok 8 tur öngörülmüştü: Tur 1'de H01--H03, Tur 2'de H04, H05 ve H02 ablasyonları koşuldu. Plana göre ardışık iki turda en iyi geçerli öngörücü iyileşmezse arama durur. İki turda da hiçbir kart TUT almadı ve kural Tur 2'den sonra tetiklendi; H06 (GCN'e özgü katman seçimi) bütçe nedeniyle koşulmadı. Şekil~\ref{fig:f7-butce} bu seyri gösterir: en iyi geçerli $\rho_{\mathrm{val}}$ baştan sona rakipte kaldı. Tur başına en iyi Aile-D adayı Tur 1'de H02, Tur 2'de H04 idi ve ikisi de ÖLDÜR aldı (Tablo~\ref{tab:t4-aileD}); Aile-K'daki $[X\|AX]$ karar almadı.
+
+\begin{figure}[!htbp]
+\centering
+\definecolor{aileD}{HTML}{0072B2}
+\definecolor{aileK}{HTML}{E69F00}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.4cm, height=6.6cm, xmin=-0.35, xmax=2.35, ymin=0, ymax=1, clip=false,
+  xtick={0,1,2}, xticklabels={{Round 0\\cum. 21.4 h},{Round 1\\cum. 21.8 h},{Round 2\\cum. 23.7 h}}, x tick label style={align=center},
+  tick label style={font=\small}, label style={font=\small},
+  ylabel={Spearman $\rho$ with $\Delta^{*}{}_{\mathrm{val}}$}, ymajorgrids, grid style={gray!20},
+  legend style={font=\small, draw=none, at={(0.5,-0.25)}, anchor=north, legend columns=2, column sep=0.4cm},
+  legend cell align=left]
+  \addplot[black, line width=1.8pt, const plot] table[x=tur, y=rho_gecerli] {\figdatadir/f7_butce.dat};
+  \addlegendentry{best valid predictor (rival train CPM-KR; no card kept)}
+  \addplot[only marks, mark=square*, mark size=2.4pt, black, restrict x to domain=-0.1:0.1, forget plot] table[x=tur, y=rho_gecerli] {\figdatadir/f7_butce.dat};
+  \node[anchor=south, font=\small, fill=white, inner sep=1pt, shift={(0pt,4pt)}] at (axis cs:0,0.490813) {rival train CPM-KR};
+  \addplot[aileD, dashed, line width=1.2pt, mark=none] table[x=x, y=rho] {\figdatadir/f7_enD.dat};
+  \addlegendentry{best D candidate per round (killed)}
+  \addplot[only marks, mark=*, mark size=2.3pt, color=aileD, restrict expr to domain={\thisrow{fam}}{-0.5:0.5}, unbounded coords=discard]
+    table[x=x, y=rho] {\figdatadir/f7_aday.dat};
+  \addlegendentry{D candidate}
+  \addplot[only marks, mark=diamond*, mark size=2.8pt, color=aileK!85!black, restrict expr to domain={\thisrow{fam}}{0.5:1.5}, unbounded coords=discard]
+    table[x=x, y=rho] {\figdatadir/f7_aday.dat};
+  \addlegendentry{K candidate (exploratory)}
+    \node[anchor=north west, font=\small, fill=white, inner sep=1pt, shift={(3pt,-3pt)}] at (axis cs:0.910,0.487719) {H01};
+    \node[anchor=east, font=\small, fill=white, inner sep=1pt, shift={(-3pt,0pt)}] at (axis cs:0.910,0.621053) {H02};
+    \node[anchor=east, font=\small, fill=white, inner sep=1pt, shift={(-3pt,0pt)}] at (axis cs:0.910,0.417544) {H03};
+    \node[anchor=east, font=\small, fill=white, inner sep=1pt, shift={(-3pt,0pt)}] at (axis cs:1.910,0.147368) {H04};
+    \node[anchor=east, font=\small, fill=white, inner sep=1pt, shift={(-3pt,0pt)}] at (axis cs:2.090,0.863158) {$[X\|AX]$};
+    \node[anchor=south east, font=\small, fill=white, inner sep=1pt, shift={(-2pt,2pt)}] at (axis cs:2.090,0.498246) {$D^{-1}AX$};
+\end{axis}
+\end{tikzpicture}}
+\caption{Bütçe ve sonuç. Siyah basamak: her tur sonunda geçerli en iyi öngörücü; hiçbir kart TUT almadığından her turda rakip
+train CPM-KR ($\rho_{\mathrm{val}}=0.49$). Noktalar: sınanan adaylar (D/K = Aile-D/K, killed = ÖLDÜR, Round = Tur);
+eksende kümülatif saat (K5 hariç).}
+\label{fig:f7-butce}
+\end{figure}
+
+\paragraph{Koşumlar.} Koşum dizininde 468 damgalı koşum vardır. Ana hedef K3'ün 315 koşumundan (19 graf, 3 model, grafa göre 5 ya da 10 bölünme), H05 hedefi 45 koşumdan hesaplandı. Taban model kuyruğu üç kez durdu: ikisi mekanik arızaydı ve kalan satırlar yeni bir kuyruk adıyla baştan koşuldu, üçüncüsü bir beklenti kapısıydı: GCN-Cora [70, 90] sağlık aralığının dışında kaldı; teşhis boru hattında hata bulmadı ve eşik gevşetilmedi (Bölüm~\ref{sec:replikasyon}). Yarım koşumlar ve duman testleri kayıtta kaldı ama seçimde kullanılmadı; kuyrukların dökümü Ek~\ref{sec:ek-tekrar}'dadır.
+
+\paragraph{Bütçe.} Ön-kayıtlı hesap tavanı 24 saatti. Süre K3 ve K3.5'te 21.40, Tur 1'de 0.42, Tur 2'de 1.93 ve K5'te 0.17 saat tuttu; K5 sonunda 23.90 saat kullanılmıştı. Ana hedefin GPU koşumları koşum içi süreyle 15.93 saat sürdü. Kararlardan sonra koşulan betimsel tahliller (2$\times$2 ayrıştırma, ego ölçeği taraması, plasebo, saptanabilir en küçük etki ve öz-döngü karşılaştırması; Bölüm~\ref{sec:bulgular-kesif}, \ref{sec:bulgular-protokol}, \ref{sec:bulgular-guc} ve \ref{sec:replikasyon}) yalnız CPU'da yapıldı ve 1.71 süreç-saati (0.91 duvar-saati) ekledi. Toplam 25.61 süreç-saati (24.81 duvar-saati) ile tavan aşıldı. Bu tahliller ön-kayıtlı bütçenin dışındadır; kilitli dosyaları ve verilmiş kararları değiştirmedi, her betik başında kilit denetimi geçti. Beşe beş yapıyı birebir kopyalayan yeni bölünmeli bir GPU plasebosu bütçe nedeniyle koşulmadı.
+
+\paragraph{Ön-kayıt kilidinin bir boşluğu.} İlk kilitteki tam kart dosyalarıyla ayrıca kilitlenen ön-kayıt bölümü özetleri arasındaki köprü H04--H06'da kuruldu, H01--H03'te yer tutucu baytları saklanmadığından kurulamadı. Bu üç kartın kararları, ilk kilitte değişmeden duran analiz planının tanımlarından mekanik olarak çıkar; ama ilk kilitteki dosyanın ön-kayıt bölümünü birebir taşıdığı kanıtlanamaz (Ek~\ref{sec:ek-tekrar}, Tablo~\ref{tab:ek-kilit}).
+
+\section{Tartışma}\label{sec:tartisma}
+
+\subsection{Olumsuz sonucun çözünürlüğü}\label{sec:tartisma-ayirt}
+
+Olumsuz sonuç iki durumla uyumludur ve veri bunları ayırmaz (Bölüm~\ref{sec:bulgular-guc}): ölçüler gerçekten zayıf olabilir (rakibin GA'sı da sıfırı içerir) ya da adaylar arasındaki farklar bu graf sayısında görünmeyecek kadar küçüktür. Çözünürlüğü adayın rakiple ilişkisi de belirler (Tablo~\ref{tab:t8e-mde}): rakiple güçlü ilişkili bir adayda saptanabilir fark daralır, H02 gibi zayıf ilişkili bir adayda geçerli en büyük fark bile yeterli güce ulaşmaz ve hedefle $\rho\geq 0.92$ gerektirir. Belirsizlik ters yönde de geçerlidir: doğrulama hedefinde kartların rakipten aşağı kalmadığını göstermek için $0.22$ ile $0.78$ arasında marjlar gerekir.
+
+İkinci sınırlayıcı etken ölçülerin ve hedefin kendisidir. Eğitim-modu CPM-KR'nin sıralamasını sıfıra doymuş değerler ve birkaç uç graf belirler (Şekil~\ref{fig:f1-sacilim}); doygunluğu kaldıran H01 sıralamayı değiştirmedi (Bölüm~\ref{sec:basarisiz}). Hedefte de bir öznitelik tavanı olabilir: öznitelikleri güçlü homofilik graflarda ResNet'in GNN'e bıraktığı pay daralır. Grafı kullanmayan kalan-pay çarpanının tek başına rakip düzeyinde sıralama vermesi ve $\log_{10}$ öznitelik boyutunun hedefle sonradan bulunan negatif ilişkisi (Tablo~\ref{tab:t8a-vekil}) bu okumayla tutarlıdır. Yaygın homofilik benchmark'ların çoğunda iyi ayarlanmış bir MLP'nin yapının katkısını küçülttüğü, yani bu setlerin yapıdan çok özniteliği sınadığı da gösterilmiştir~\cite{katsman_2024_revisiting}. Kazancın değişkenliği öznitelik gücünü yansıttıkça yapı ölçülerinin ayırt edebileceği sinyal azalır.
+
+Üçüncü olası etken aileler arası ölçek kaymasıdır. Sonradan seçilmiş altkümelerde rakip homofilik sekiz grafta ($h_{\mathrm{adj}}\geq 0.5$) $\rho_{\mathrm{val}}=0.82$, H02 ise yedi Platonov grafında $0.96$ verir; birleşik veride bu değerler $0.49$ ve $0.62$'dir. Desen, ölçeği gruplar arasında kayan bir ölçünün gruplar içinde iyi sıralarken birleşik veride zayıf görünmesine, yani Simpson paradoksuna benzer. H02'nin gerekçesi kısmen bu grafların artıklarından türetildiği için desen kanıt değil, doğrulama çalışmasında aile içi (tabakalı) bir karşılaştırmanın gerekçesidir.
+
+\subsection{Protokol duyarlılığının ölçü literatürü için anlamı}\label{sec:tartisma-protokol}
+
+GNN'in MLP'ye üstünlüğünün etiket kıtlığında büyüdüğü~\cite{tanis_2024_introduction}, bölünme ve ayar seçiminin model sıralamasını değiştirdiği~\cite{shchur_2018_pitfalls,luo_2024_classic} biliniyordu. H05'in ön-kayıtlı ölçütü bu etkinin ölçü--kazanç korelasyonuna da uzandığını gösterir (Bölüm~\ref{sec:bulgular-protokol}). Kararlardan sonra eklenen muhafazakâr plasebo buna betimsel destek verir: oynama aynı şemadaki gürültü tabanının üstündedir ve yalnız en büyük değişimi seçmekten doğmuş görünmüyor; öndeki adayın rakibe farkındaki düşüş ise gürültüden ayrılmıyor (Tablo~\ref{tab:t8d-plasebo}). Farklı bölünme ve ayar düzenleriyle derlenmiş setlerde bildirilen korelasyonlar~\cite{zheng_2024_missing} bu yüzden protokolün izini taşıyabilir; iki ölçüyü karşılaştıran bir çalışma bölünme şemasını ve etiket oranını hedefin parçası olarak sabitlemeli ve raporlamalıdır.
+
+\subsection{Keşif bulgusunun olası okumaları}\label{sec:tartisma-kesif}
+
+$[X\|AX]$'in uyumu ego bloğunun ölçeği $\lambda$'ya bağlıdır (Şekil~\ref{fig:f8-alfa}): yaklaşık üç kat aralıklı ızgarada $\rho_{\mathrm{val}}$ en yüksek değerini $\lambda=1$'de alır. Büyük-$\lambda$ ucundaki düşüş kısmen yapısal olduğundan (Bölüm~\ref{sec:yontem-aileK}) bilgi taşıyan noktalar $\lambda=0.3$, $\lambda=3$ ve blok-birim haritasıdır. Bunların GA'ları $\lambda=1$'inkiyle örtüşür ve eşleştirilmiş fark hesaplanmadı; gerçek tepe $(0.3,\,3)$ aralığının herhangi bir yerinde olabilir.
+
+Dört hücreli ayrıştırma bir etkileşimle uyumludur (Tablo~\ref{tab:t6-ablasyon}): ego bloğunun yararı ham komşu toplamında görülür, $D^{-1}$ altında GA'sı sıfırı içerir; ama etkileşimin doğrulama GA'sının üst ucu BLAS belirsizliği içinde sıfıra yakındır. Türetim etkileşimin varlığını öngörür, yönünü öngörmez (Bölüm~\ref{sec:yontem-aileK}). Yön ölçek taramasıyla tutarlıdır: düğüm başına $\lambda_v=d_v$ ego ağırlığına denk olan H02 eğrinin sağ koluna kayar, medyan dereceli karşılığı da $\rho_{\mathrm{val}}=0.54$ verir. Çekirdek tekilliği ise (i)$-$H01 farkının büyüklüğünü açıklamıyor (Bölüm~\ref{sec:bulgular-kesif}).
+
+Bu ölçek bağımlılığı üç okumayı farklı biçimde etkiler. (a) \emph{İlke aktarımı:} mimarilerde heterofiliye karşı yararlı olan ego--komşu ayrımı~\cite{hamilton_2017_graphsage,zhu_2020_beyond,platonov_2023_critical} ölçünün öznitelik haritasında da işe yarıyor olabilir; ama bu okuma tek başına uyumun ızgaranın komşu noktalarında düşmesini açıklamaz. (b) \emph{Yarı-döngüsellik:} $[X\|AX]$ üzerinde eğitilen çekirdek sınıflandırıcı GNN temsil uzayının ucuz bir taklidi olabilir; ölçü o zaman homofiliyi değil, küçük bir modelle kestirilmiş GNN kazancını ölçer. Ölçek taraması bu okumayı ne destekler ne dışlar. (c) \emph{Şans ve seçim:} harita H02 ÖLDÜR aldıktan sonra öne çıkarıldı ve rakipten farkı seçim düzeltmesinden sonra anlamlı değildir (Tablo~\ref{tab:t8c-catallanma}). Ölçek veriden seçilmedi, ama kaba bir ızgarada en yüksek değerin ön-kayıtlı varsayılana düşmesi şansla da uyumludur ve kazananın laneti (winner's curse) riskini ortadan kaldırmaz. Üç okuma ayrışmadan $[X\|AX]$ bir yöntem değil, bağımsız graflarda ön-kayıtla sınanacak bir hipotezdir~\cite{nosek_2018_preregistration}; (a) ile (b)'yi ancak başka mimarilerin kazancı ayırabilir (Bölüm~\ref{sec:sonuc}).
+
+Korelasyonun büyüklüğü de tek başına yorumlanmamalıdır: $[X\|AX]$'in Pearson korelasyonu $0.90$, eğitim-modu CPM-KR'ninki $0.56$'dır; Zheng vd.'nin 31 gerçek sette GCN$-$MLP farkı için bildirdiği en yüksek değer ise $0.36$'dır~\cite{zheng_2024_missing}. Rakibin de literatürdeki değerin üstünde kalması, korelasyon düzeyinin hedefe ve protokole bağlı olduğunu düşündürür (Bölüm~\ref{sec:yontem-hedef}). ``Ölçü daha iyi'' ile ``hedef daha az gürültülü'' açıklamaları bu yüzden ayrıştırılamaz; iki ölçü ancak aynı hedef üzerinde ve bağımlı korelasyon testiyle karşılaştırılabilir.
+
+\subsection{Uygulayıcı için çıkarımlar}\label{sec:tartisma-oneri}
+
+Bu 19 grafta hiçbir ölçü, ``GNN her zaman kazanır'' çoğunluk kuralından daha doğru bir kullan/kullanma kararı vermedi (Bölüm~\ref{sec:bulgular-aileD}). Kazanç soruluyorsa iki modeli aynı bölünmede doğrulama kümesinde karşılaştırmak daha doğrudandır: burada doğrulama farkı test farkıyla graflar arasında $\rho=0.95$ ilişkilidir (Bölüm~\ref{sec:deney}) ve bedeli tek bir taban modelin eğitimidir. Ölçü yine de kullanılacaksa yalnız eğitim etiketleriyle hesaplanmalıdır; öznitelik kullanan ölçülerin etiket--yapı ölçülerinden önde olması (Bölüm~\ref{sec:bulgular-rakip}) bir tercih gerekçesi olabilir, ama bu sıralama betimseldir.
+
+\section{Sınırlılıklar}\label{sec:sinirliliklar}
+
+\paragraph{Çıkarımın kapsamı.} Test kümesi kör değildir: $\Delta^{*}{}_{\mathrm{test}}$ önceden görüldü ve en iyi rakip, doğrulama ve test hedefleri birlikte görülerek seçildi (Bölüm~\ref{sec:yontem-onkayit}). Test sonuçları bu yüzden bağımsız bir doğrulama değil, ikinci bir tutarlılık hedefidir. Hipotezler de hedefi görülmüş aynı 19 graftan türetildi. Analiz birimi graf olduğundan 19 gözlem, ön-kayıtlı adayların rakipten farkını ayırt etmeye yetmez (Bölüm~\ref{sec:bulgular-guc}). Bölünme ya da tohum sayısını artırmak graf sayısının yerini tutmaz; hedef gürültüsünü azaltarak yalnız sınırlı bir katkı yapar. Çözünürlük benzetimi Gauss kopulasına dayanır, bağları yalnız rakipte modeller ve hedefin ağır kuyruğunu modellemez.
+
+\paragraph{Graf havuzu.} Bu çalışmanın 4~GB'lık GPU'sunun taşıyabildiği yaklaşık bir milyon kenarın altında kalan, kamuya açık, sınıflandırma hedefli ve 19 grafla örtüşmeyen 18 gerçek graf derledik~\cite{platonov_2023_characterizing,bazhenov_2025_graphland,luan_2024_revealing,zheng_2024_missing}. Bunların 7'si tek bir Twitch ailesinden geldiği için aile düzeyinde 12 bağımsız kaynak eder; 1.17--1.36 milyon kenarlı 3 aday daha sınırdadır. Mevcut graflarla birlikte havuz 19 + 18 = 37 grafa ulaşır, ama doğrulayıcı bir test yalnız yeni graflarda yapılabilir. Kullanılabilir 18 graf, $[X\|AX]$'in gözlenen etkisi korunsa bile yeterli güç için gereken graf sayısının altında kalır (Bölüm~\ref{sec:bulgular-guc}). Doğrulama testi bu nedenle bu çalışmada koşulmadı; daha büyük bellek ya da önceden kaydedilmiş bir alt örnekleme protokolü gerektirir.
+
+\paragraph{Model ve hedef kapsamı.} GNN ailesi GCN ve SAGE ile sınırlıdır. GAT yalnız ön-uçuş koşumlarında yer aldı (Bölüm~\ref{sec:deney}) ve heterofili için tasarlanmış mimariler sınanmadı; bulgular bu mimarilerin kazancına genellenemez. GCN'e özgü katman seçimi (H06) koşulmadı ve GCN'in katman sayısı iki heterofilik graftan aktarıldı. Platonov mimarisinin az etiketli Planetoid bölünmesindeki zayıflığı (GCN-Cora; Bölüm~\ref{sec:replikasyon}) bu aktarımla birlikte okunmalıdır. $m^{*}$ 19 grafın 16'sında SAGE olduğundan birincil hedefe etkinin küçük kalması beklenir, ama bu etki ölçülmedi. Eğitim de her grafta doymuş değildir: amazon-ratings, roman-empire, questions ve tolokers'ta bazı modellerin en iyi doğrulama adımı 1000 adımlık bütçenin sonuna düşer ve bu graflarda $\Delta^{*}$ yapının yanında eğitim hızını da taşıyabilir. Hedef ayrıca doğruluk ve ROC AUC graflarını aynı puan ölçeğinde karıştırır; yalnız-doğruluk altkümesi hiçbir kartın kararını değiştirmedi (Tablo~\ref{tab:t9-ikincil}). Her bölünmenin model tohumu bölünme indeksine eşit olduğundan başlatma varyansı bölünme varyansından ayrılamaz.
+
+\paragraph{Hesaplama ve istatistik.} Bütün koşumlar tek bir bilgisayarda ve resmî DGL kodu yerine onun PyG portuyla yapıldı. Port replikasyon kapısından geçti (Bölüm~\ref{sec:replikasyon}), ama başka bir donanımda yeniden koşulmadı. CPM-KR'deki kötü koşullu sözde-ters, doğrulukları BLAS iş parçacığı sayısına göre üçüncü ondalıkta oynatır; korelasyonlarda bu yaklaşık $\pm 0.03$'lük bir belirsizliğe karşılık gelir ve iki ondalığın ötesi anlam taşımaz. Dört korelasyonun doğrusal bileşimi olan 2$\times$2 etkileşimi de bu belirsizliği taşır; GA'sının sıfıra yakın üst ucu bu yüzden sıfırı güvenle dışlamaz. Pearson korelasyonları için türetilen Williams $T_2$ testinin Spearman korelasyonlarına uygulanması yaklaşıktır; karar kuralının bootstrap testini de istemesi bu yaklaşıklığın etkisini sınırlar, ortadan kaldırmaz. Plasebo, GPU koşumu gerektirmemek için mevcut beş bölünmeyi yeniden örnekler. K3'te model tohumu bölünme indeksine eşit olduğundan bölünme ve tohum gürültüsünü birlikte içerir, ama ikisini ayrıştıramaz; H05'in beşe beş karşılaştırması yerine üçe iki alt küme kullandığı için de muhafazakârdır; beşe beş yapıyı kopyalayan bir GPU plasebosu koşulmadı (Bölüm~\ref{sec:kayit}).
+
+\paragraph{Keşfin statüsü.} $[X\|AX]$'in uyumu ego bloğunun ölçeğine duyarlıdır; ölçek kaba bir ızgarada tarandı ve duyarlılığın mekanizması yalnız kısmen açıklandı (Bölüm~\ref{sec:tartisma-kesif}). Ölçek taraması, dört hücreli ayrıştırma, plasebo ve MDE kararlardan sonra aynı 19 grafta yapılan betimsel analizlerdir ve ön-kayıtlı hiçbir kararı değiştirmez (Bölüm~\ref{sec:yontem}). $[X\|AX]$ değerleri bağımsız bir uygulamayla da yeniden hesaplanmadı; sadakat ve permütasyon denetimleri bir hesap hatası olasılığını azaltır, ama dışlamaz.
+
+\paragraph{Ön-kayıt bütünlüğü ve erişim.} Kilit, yerel ve yalnız ekleme yapılan bir dosyadır; OSF gibi üçüncü taraf bir sunucuda zaman damgalanmadı. Özet zinciri kayıtların iç tutarlılığını gösterir, ama dışarıdan doğrulanabilir bir tarih kanıtı sunmaz. H01--H03 kartlarında tam dosya özeti ile ön-kayıt bölümü özeti arasındaki köprü yeniden kurulamadı (Bölüm~\ref{sec:kayit}, Ek~\ref{sec:ek-tekrar}). Deney dizini kalıcı tanımlayıcılı bir arşivde değil, talep üzerine paylaşılmaktadır (Ek~\ref{sec:ek-tekrar}); özet zinciri bu yüzden şimdilik yalnız dizini talep eden okur tarafından denetlenebilir.
+
+\section{Sonuç}\label{sec:sonuc}
+
+Homofili ölçülerinin GNN kazancını öngörüp öngörmediğini 19 gerçek grafta, test etiketine dokunmayan ve kararları önceden kilitleyen bir protokolle sınadık. Mevcut 20 ölçünün hiçbirinin $\rho$ GA'sı sıfırı dışlamıyor; ön-kayıtlı dört kart da en iyi rakipten, eğitim etiketli CPM-KR'den ($\rho_{\mathrm{val}}=0.49$), çoklu karşılaştırma düzeltmesinden sonra ayırt edilemedi.
+
+Bu olumsuz sonuç belirsizdir: on dokuz graf, adaylarla rakip arasındaki olası farkları ayırt etmeye yetmez ve rakiple zayıf ilişkili adaylarda yeterli güce hiç ulaşılamaz (Bölüm~\ref{sec:bulgular-guc}). Bölünme şemasını değiştiren protokol kartı ön-kayıtlı BULGU ölçütünü karşıladı. Karar sonrası betimsel bir plasebo, ölçülerin hedefle korelasyonlarındaki oynamayı aynı şemadaki gürültünün üstünde, öndeki adayın rakibe farkındaki değişimi ise bu gürültünün içinde bulur. Plan dışı $[X\|AX]$ haritası sızıntı, vekil ve kaldıraç denetimlerinde bulgu vermedi; ama rakipten farkı seçim düzeltmesinden sonra anlamlı değildir ve uyumu taranan ızgarada ham ego ölçeğinde ($\lambda=1$) en yüksektir. Bu yüzden doğrulama bekleyen, ölçeğe duyarlı bir keşiftir.
+
+\paragraph{Gelecek çalışmalar.} Öncelikli adım, $[X\|AX]$'in rakipten iyi sıraladığı hipotezini bağımsız graflarda tek bir ön-kayıtlı testle sınamaktır. Birincil test ego ölçeğini $\lambda=1$'de sabitlemeli; $\lambda\in\{0.3, 3\}$ ve blok-birim haritası ikincil karşılaştırmalar olarak aynı kayda girmeli. Analiz planı yeni graflar görülmeden yazılıp OSF gibi kamuya açık bir kayıt sunucusunda zaman damgalanmalı; formül, hedef protokolü ve bölünme şemasıyla birlikte öznitelik önişlemesi de dondurulmalıdır, çünkü global ölçek çekirdeğin homojenliği nedeniyle sonucu değiştirmese de satır ya da sütun normalizasyonu ego--komşu oranını değiştirir. Mevcut 19 graf doğrulama kümesine alınmamalı; H02 ve etiketsiz taban olarak $\log_{10}$ öznitelik boyutu ikincil karşılaştırmalara eklenmelidir. Derlediğimiz 18 aday (Bölüm~\ref{sec:sinirliliklar}) bu testi gözlenen etki için bile yeterli güçle taşımaz; etki yarıya inebileceği için plan, daha büyük grafları alt örnekleme ya da daha büyük bellekle kapsayıp en az 125 grafı hedeflemelidir. Homofili düzeyi ile öznitelik sinyalinin ayrı ayarlandığı sentetik bir tarama ölçülerin hangi rejimde bozulduğunu gösterebilir, ama birincil testin yerini tutmaz. GAT'ın, heterofili için tasarlanmış mimarilerin ve GCN'e özgü katman seçiminin (H06) hedefe eklenmesi, ölçü--kazanç ilişkisinin mimariye bağlılığını ölçer ve $[X\|AX]$'in yalnız SAGE temsilini taklit edip etmediğini sınar.
+
+\backmatter
+
+\section*{Beyanlar}
+\begin{itemize}
+\item \textbf{Veri erişilebilirliği:} On dokuz grafın tamamı herkese açıktır ve PyG yükleyicileriyle indirilir; tekrarlı düğümleri ayıklanmış chameleon ve squirrel sürümleri Platonov vd.'nin dağıttığı dosyalardan okunur~\cite{platonov_2023_critical}. Bölünme şemaları, kurucu komutlar ve veri dosyalarının özetleri deney dizinindeki \texttt{data/data\_manifest.md} dosyasında kayıtlıdır.
+\item \textbf{Kod erişilebilirliği:} Betikler, kilit kaydı, koşum yapılandırmaları ve kanıt dosyalarını içeren deney dizini yazardan talep üzerine paylaşılır (Ek~\ref{sec:ek-tekrar}).
+\end{itemize}
+
+\begin{appendices}
+\renewcommand{\theHtable}{ek.\thetable}\renewcommand{\theHfigure}{ek.\thefigure}
+
+\section{Tekrarlanabilirlik}\label{sec:ek-tekrar}
+
+Aşağıdaki bütün yollar deney dizininin köküne göredir; komutlar Windows PowerShell içindir.
+
+\paragraph{Ortam.} Ana yazılım yığını, donanım, hiperparametreler ve tohum düzeni deney düzeneğinde verilmiştir (Bölüm~\ref{sec:deney}). Ortam \texttt{uv} ile kurulan bir Python 3.12 sanal ortamıdır; PyTorch CUDA~11.8 paket dizininden yüklenir. Bütün paket sürümleri \texttt{env/requirements.lock} dosyasında sabittir; ana yığının dışında kalan statsmodels 0.15.0, networkx 3.6.1, matplotlib 3.11.2 ve threadpoolctl 3.7.0 da bu dosyada kayıtlıdır. CPU hesaplarından önce \texttt{OMP\_NUM\_THREADS}, \texttt{MKL\_NUM\_THREADS} ve \texttt{OPENBLAS\_NUM\_THREADS} değişkenleri 2'ye ayarlanır; CPM-KR değerleri iş parçacığı sayısına duyarlı olduğundan (Bölüm~\ref{sec:deney}) bu ayar olmadan değerler üçüncü ondalıkta farklı çıkabilir. Rakip model kodu, Platonov vd.'nin resmî deposunun (\url{https://github.com/yandex-research/heterophilous-graphs}) \texttt{a431395582e929d88271309716bea4fe24ce6318} commit'ine sabitlenmiştir. Modeller bu commit'in mimarisini PyG~\cite{fey_2019_pyg} ile taşıyan \texttt{scripts/rakip\_model.py} portuyla eğitilir.
+
+\paragraph{Çalıştırma akışı.} Uzun GPU koşumları kuyruk aracıyla yürütüldü; her koşumun tam komutu kendi \texttt{runs/<run\_id>/config.json} dosyasının \texttt{komut} alanında saklıdır. Yeniden üretim sırası şöyledir:
+\begin{enumerate}
+  \item Rakip ölçüler, tam ve yalnız-eğitim modlarında: \texttt{scripts/homofili\_olculer.py -{}-mod tam} ve \texttt{-{}-mod train}; ölçü replikasyonu \texttt{scripts/olcu\_replikasyon.py}.
+  \item GNN ve ResNet koşumları: her (graf, model, bölünme) üçlüsü için \texttt{scripts/rakip\_kos.py} ayrı bir süreçte koşulur; ana hedef \texttt{k3-baseline-v4} kuyruğunun aşama-3 koşumlarından gelir.
+  \item Hedef tabloları ve keşif analizi: \texttt{scripts/hata\_analizi.py}.
+  \item Karar betiğinin duman testi: \texttt{varyantlar/\_analiz/karar.py -{}-duman}.
+  \item Her Aile-D kartı için öngörücü betiği, \texttt{-{}-permutasyon-testi} bayrağıyla permütasyon testi, öngörücü özetinin kilide eklenmesi ve ancak bundan sonra \texttt{karar.py -{}-kart H0x}.
+  \item Protokol kartı H05: \texttt{varyantlar/H05-planetoid-602020/} altındaki kuyruk, ölçü ve tahlil betikleri.
+  \item Aile-K ablasyonları: \texttt{varyantlar/H02-ablasyon/ablasyon.py} ve permütasyon testi.
+  \item K5: \texttt{varyantlar/\_analiz/k5\_test\_kilidi.py}, ardından \texttt{k5\_abl\_i\_h05.py}, \texttt{k5\_abl\_i\_denetim.py} ve \texttt{k5\_guc\_abl\_i.py}; tablolar \texttt{k6\_ablasyon\_tablo.py} ve \texttt{k6\_leaderboard.py} ile üretilir.
+  \item Kararlardan sonraki betimsel tahliller (yalnız CPU): \texttt{varyantlar/\_analiz/k6\_hakem\_m6\_varyant.py}, \texttt{k6\_hakem\_m6\_tahlil.py}, \texttt{k6\_hakem\_m6\_kosul.py}, \texttt{k6\_hakem\_m5\_2x2.py}, \texttt{k6\_hakem\_m3\_plasebo.py}, \texttt{k6\_hakem\_m1\_mde.py} ve \texttt{k6\_hakem\_b2\_simetri.py}; çıktılar \texttt{sonuclar/k6\_hakem/} altındadır ve her betik başlamadan önce kilidi denetler.
+\end{enumerate}
+Öngörücü betikleri sabit iş parçacığı sayısında deterministiktir; aynı ortamda ikinci koşum aynı SHA-256 özetini vermelidir.
+
+\paragraph{Kuyruk kaydı.} Koşum dizinindeki 468 damgalı koşumun 371'i taban model kuyruklarının aşama 2 ve 3 koşumlarıdır: \texttt{k3-baseline-v2}'nin 42 (çoğu katman taraması), \texttt{v3}'ün 14 ve \texttt{v4}'ün 315 koşumu. Kuyruk iki kez mekanik arızayla durdu (bir Windows dosya kilidi ve katman seçimi satırlarının eski kuyruğun adını araması); yarım koşumlar arşivlendi, kalan satırlar yeni adla baştan koşuldu ve hiçbir kuyruk adı ikinci kez kullanılmadı. \texttt{v3}, aşama-2'deki GCN-Cora sağlık kapısında durdu; kalan aşama-3 satırları \texttt{v4} olarak koşuldu. H02 ablasyonlarının permütasyon testini yapan CPU koşumu, özet bayrağı unutulduğu için \texttt{rc}~=~99 ile damgalandı; hesap tamamlanmış ve çıktısı kilide kaydedilmişti, bu yüzden yeniden koşulmadı.
+
+\paragraph{Kilit zinciri.} \texttt{hipotezler/KILIT.md} yalnız ekleme yapılan bir kayıttır; özetler PowerShell \texttt{Get-FileHash -Algorithm SHA256} ile alınır ve saatler yerel saattir (+03:00). Zincirin sırası (Tablo~\ref{tab:ek-kilit}) bir koşum kuralını yansıtır: plan, kartlar ve hedef tablosu ilk Aile-D koşumundan önce kilitlendi; her öngörücünün özeti karar betiği çalışmadan önce eklendi; K5 çıktıları test kilidi açıldıktan sonra kaydedildi; \texttt{karar.py}'nin durma koşulları Bölüm~\ref{sec:yontem-onkayit}'dedir. Kartların Sonuç bölümü sonradan doldurulduğu için bütünlük, kartın başından ``\#\# Sonuç'' satırına kadar olan baytların özetiyle (§A2) denetlenir. §A ile §A2 arasındaki köprü H04, H05 ve H06 için arşivlenmiş yer tutucu baytlardan (§A3) yeniden kurulur. H01--H03'ün yer tutucu baytları kaydedilmediğinden bu üç kartta köprü bağımsız olarak kurulamaz (Bölüm~\ref{sec:kayit}); bu kartların karar kuralı ve tanımları, §A'da kilitli ve değişmemiş analiz planındadır.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Ön-kayıt kilit zinciri: dosyalar ve SHA-256 özetlerinin ilk sekiz onaltılık hanesi.}\label{tab:ek-kilit}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+Kayıt (saat) & Dosya & SHA-256 (ilk 8 hane) \\
+\midrule
+§A (15:19:39) & \texttt{hipotezler/ANALIZ-PLANI.md} & \texttt{bdf5aba6} \\
+ & \texttt{hipotezler/H01.md}--\texttt{H06.md} (tam dosya) & \texttt{d80f6ce6}, \texttt{e6cb742f}, \texttt{80ef590a}, \texttt{c69ee138}, \texttt{680a6691}, \texttt{06d4aa62} \\
+ & \texttt{hata-analizi/delta\_graf.csv}, \texttt{delta\_split.csv} & \texttt{e2ec2fb4}, \texttt{f364610b} \\
+ & \texttt{olculer\_tam.csv}, \texttt{olculer\_train.csv} & \texttt{9cf51f00}, \texttt{b26773c6} \\
+ & \texttt{scripts/homofili\_olculer.py} & \texttt{78476926} \\
+\addlinespace[2pt]
+§A2 (15:37:15) & H01--H06 ön-kayıt bölümleri & \texttt{102f3788}, \texttt{a56f1f2d}, \texttt{c4d4b6a8}, \texttt{13dc0e13}, \texttt{a64fac51}, \texttt{8746ab50} \\
+\addlinespace[2pt]
+§B, §B2 & \texttt{karar.py} v1, v2, v3 & \texttt{17554396}, \texttt{0ff02689}, \texttt{74648289} \\
+ & \texttt{permutasyon.py} & \texttt{f3681a7a} \\
+ & \texttt{ongorucu\_H01.csv}--\texttt{H04.csv} & \texttt{af172c6f}, \texttt{ed758b53}, \texttt{5719dff0}, \texttt{143f1dd9} \\
+\addlinespace[2pt]
+§A3 & H04--H06 yer tutucu arşivi & \texttt{ce78667d}, \texttt{610b6c93}, \texttt{90c84787} \\
+ & \texttt{ablasyon.py}, \texttt{ongorucu\_H02abl.csv} & \texttt{8346a63f}, \texttt{7b988135} \\
+ & \texttt{h05\_sonuc.json} & \texttt{2cc44fdd} \\
+\addlinespace[2pt]
+§C (K5 sonrası) & \texttt{k5\_test\_kilidi.py} & \texttt{be2f9bfc} \\
+ & \texttt{karar\_H01\_K5test.json}--\texttt{H04} & \texttt{4135191e}, \texttt{830a97f0}, \texttt{07e5eaa6}, \texttt{d11039c2} \\
+ & \texttt{k5\_test\_ozet.json}, \texttt{k5\_abl\_i\_denetim.json} & \texttt{8b9f9753}, \texttt{2a97e334} \\
+ & \texttt{ablasyon.csv} & \texttt{742c45c1} \\
+\botrule
+\end{tabularx}
+\footnotetext{Saatler 2026-10-19 tarihli yerel saattir. Tam özetler ve bayt sayıları \texttt{hipotezler/KILIT.md} dosyasındadır.}
+\end{table}
+
+\paragraph{Test kilidi.} Karar betiği test hedefini yalnız \texttt{-{}-k5-test-kilidi-acik} bayrağıyla kabul eder. Bu bayrak \texttt{k5\_test\_kilidi.py} içinde, bütün Aile-D doğrulama kararları verildikten sonra 2026-10-19 19:41:40'ta bir kez kullanıldı; betik dört kartı K4'tekiyle aynı argümanlarla test hedefinde yeniden koşar ve yirmi rakip ile iki ablasyon için betimsel test korelasyonlarını yazar. Kilit, sonuçları körleştirmez: K3 koşumlarının çıktı dosyaları test skorlarını içerir ve $\Delta^{*}{}_{\mathrm{test}}$ K3 ile K3.5'te görülmüştür (Bölüm~\ref{sec:yontem-onkayit}). Kilidin güvencesi, test açıldıktan sonra hiçbir seçim, eşik ya da formülün değişmediğinin özetlerle izlenebilmesidir.
+
+\paragraph{Ön-kayıtlı ikincil ve duyarlılık analizleri.} Analiz planı, ön-kayıtlı ikincil ve duyarlılık analizlerinin hepsinin raporlanmasını öngörür. Tablo~\ref{tab:t9-ikincil} bunları dört Aile-D kartı ve rakip için val ve test hedeflerinde verir (S1 yalnız GCN kazancı, S2 yalnız SAGE kazancı, S3 kalan paya bölünmüş kazanç; yalnız doğrulukla ölçülen 16 graf; diğer satırların tanımı Bölüm~\ref{sec:yontem-istatistik}'da). Hiçbiri bir kartın kararını değiştirmez. H02 ikincil korelasyonlarda da en yüksek değerleri verir (S3'te 0.78, Pearson 0.75), ama rakibe karşı hiçbir farkının GA'sı sıfırı dışlamaz; LOO hatası rakibinkinden küçüktür (5.69'a karşı 6.14~pp), fakat kart TUT almadığından bu bir kalibrasyon iddiası değildir. H04'ün maks-$R$'ye karşı GA'sı val'de ve testte sıfırın altında kalır; maks-$R$ her örnekte en iyi ölçüyü seçtiği için bu karşılaştırma çok muhafazakârdır. On bölünmelik ortalama doğrulayıcı değildir (Bölüm~\ref{sec:yontem-istatistik}).
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{2.5pt}
+\caption{Ön-kayıtlı ikincil ve duyarlılık analizleri (analiz planında önceden belirlenmiş): dört Aile-D kartı ve rakip train CPM-KR. Betimsel; renk yok.}\label{tab:t9-ikincil}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X ccccc}
+\toprule
+Analiz & H01 & H02 & H03 & H04 & Rakip \\
+\midrule
+\multicolumn{6}{l}{\textit{A. Alternatif hedef ve korelasyonlar: katsayı (val/test$^{\dagger}$)}} \\
+\quad S1: $\Delta_{\mathrm{GCN}}$, $\rho$ & 0.48/0.47 & 0.66/0.69 & 0.50/0.50 & 0.25/0.28 & 0.39/0.36 \\
+\quad S2: $\Delta_{\mathrm{SAGE}}$, $\rho$ & 0.47/0.47 & 0.63/0.60 & 0.43/0.38 & 0.17/0.21 & 0.46/0.40 \\
+\quad S3: $\Delta^{*}{}_{\mathrm{norm}}$, $\rho$ & 0.25/0.32 & 0.78/0.74 & 0.42/0.48 & 0.33/0.38 & 0.19/0.18 \\
+\quad Yalnız acc (16) & 0.39/0.45 & 0.65/0.60 & 0.54/0.50 & 0.12/0.15 & 0.50/0.43 \\
+\quad Pearson $r$ & 0.61/0.59 & 0.75/0.73 & 0.25/0.21 & 0.24/0.26 & 0.56/0.54 \\
+\quad Kendall $\tau$ & 0.37/0.42 & 0.47/0.43 & 0.29/0.29 & 0.11/0.13 & 0.37/0.36 \\
+\quad 10-split ort.$^{a}$, $\rho$ & 0.48/0.52 & 0.68/0.60 & 0.41/0.38 & -- & 0.45/0.40 \\
+\quad Split-içi ort., $\rho$ & 0.43/0.42 & 0.50/0.55 & 0.32/0.36 & 0.11/0.19 & 0.41/0.33 \\
+\addlinespace[2pt]
+\multicolumn{6}{l}{\textit{B. Rakibe ya da alternatif rakibe göre farkın \%95 GA'sı$^{b}$ (son sütun: hedef)}} \\
+\quad Pearson $\Delta r$ & [$-$0.33,\,0.33] & [$-$0.16,\,0.54] & [$-$0.85,\,0.39] & [$-$0.76,\,0.21] & val \\
+\quad  & [$-$0.30,\,0.34] & [$-$0.15,\,0.55] & [$-$0.86,\,0.42] & [$-$0.73,\,0.31] & test$^{\dagger}$ \\
+\quad Kendall $\Delta\tau$ & [$-$0.23,\,0.24] & [$-$0.28,\,0.55] & [$-$0.52,\,0.38] & [$-$0.70,\,0.23] & val \\
+\quad  & [$-$0.19,\,0.34] & [$-$0.27,\,0.44] & [$-$0.55,\,0.40] & [$-$0.69,\,0.25] & test$^{\dagger}$ \\
+\quad Aile-blok $\Delta\rho$ & [$-$0.34,\,0.25] & [$-$0.34,\,0.78] & [$-$0.70,\,0.69] & [$-$1.01,\,0.52] & val \\
+\quad  & [$-$0.27,\,0.46] & [$-$0.34,\,0.84] & [$-$0.78,\,0.84] & [$-$1.07,\,0.68] & test$^{\dagger}$ \\
+\quad $\Delta\rho$, tam GNB & [$-$0.20,\,0.36] & [$-$0.25,\,0.75] & [$-$0.51,\,0.55] & [$-$0.79,\,0.39] & val \\
+\quad  & [$-$0.13,\,0.41] & [$-$0.29,\,0.67] & [$-$0.54,\,0.51] & [$-$0.74,\,0.39] & test$^{\dagger}$ \\
+\quad $\Delta\rho$, maks-$R$ & [$-$0.41,\,0.18] & [$-$0.34,\,0.46] & [$-$0.61,\,0.20] & [$-$0.86,\,$-$0.02] & val \\
+\quad  & [$-$0.37,\,0.24] & [$-$0.41,\,0.39] & [$-$0.66,\,0.18] & [$-$0.84,\,$-$0.02] & test$^{\dagger}$ \\
+\addlinespace[2pt]
+\multicolumn{6}{l}{\textit{C. Kalibrasyon ve sağlamlık nitelikleri (val/test$^{\dagger}$)}} \\
+\quad LOO MAE [pp] & 4.99/5.72 & 5.69/6.31 & 7.86/7.65 & 7.96/8.20 & 6.14/6.97 \\
+\quad LOFO$^{c}$ (val; test$^{\dagger}$) & 6/8; 7/8 & 7/8; 7/8 & 2/8; 3/8 & 0/8; 1/8 & ref. \\
+\quad Aile sağlam & hayır/hayır & evet/evet & hayır/hayır & hayır/hayır & ref. \\
+\quad Split sağlam & hayır/evet & evet/evet & hayır/hayır & hayır/hayır & ref. \\
+\botrule
+\end{tabularx}
+\footnotetext{$^{\dagger}$Test hedefi kör değil: $\Delta^{*}{}_{\mathrm{test}}$ K3 ve K3.5'te görüldü; kararlar yalnız val'den verilir. Hiçbir ikincil analiz bir kartın kararını değiştirmez (betimsel). $^{a}$Çapraz-split kanalı: graf ortalaması bir split'in train etiketiyle başka split'in val düğümlerini görebilir; doğrulayıcı değildir. $^{b}$Nokta tahminleri: Pearson/Kendall için A panelindeki katsayı farkı, diğerleri kanıt defterinde; maks-$R$: her bootstrap örneğinde 20 rakip ölçünün maksimumu (çok muhafazakâr). $^{c}$8 aile-dışarıda-bırakmadan $\Delta\rho>0$ olanların sayısı, val ve test için ayrı ayrı. H04 öngörücüsü yalnız $S_g$ split'lerinde hesaplandı (--). Sabit taban LOO MAE 7.75/7.90 pp; LOO MAE'nin rakipten küçük olması yalnız TUT alan kart için kalibrasyon niteliğidir, hiçbir kart TUT almadı. ref.: rakibin kendisiyle farkı tanımsız.}
+\end{table}
+
+\paragraph{Keşif haritasının denetim tabloları.} Bölüm~\ref{sec:bulgular-kesif}'te özetlenen vekil, etkili gözlem ve çatallanan yollar denetimlerinin tam değerleri Tablo~\ref{tab:t8a-vekil}, Tablo~\ref{tab:t8b-disarida} ve Tablo~\ref{tab:t8c-catallanma}'tedir.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Aile-K keşfi $[X\|AX]$ için vekil denetimi: etiketsiz graf istatistikleriyle Spearman ve kısmi Spearman $\rho$ ($n=19$, val). Betimsel; renk yok.}\label{tab:t8a-vekil}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc}
+\toprule
+Karıştırıcı $c$ & $\rho(c,\Delta^{*})$ & $\rho(c,\mathrm{(i)})$ & kısmi (i) [\%95 GA] & kısmi rakip \\
+\midrule
+$\log_{10} n$ & 0.30 & 0.11 & 0.88 & 0.55 \\
+ortalama derece & $-$0.05 & 0.01 & 0.86 & 0.49 \\
+medyan derece & 0.11 & 0.19 & 0.86 & 0.52 \\
+derece CV & $-$0.44 & $-$0.39 & 0.84 [0.53, 0.96] & 0.42 \\
+$\log_{10}$ maks. derece & $-$0.08 & $-$0.10 & 0.86 & 0.49 \\
+izole düğüm oranı & 0.22 & 0.25 & 0.86 & 0.55 \\
+sınıf sayısı $C$ & 0.03 & 0.08 & 0.86 & 0.52 \\
+metrik = ROC AUC & 0.37 & 0.29 & 0.85 [0.56, 0.96] & 0.48 \\
+$\log_{10}$ öznitelik boyutu & $-$0.64 & $-$0.40 & 0.86 [0.62, 0.96] & 0.59 \\
+öznitelik yoğunluğu & 0.49 & 0.27 & 0.87 [0.62, 0.97] & 0.61 \\
+$w_A$ (medyan) & 0.00 & 0.06 & 0.86 & 0.51 \\
+$w_D$ (medyan) & $-$0.05 & $-$0.05 & 0.86 & 0.57 \\
+$\log\|AX\|/\|X\|$ (medyan) & 0.02 & 0.07 & 0.86 & 0.52 \\
+train etiket oranı & $-$0.05 & 0.07 & 0.87 & 0.51 \\
+ResNet$_{\mathrm{norm}}$ (yalnız tanı) & $-$0.35 & $-$0.24 & 0.86 & 0.37 \\
+\midrule
+$\{\log n$, $\bar d$, $C$, AUC$\}$ & -- & -- & 0.85 [0.54, 0.97] & 0.68 \\
+$\{w_A$, $\log n\}$ & -- & -- & 0.88 [0.64, 0.97] & 0.56 \\
+$\{\bar d$, CV, $\log$ maks$\}$ & -- & -- & 0.85 [0.52, 0.96] & 0.49 \\
+$\{\log$ boyut, yoğunluk, AUC$\}$ & -- & -- & 0.86 [0.58, 0.97] & 0.58 \\
+\botrule
+\end{tabular*}
+\footnotetext{Kısmi (i): $\rho(\mathrm{(i)},\Delta^{*}\mid c)$; kısmi rakip: $\rho(\mathrm{rakip},\Delta^{*}\mid c)$. Alt blok: çoklu kontrol kümeleri. GA: graf-bootstrap. $\log_{10}$ öznitelik boyutunun $\rho(c,\Delta^{*})$ değeri 15 karıştırıcı arasından seçilmiş en büyük değerdir (post-hoc; iddia değil).}
+\end{table}
+\begin{table}[!htbp]
+\centering\small
+\caption{Aile-K denetimi, dışarıda bırakma: aile (8), tek graf (19) ve graf çifti (171) çıkarıldığında $\rho_{\mathrm{val}}$. Betimsel; renk yok.}\label{tab:t8b-disarida}
+\begin{tabularx}{\textwidth}{l YYYY}
+\toprule
+Öngörücü & LOFO $\rho$ min / medyan & LOGO $\rho$ min / medyan & L2O $\rho$ min / \%5 & L2O $\Delta\rho$ min / $>0$ \\
+\midrule
+(i) $[X\|AX]$, keşif & 0.82 / 0.87 & 0.84 / 0.86 & 0.81 / 0.82 & $+$0.14 / 171 \\
+H02 & 0.47 / 0.62 & 0.55 / 0.62 & 0.47 / 0.53 & $-$0.09 / 158 \\
+Rakip train CPM-KR & 0.35 / 0.50 & 0.40 / 0.50 & 0.27 / 0.34 & -- \\
+\botrule
+\end{tabularx}
+\footnotetext{L2O $\Delta\rho$: öngörücü $\rho$ $-$ $|\rho_{\mathrm{rakip}}|$, 171 çiftte; ikinci değer pozitif çift sayısı.}
+\end{table}
+\begin{table}[!htbp]
+\centering\small
+\caption{Aile-K keşfi (i) $[X\|AX]$ için çatallanan yollar: rakibe göre $\Delta\rho_{\mathrm{val}}$'nin $p$ değeri, düzeltmesiz ve üç düzeltme altında. Renk yok.}\label{tab:t8c-catallanma}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc}
+\toprule
+Düzeltme & $p$ (Williams) & $p$ (bootstrap) \\
+\midrule
+Ham (düzeltmesiz) & 0.009 & 0.030 \\
+Holm, $m=6$ (H01--H04, (i), (ii)) & 0.056 & 0.178 \\
+Bonferroni, $m=12$ (bütün aday nicelikler) & 0.112 & 0.355 \\
+Merkezlenmiş max-$|T|$ bootstrap (6 aday) & -- & 0.327 \\
+\botrule
+\end{tabular*}
+\footnotetext{Eşzamanlı \%95 GA (max-$|T|$): [$-$0.26, 1.00]. Ön-kayıtlı karar ailesi Aile-D'dir ($m=4$); bu tablo betimseldir.}
+\end{table}
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Protokol-içi plasebo: H05'in ölçü $\rho$'larını oynatması ile aynı şemada bölünmelerin yeniden örneklenmesinin ürettiği oynama. Renk yok.}\label{tab:t8d-plasebo}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X ccccc}
+\toprule
+& $|\Delta\rho|\ge0.10$ & en büyük & medyan & H02$-$rakip & kendi \%95'ini \\
+Koşul & (ölçü sayısı) & $|\Delta\rho|$ & $|\Delta\rho|$ & farkının değişimi & aşan ölçü \\
+\midrule
+Gözlenen (H05) & 8 & 0.22 & 0.096 & $-$0.07 & -- \\
+\midrule
+\multicolumn{6}{l}{P-a: Planetoid, 3 ile 2 bölünme (H05-eşi; muhafazakâr)} \\
+\quad plasebo \%95 & 7 & 0.19 & 0.048 & 0.09 & 13/20 \\
+\quad P(gözlenen) & 0.039 & 0.007 & $<$0.001 & 0.097 & \\
+\multicolumn{6}{l}{P-c: Planetoid bölünme-bootstrap (hafif liberal)} \\
+\quad plasebo \%95 & 4 & 0.14 & 0.033 & 0.05 & 15/20 \\
+\quad P(gözlenen) & 0.004 & $<$0.001 & $<$0.001 & 0.018 & \\
+\multicolumn{6}{l}{P-b: 19 graf birden, 60/40 (kıyaslanamaz)$^{a}$} \\
+\quad plasebo \%95 & 15 & 0.35 & 0.184 & 0.38 & 2/20 \\
+\quad P(gözlenen) & 0.531 & 0.435 & 0.375 & 0.730 & \\
+\botrule
+\end{tabularx}
+\footnotetext{P: gözlenen değere eşit ya da büyük plasebo değerlerinin payı (H02 farkı için mutlak değer). Plasebolar mevcut K3 bölünmelerini yeniden örnekler (P-a 1000 kombinasyon; P-b, P-c 2000 çekiliş). K3'te model tohumu bölünme indeksine eşit olduğundan plasebo bölünme ve tohum gürültüsünü birlikte, ayrıştırmadan içerir. P-a, H05'in beşe beş karşılaştırması yerine üçe iki alt küme kullandığı için muhafazakârdır. Aile-K, betimsel. $^{a}$Bütün grafları değiştirir; H05'te yalnız 3 graf değişir.}
+\end{table}
+
+\paragraph{Veri ve kod erişimi.} On dokuz grafın tamamı herkese açıktır ve PyG yükleyicileriyle indirilir; tekrarlı düğümleri ayıklanmış chameleon ve squirrel sürümleri Platonov vd.'nin dağıttığı dosyalardan okunur~\cite{platonov_2023_critical}. Grafların kaynak atıfları Bölüm~\ref{sec:deney}'te, özellikleri Tablo~\ref{tab:t2-graflar}'de verilmiştir. Bölünme şemaları, kurucu komutlar ve veri dosyalarının özetleri deney dizinindeki \texttt{data/data\_manifest.md} dosyasında kayıtlıdır. Betikler, kilit kaydı, koşum yapılandırmaları ve kanıt dosyalarını içeren deney dizini yazardan talep üzerine paylaşılır.
+
+\FloatBarrier
+\end{appendices}
+
+\bibliography{references}
+
+\end{document}

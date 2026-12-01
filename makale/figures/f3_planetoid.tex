@@ -1,0 +1,76 @@
+% Üretici: figures/scripts/f3_planetoid.py (elle düzenlemeyin; veriyi yeniden üretin)
+% ev: E-P-<graf>-dstar-random20, E-P-<graf>-dstar-H05, E-P-<graf>-ddstar(+GA)
+\providecommand{\figdatadir}{figures/data}
+\begin{figure}[!htbp]
+\centering
+\definecolor{h05}{HTML}{D55E00}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=0.55cm, y descriptions at=edge left},
+  width=4.7cm, height=5.4cm, xmin=-0.38, xmax=1.38, ymin=-1, ymax=34,
+  xtick={0,1}, xticklabels={{random20\\(K3)},{60/20/20\\(H05)}}, x tick label style={align=center, font=\small},
+  tick label style={font=\small}, label style={font=\small}, title style={font=\small},
+  ymajorgrids, grid style={gray!20},
+  legend style={font=\small, draw=none, at={(0.03,0.03)}, anchor=south west, fill=white}]
+\nextgroupplot[title={(a) Cora}, ylabel={$\Delta^{*}{}_{\mathrm{val}}$ [pp]}]
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s0] {\figdatadir/f3_cora.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s1] {\figdatadir/f3_cora.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s2] {\figdatadir/f3_cora.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s3] {\figdatadir/f3_cora.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s4] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s0] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s0] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s1] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s1] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s2] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s2] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s3] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s3] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s4] {\figdatadir/f3_cora.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s4] {\figdatadir/f3_cora.dat};
+    \addplot[black, line width=1.6pt, mark=square*, mark size=2.0pt, mark options={fill=white}] table[x=xm, y=ort] {\figdatadir/f3_cora.dat};
+    \addlegendentry{split mean}
+    \node[anchor=north east, font=\small, align=right, fill=white, inner sep=1pt] at (rel axis cs:0.97,0.97) {$\Delta\Delta^{*}=-13.5$\\[1pt]$[-16.3,\,-10.7]$};
+\nextgroupplot[title={(b) CiteSeer}]
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s0] {\figdatadir/f3_citeseer.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s1] {\figdatadir/f3_citeseer.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s2] {\figdatadir/f3_citeseer.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s3] {\figdatadir/f3_citeseer.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s4] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s0] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s0] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s1] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s1] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s2] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s2] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s3] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s3] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s4] {\figdatadir/f3_citeseer.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s4] {\figdatadir/f3_citeseer.dat};
+    \addplot[black, line width=1.6pt, mark=square*, mark size=2.0pt, mark options={fill=white}] table[x=xm, y=ort] {\figdatadir/f3_citeseer.dat};
+    \node[anchor=north east, font=\small, align=right, fill=white, inner sep=1pt] at (rel axis cs:0.97,0.97) {$\Delta\Delta^{*}=-9.9$\\[1pt]$[-14.5,\,-5.3]$};
+\nextgroupplot[title={(c) Pubmed}]
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s0] {\figdatadir/f3_pubmed.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s1] {\figdatadir/f3_pubmed.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s2] {\figdatadir/f3_pubmed.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s3] {\figdatadir/f3_pubmed.dat};
+    \addplot[gray!55, line width=0.7pt, forget plot] table[x=x, y=s4] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s0] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s0] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s1] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s1] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s2] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s2] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s3] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s3] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=o, mark size=1.8pt, black, line width=0.6pt, restrict x to domain=-0.5:0.5, forget plot] table[x=x, y=s4] {\figdatadir/f3_pubmed.dat};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=h05, restrict x to domain=0.5:1.5, forget plot] table[x=x, y=s4] {\figdatadir/f3_pubmed.dat};
+    \addplot[black, line width=1.6pt, mark=square*, mark size=2.0pt, mark options={fill=white}] table[x=xm, y=ort] {\figdatadir/f3_pubmed.dat};
+    \node[anchor=north east, font=\small, align=right, fill=white, inner sep=1pt] at (rel axis cs:0.97,0.97) {$\Delta\Delta^{*}=-4.9$\\[1pt]$[-8.8,\,-0.9]$};
+\end{groupplot}
+\end{tikzpicture}}
+\caption{Planetoid graflarında split şeması değişince $\Delta^{*}{}_{\mathrm{val}}$: boş daire random20 (K3), dolu daire
+sınıf-tabakalı \%60/20/20 (Aile-P, H05). Gri çizgi aynı split'i birleştirir; kare ortalamadır (yana kaydırıldı). Sağ üstte ortalama fark ve \%95 GA [pp].}
+\label{fig:f3-planetoid}
+\end{figure}

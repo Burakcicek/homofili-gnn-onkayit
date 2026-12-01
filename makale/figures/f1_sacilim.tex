@@ -1,0 +1,72 @@
+% Üretici: figures/scripts/f1_sacilim.py (elle düzenlemeyin; veriyi yeniden üretin)
+% ev: E-F1-rho-rakip, E-F1-rho-H02, E-F1-rho-i, E-F1-rakip-sifir
+\providecommand{\figdatadir}{figures/data}
+\begin{figure}[!htbp]
+\centering
+\definecolor{c0}{HTML}{0072B2}
+\definecolor{c1}{HTML}{56B4E9}
+\definecolor{c2}{HTML}{D55E00}
+\definecolor{c3}{HTML}{CC79A7}
+\definecolor{c4}{HTML}{000000}
+\definecolor{c5}{HTML}{E69F00}
+\definecolor{c6}{HTML}{009E73}
+\definecolor{c7}{HTML}{7F7F7F}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=0.75cm, y descriptions at=edge left},
+  width=4.6cm, height=5.0cm, scale only axis=false,
+  ymin=-8, ymax=46, grid=major, grid style={gray!20},
+  tick label style={font=\small}, label style={font=\small},
+  title style={font=\small, align=center},
+  ylabel={$\Delta^{*}{}_{\mathrm{val}}$ [pp]},
+  legend style={font=\small, draw=none, column sep=0.25cm},
+  legend cell align=left]
+\nextgroupplot[title={(a) Rival: train CPM-KR\\$\rho_{\mathrm{val}}=0.49$},
+  xlabel={$h_{\mathrm{KR}}$ (train labels)}, xmin=-0.08, xmax=1.08,
+  legend to name=f1lejant, legend columns=4]
+    \addplot[only marks, mark=o, mark size=2.1pt, line width=0.7pt, color=c0, fill=c0!45, restrict expr to domain={\thisrow{ai}}{-0.5:0.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{Platonov-new}
+    \addplot[only marks, mark=square, mark size=2.1pt, line width=0.7pt, color=c1, fill=c1!45, restrict expr to domain={\thisrow{ai}}{0.5:1.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{Platonov-filtered}
+    \addplot[only marks, mark=triangle, mark size=2.1pt, line width=0.7pt, color=c2, fill=c2!45, restrict expr to domain={\thisrow{ai}}{1.5:2.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{Planetoid}
+    \addplot[only marks, mark=diamond, mark size=2.1pt, line width=0.7pt, color=c3, fill=c3!45, restrict expr to domain={\thisrow{ai}}{2.5:3.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{WebKB}
+    \addplot[only marks, mark=star, mark size=2.1pt, line width=0.7pt, color=c4, fill=c4!45, restrict expr to domain={\thisrow{ai}}{3.5:4.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{Actor}
+    \addplot[only marks, mark=otimes, mark size=2.1pt, line width=0.7pt, color=c5, fill=c5!45, restrict expr to domain={\thisrow{ai}}{4.5:5.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{Amazon}
+    \addplot[only marks, mark=pentagon, mark size=2.1pt, line width=0.7pt, color=c6, fill=c6!45, restrict expr to domain={\thisrow{ai}}{5.5:6.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{Coauthor}
+    \addplot[only marks, mark=+, mark size=2.1pt, line width=0.7pt, color=c7, fill=c7!45, restrict expr to domain={\thisrow{ai}}{6.5:7.5}, unbounded coords=discard] table[x=rakip, y=y] {\figdatadir/f1_sacilim.dat};
+    \addlegendentry{WikiCS}
+    \node[font=\small, align=center, fill=white, inner sep=1pt, anchor=south] (not) at (axis cs:0.45,31) {9 graphs\\tied at $h_{\mathrm{KR}}=0$};
+    \draw[-{Latex[length=1.6mm]}, line width=0.6pt] (not.south west) -- (axis cs:0.03,21.5);
+\nextgroupplot[title={(b) H02 (D)\\$\rho_{\mathrm{val}}=0.62$},
+  xlabel={CPM gain [pp]}, xmin=-8, xmax=25]
+    \addplot[only marks, mark=o, mark size=2.1pt, line width=0.7pt, color=c0, fill=c0!45, restrict expr to domain={\thisrow{ai}}{-0.5:0.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=square, mark size=2.1pt, line width=0.7pt, color=c1, fill=c1!45, restrict expr to domain={\thisrow{ai}}{0.5:1.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=triangle, mark size=2.1pt, line width=0.7pt, color=c2, fill=c2!45, restrict expr to domain={\thisrow{ai}}{1.5:2.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=diamond, mark size=2.1pt, line width=0.7pt, color=c3, fill=c3!45, restrict expr to domain={\thisrow{ai}}{2.5:3.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=star, mark size=2.1pt, line width=0.7pt, color=c4, fill=c4!45, restrict expr to domain={\thisrow{ai}}{3.5:4.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=otimes, mark size=2.1pt, line width=0.7pt, color=c5, fill=c5!45, restrict expr to domain={\thisrow{ai}}{4.5:5.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=pentagon, mark size=2.1pt, line width=0.7pt, color=c6, fill=c6!45, restrict expr to domain={\thisrow{ai}}{5.5:6.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=+, mark size=2.1pt, line width=0.7pt, color=c7, fill=c7!45, restrict expr to domain={\thisrow{ai}}{6.5:7.5}, unbounded coords=discard] table[x=H02, y=y] {\figdatadir/f1_sacilim.dat};
+\nextgroupplot[title={(c) $[X\,\|\,AX]$ (K)\\$\rho_{\mathrm{val}}=0.86$},
+  xlabel={CPM gain [pp]}, xmin=-8, xmax=25]
+    \addplot[only marks, mark=o, mark size=2.1pt, line width=0.7pt, color=c0, fill=c0!45, restrict expr to domain={\thisrow{ai}}{-0.5:0.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=square, mark size=2.1pt, line width=0.7pt, color=c1, fill=c1!45, restrict expr to domain={\thisrow{ai}}{0.5:1.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=triangle, mark size=2.1pt, line width=0.7pt, color=c2, fill=c2!45, restrict expr to domain={\thisrow{ai}}{1.5:2.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=diamond, mark size=2.1pt, line width=0.7pt, color=c3, fill=c3!45, restrict expr to domain={\thisrow{ai}}{2.5:3.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=star, mark size=2.1pt, line width=0.7pt, color=c4, fill=c4!45, restrict expr to domain={\thisrow{ai}}{3.5:4.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=otimes, mark size=2.1pt, line width=0.7pt, color=c5, fill=c5!45, restrict expr to domain={\thisrow{ai}}{4.5:5.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=pentagon, mark size=2.1pt, line width=0.7pt, color=c6, fill=c6!45, restrict expr to domain={\thisrow{ai}}{5.5:6.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+    \addplot[only marks, mark=+, mark size=2.1pt, line width=0.7pt, color=c7, fill=c7!45, restrict expr to domain={\thisrow{ai}}{6.5:7.5}, unbounded coords=discard] table[x=i, y=y] {\figdatadir/f1_sacilim.dat};
+\end{groupplot}
+\node[anchor=north] at ($(group c2r1.south)+(0,-0.95cm)$) {\pgfplotslegendfromname{f1lejant}};
+\end{tikzpicture}}
+\caption{On dokuz grafta $\Delta^{*}{}_{\mathrm{val}}$ (GNN $-$ ResNet, puan) ile üç öngörücü: (a) rakip train CPM-KR,
+(b) Aile-D kartı H02, (c) Aile-K keşif haritası $[X\|AX]$. Renk ve işaretçi graf ailesini gösterir.}
+\label{fig:f1-sacilim}
+\end{figure}

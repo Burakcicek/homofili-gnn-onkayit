@@ -1,0 +1,40 @@
+% Üretici: figures/scripts/f4_guc.py (elle düzenlemeyin; veriyi yeniden üretin)
+% ev: E-GUC-H02-*, E-GUC-i-*
+\providecommand{\figdatadir}{figures/data}
+\begin{figure}[!htbp]
+\centering
+\definecolor{aileD}{HTML}{0072B2}
+\definecolor{aileK}{HTML}{E69F00}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{semilogxaxis}[
+  width=12.4cm, height=6.8cm, xmin=15, xmax=1250, ymin=0, ymax=1.04,
+  xtick={19,30,50,100,200,400,1000}, xticklabels={19,30,50,100,200,400,1000}, log ticks with fixed point,
+  ytick={0,0.2,0.4,0.6,0.8,1}, grid=major, grid style={gray!20},
+  tick label style={font=\small}, label style={font=\small},
+  xlabel={Number of independent graphs $n$ (log scale)},
+  ylabel={Power (Williams $T_2$, two-sided $\alpha=0.05$)},
+  legend style={font=\small, draw=none, at={(0.5,-0.22)}, anchor=north, legend columns=3, column sep=0.3cm},
+  legend cell align=left]
+  \draw[gray!70, dashed, line width=0.8pt] (axis cs:15,0.8) -- (axis cs:1250,0.8);
+  \draw[gray!70, dotted, line width=1.0pt] (axis cs:19,0) -- (axis cs:19,1.04);
+  \node[anchor=south west, font=\small, fill=white, inner sep=1pt] at (axis cs:190,0.81) {80\% power};
+  \node[anchor=north west, font=\small, fill=white, inner sep=1pt, align=left] at (axis cs:19.6,0.47) {$n=19$};
+  \addplot[aileD, line width=1.6pt, mark=*, mark size=1.4pt] table[x=n, y=obs] {\figdatadir/f4_h02.dat};
+  \addlegendentry{H02, observed $\Delta\rho$ (D)}
+  \addplot[aileD, line width=1.6pt, dashed, mark=o, mark size=1.4pt, mark options={solid}] table[x=n, y=half] {\figdatadir/f4_h02.dat};
+  \addlegendentry{H02, half effect}
+  \addplot[draw=none, forget plot] coordinates {(19,0)};
+  \addlegendimage{empty legend}\addlegendentry{}
+  \addplot[aileK!85!black, line width=1.6pt, mark=diamond*, mark size=1.6pt] table[x=n, y=val] {\figdatadir/f4_i.dat};
+  \addlegendentry{$[X\|AX]$, observed (val; K)}
+  \addplot[aileK!85!black, line width=1.6pt, dash dot, mark=diamond, mark size=1.6pt, mark options={solid}] table[x=n, y=test] {\figdatadir/f4_i.dat};
+  \addlegendentry{$[X\|AX]$, observed (test, not blind)}
+  \addplot[aileK!85!black, line width=1.6pt, dashed, mark=diamond, mark size=1.6pt, mark options={solid}] table[x=n, y=half] {\figdatadir/f4_i.dat};
+  \addlegendentry{$[X\|AX]$, half effect}
+\end{semilogxaxis}
+\end{tikzpicture}}
+\caption{Rakip train CPM-KR'ye karşı bağımlı-korelasyon testinin gücü, graf sayısına göre (Gauss kopulası benzetimi;
+H02 için 4000, $[X\|AX]$ için 4000 tekrar). Kesikli yatay çizgi \%80 güç; noktalı dikey çizgi bu çalışmanın $n=19$'u. Yalnız planlama içindir; D/K: Aile-D/Aile-K.}
+\label{fig:f4-guc}
+\end{figure}

@@ -1,0 +1,23 @@
+# F1: graf duzeyi Delta*_val (y) ve ongoruculer; ai = aile indeksi (ortak.AILE_SIRA)
+# kaynak: <DW>/sonuclar/hata-analizi/delta_graf.csv; <DW>/sonuclar/olculer_train.csv; <DW>/sonuclar/ongorucu_H02.csv; <DW>/sonuclar/ongorucu_H02abl.csv
+# uretici: <WS>/figures/scripts/f1_sacilim.py
+graf aile y rakip H02 i ai
+actor actor 2.985197902 0 0.499 -2.873 4
+amazon-computers amazon-copurchase 6.698181629 4e-07 16.322 11.266 5
+amazon-photo amazon-copurchase 4.104576111 0 10.567 3.617 5
+amazon-ratings platonov-yeni 6.996570826 0.99404 0.936 1.556 0
+chameleon-filtered platonov-filtered 3.834561706 0.2653342 -4.783961107 0.4717655088 1
+citeseer planetoid 13.16000104 0.3929164 10.45416667 8.4875 2
+coauthor-cs coauthor 0.114505291 0 5.477948718 -0.5353846154 6
+coauthor-physics coauthor 0.8899855614 0 4.283 -0.722 6
+cora planetoid 27.3600018 1 20.84642857 21.27142857 2
+cornell webkb -3.728811741 0 0.5418004006 -5.344362554 3
+minesweeper platonov-yeni 41.418745 1 21.576 22.4675 0
+pubmed planetoid 6.479998827 0.2162504 5.725 3.075 2
+questions platonov-yeni 4.894658516 8e-07 0.879 0.891 0
+roman-empire platonov-yeni 20.15533984 0 5.82979798 6.162626263 0
+squirrel-filtered platonov-filtered 1.339899302 0.9893198 -1.35 2.888 1
+texas webkb 4.067796469 0.0065668 4.578112245 3.076882617 3
+tolokers platonov-yeni 8.441770569 0 1.473 3.714 0
+wikics wikics 6.681742668 0 8.170552147 -0.4858895706 7
+wisconsin webkb -1.000000238 0 1.648753053 -2.88302732 3

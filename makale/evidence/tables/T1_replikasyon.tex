@@ -1,0 +1,20 @@
+% Üretici: evidence/scripts/build_tables.py (elle düzenlemeyin; evidence.json'dan yeniden üretin)
+% ev: E-REP-fark-karar, E-REP-fark-sage-resnet-roman, E-REP-fark-tol, E-REP-gcn-chameleon-filtered-fark, E-REP-gcn-chameleon-filtered-karar, E-REP-gcn-chameleon-filtered-n, E-REP-gcn-chameleon-filtered-ort, E-REP-gcn-chameleon-filtered-std, E-REP-gcn-chameleon-filtered-tol, E-REP-gcn-minesweeper-fark, E-REP-gcn-minesweeper-karar, E-REP-gcn-minesweeper-n, E-REP-gcn-minesweeper-ort, E-REP-gcn-minesweeper-std, E-REP-gcn-minesweeper-tol, E-REP-olcu-toplam, E-REP-olcu-yesil, E-REP-resnet-minesweeper-fark, E-REP-resnet-minesweeper-karar, E-REP-resnet-minesweeper-n, E-REP-resnet-minesweeper-ort, E-REP-resnet-minesweeper-std, E-REP-resnet-minesweeper-tol, E-REP-resnet-roman-empire-fark, E-REP-resnet-roman-empire-karar, E-REP-resnet-roman-empire-n, E-REP-resnet-roman-empire-ort, E-REP-resnet-roman-empire-std, E-REP-resnet-roman-empire-tol, E-REP-sage-roman-empire-fark, E-REP-sage-roman-empire-karar, E-REP-sage-roman-empire-n, E-REP-sage-roman-empire-ort, E-REP-sage-roman-empire-std, E-REP-sage-roman-empire-tol, L-REP-fark-sage-resnet-roman, L-REP-gcn-chameleon-filtered-ort, L-REP-gcn-chameleon-filtered-ust, L-REP-gcn-minesweeper-ort, L-REP-gcn-minesweeper-std, L-REP-resnet-minesweeper-ort, L-REP-resnet-minesweeper-std, L-REP-resnet-roman-empire-ort, L-REP-resnet-roman-empire-std, L-REP-sage-roman-empire-ort, L-REP-sage-roman-empire-std
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Baseline replikasyon kapısı: bizim test skorlarımız (ort $\pm$ std, split sayısı) ve aynı resmî kodla yayımlanmış değerler [\%]. Hepsi tolerans içinde; renk yok.}\label{tab:t1-replikasyon}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X ccccc}
+\toprule
+Kapı & Bizim & Literatür & $|$fark$|$ & Tolerans & Karar \\
+\midrule
+SAGE, roman-empire (acc) & 85.73 $\pm$ 0.78 (10) & 85.74 $\pm$ 0.67 & 0.01 & $\pm$1.34 & YEŞİL \\
+ResNet, roman-empire (acc) & 65.81 $\pm$ 0.40 (10) & 65.88 $\pm$ 0.38 & 0.07 & $\pm$0.76 & YEŞİL \\
+GCN, minesweeper (AUC) & 89.82 $\pm$ 0.56 (10) & 89.75 $\pm$ 0.52 & 0.07 & $\pm$1.04 & YEŞİL \\
+ResNet, minesweeper (AUC) & 50.74 $\pm$ 1.41 (10) & 50.89 $\pm$ 1.39 & 0.15 & $\pm$2.78 & YEŞİL \\
+GCN, chameleon-filtered (acc)$^{a}$ & 40.83 $\pm$ 3.57 (5) & 40.89--41.31 & 0.06 & $\pm$8.24 & YEŞİL \\
+SAGE $-$ ResNet, roman-empire [pp] & 19.92 & 19.86$^{b}$ & 0.06 & $\pm$1.54 & YEŞİL \\
+\botrule
+\end{tabularx}
+\footnotetext{Literatür sütunu kaynak çalışmanın~\cite{platonov_2023_critical} 4. tablosundandır ($^{a}$aynı çalışmanın 2. tablosu ile~\cite{luo_2024_classic} çalışmasının 3. tablosu arasındaki aralık, yalnız bilgi).$^{b}$Türetilmiş: 85.74 $-$ 65.88. Tolerans: 2$\sigma$ (fark için $2\,(\sigma_1{}^2+\sigma_2{}^2)^{1/2}$). Ölçü replikasyonu (yedi etiket--yapı ölçüsü): 95/99 YEŞİL; CPM-KR/GNB ve $h_{\mathrm{agg}}$ için bkz. Tablo~\ref{tab:t10-olcu-replikasyon}.}
+\end{table}

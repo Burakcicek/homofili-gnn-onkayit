@@ -1,0 +1,61 @@
+{
+ "H02_gozlenen": {
+  "n80_dogrusal": 469.4545454545455,
+  "aralik": [
+   400.0,
+   600.0
+  ]
+ },
+ "H02_gozlenen_holm": {
+  "n80_dogrusal": 643.064182194617,
+  "aralik": [
+   600.0,
+   800.0
+  ]
+ },
+ "H02_yari": {
+  "n80_dogrusal": null,
+  "aralik": null
+ },
+ "i_val": {
+  "n80_dogrusal": 23.25084745762712,
+  "aralik": [
+   19.0,
+   25.0
+  ]
+ },
+ "i_test": {
+  "n80_dogrusal": 32.47422680412372,
+  "aralik": [
+   30.0,
+   40.0
+  ]
+ },
+ "i_yari": {
+  "n80_dogrusal": 125.24350649350652,
+  "aralik": [
+   100.0,
+   150.0
+  ]
+ },
+ "i_H05": {
+  "n80_dogrusal": 32.31325301204819,
+  "aralik": [
+   30.0,
+   40.0
+  ]
+ },
+ "guc_n19": {
+  "H02": 0.0795,
+  "H02_holm": 0.023,
+  "i_val": 0.6955,
+  "i_test": 0.52975,
+  "i_yari": 0.1575,
+  "H02_yari": 0.052
+ },
+ "kaynak": [
+  "<DW>/sonuclar/tahlil-tur1/guc_analizi.csv",
+  "<DW>/sonuclar/k5_guc_abl_i.csv"
+ ],
+ "formul": "n80 = n_a + (0.8 - p_a)/(p_b - p_a) * (n_b - n_a), p_a < 0.8 <= p_b ardışık ızgara noktaları"
+}

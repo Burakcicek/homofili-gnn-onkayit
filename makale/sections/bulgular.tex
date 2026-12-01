@@ -1,0 +1,79 @@
+\section{Bulgular}\label{sec:bulgular}
+
+% ev: deney_meta.test_beyani (kilit ayrıntısı ve saat: Bölüm yontem-onkayit, Ek Test kilidi / E-SURE-K5)
+\textbf{Test hedefi kör değildir.} $\Delta^{*}{}_{\mathrm{test}}$ değerleri K3 ve K3.5'te görüldü; ön-kayıtlı kararların hepsi val hedefinden verildi ve K5'teki tek test hesabından sonra hiçbir seçim değişmedi (Bölüm~\ref{sec:yontem-onkayit}).
+
+\subsection{Rakip ölçüler}\label{sec:bulgular-rakip}
+
+% ev: E-RKP-train-h_kr-val-rho, -val-ga-alt, -val-ga-ust, -test-rho
+Yirmi rakip ölçünün hiçbirinin $\rho_{\mathrm{val}}$ GA'sı sıfırı dışlamıyor (Tablo~\ref{tab:t3-rakip}). Ön-kayıtlı rakip yalnız-eğitim modundaki CPM-KR'dir: $\rho_{\mathrm{val}}=0.49$ [$-0.01$, $0.82$], $\rho_{\mathrm{test}}=0.45$.
+
+\input{../evidence/tables/T3_rakip}
+
+% ev: E-RKP-train-h_kr-sifir (= E-F1-rakip-sifir), E-K-mek-graf-roman-empire-rakip, E-DST-roman-empire-val, E-F1-rho-H02, E-F1-rho-i
+Rakibin kabalığı Şekil~\ref{fig:f1-sacilim}(a)'da görülür: eğitim-modu CPM-KR 19 grafın 9'unda tam 0'dır ve bu graflar tek bir sıraya bağlanır; aralarında $\Delta^{*}{}_{\mathrm{val}}$'i 20.16~pp olan roman-empire de vardır. Panel (b) ve (c) aynı graflara sürekli değer veren iki CPM türevidir: ön-kayıtlı H02 (0.62) ve plan dışı $[X\|AX]$ (0.86).
+
+\input{../figures/f1_sacilim}
+
+\subsection{Ön-kayıtlı kartlar (Aile-D)}\label{sec:bulgular-aileD}
+
+% ev: E-D-H0x-{val,test}-p_williams_holm_F3, -p_boot_holm_F3; E-D-H02-val-delta_rho(+GA), E-D-H02-val-p_williams; E-D-H0x-val-loo_karar, E-RKP-cogunluk; E-K-i-val-delta_rho(+GA), E-K-i-test-delta_rho(+GA); E-S7-*
+Dört ön-kayıtlı kartın hiçbiri rakibi Holm düzeltmesinden ($m=4$) sonra geçmiyor; düzeltilmiş $p$ değerleri val'de ve testte 0.952--1.000 aralığındadır (Tablo~\ref{tab:t4-aileD}). Pozitif $\Delta\rho$ veren tek kart H02'dir ($+0.13$ [$-0.32$, $0.65$]; düzeltmesiz Williams $p=0.593$). Şekil~\ref{fig:f2-orman}'de Aile-D'nin dört GA'sı val'de ve testte sıfırı içerir; yalnız Aile-K'daki $[X\|AX]$'in val GA'sı düzeltmesiz olarak sıfırı dışlar ($[0.03, 0.80]$), test GA'sı dışlamaz ($[-0.01, 0.77]$). LOGO eşik kuralıyla hiçbir kart çoğunluk tabanını (val 17/19) aşmıyor. Ön-kayıtlı ikincil ve duyarlılık analizlerinin hiçbiri bu kararları değiştirmedi (Ek~\ref{sec:ek-tekrar}, Tablo~\ref{tab:t9-ikincil}).
+
+\input{../evidence/tables/T4_aileD}
+\input{../figures/f2_orman}
+
+\subsection{Çözünürlük ve güç}\label{sec:bulgular-guc}
+
+% ev: E-H6-M1-rxz0834-bag0-mde80_alpha05, E-H6-M1-rxz050-bag0-mde80_alpha05, E-H6-M1-rxz0834-bag0-mde80_holm_m4, E-H6-M1-rxz050-bag0-mde80_holm_m4, E-H6-M1-rxz0155-bag0-maks_delta, E-H6-M1-rxz0155-bag0-guc-maks, E-D-H02-val-r_xz; E-H6-M1-tost-H0x-val-ustun_olmama_d02, -ustun_olmama_icin_gereken_marj
+Sonuç belirsizdir: veri, kartların rakipten iyi ya da kötü olduğuna karar vermeye yetmez (Tablo~\ref{tab:t8e-mde}). Kararlardan sonra eklenen güç benzetimine göre $n=19$'da \%80 güçle saptanabilir en küçük $\Delta\rho$, adayın rakiple korelasyonuna göre 0.29 ile 0.40 arasındadır (Holm altında 0.32--0.44). Rakiple zayıf ilişkili H02'de ($r_{xz}=0.15$) geçerli en büyük farkta (0.425) bile güç 0.77'dir. Aşağı kalmama da gösterilemiyor: val'de $\delta=0.2$ marjını hiçbir kart sağlamaz.
+
+\input{../evidence/tables/T8e_mde}
+
+% ev: E-TUR-F4-n80-H02_gozlenen (469), E-GUC-H02-gozlenen-n400-guc_alpha05, -n600-guc_alpha05; E-TUR-F4-n80-i_val, -i_test, -i_yari
+Şekil~\ref{fig:f4-guc} yalnız planlama içindir: gözlenen H02 farkı gerçekse onu \%80 güçle ayırt etmek 400--600 bağımsız graf ister; $[X\|AX]$ için gözlenen etki doğruysa $\approx$ 23--32, yarıya inerse $\approx$ 125 graf gerekir.
+
+\input{../figures/f4_guc}
+
+\subsection{Protokol duyarlılığı (Aile-P)}\label{sec:bulgular-protokol}
+
+% ev: E-TUR-F3-azalan; E-P-cora-d_star_val_random20, -d_star_val_H05, -dd_star(+GA); E-TUR-H05-{cora,citeseer,pubmed}-kuculme; E-P-*-bulgu_kosulu_i; E-P-pubmed-dd_star, E-P-pubmed-esik_2std
+H05 altında (random20 yerine \%60/20/20; Bölüm~\ref{sec:yontem-aileP}) Planetoid'in 15 bölünmesinin 15'inde $\Delta^{*}$ küçüldü (Şekil~\ref{fig:f3-planetoid}). cora'da kazanç 27.4~pp'den 13.9~pp'ye indi ($\Delta\Delta^{*}=-13.5$ [$-16.3$, $-10.7$]); göreli küçülme cora'da \%49, citeseer ve pubmed'de \%75'tir. Ön-kayıtlı BULGU ölçütü cora ve citeseer'da sağlandı, pubmed'de $2\sigma$ eşiği aşılmadı (Tablo~\ref{tab:t7a-h05}).
+
+\input{../evidence/tables/T7a_h05}
+\input{../figures/f3_planetoid}
+
+% ev: E-P-cora-resnet-val_random20, -resnet-val_H05, -sage-val_random20, -sage-val_H05
+Küçülmeyi taban model sürükler: cora'da ResNet'in val skoru 49.5'ten 74.2'ye, SAGE'inki 76.8'den 88.1'e çıktı. Etiketler bollaşınca grafı kullanmayan model açığın çoğunu kendisi kapatır.
+
+% ev: E-P-drho-010-sayi, E-H6-M3-gozlenen-maks, E-P-rho-train-li_edge-delta_rho, E-H6-M3-Pa-sayi_010-P_ge_gozlenen, E-H6-M3-Pa-maks_abs-P_ge_gozlenen, E-H6-M3-Pa-medyan_abs-P_ge_gozlenen, E-H6-M3-Pa-kendi_q95_ustu (13/20); E-D-H02-val-delta_rho, E-ABL-H02-delta_rho_H05, E-H6-M3-Pa-H02_delta_degisim-P_abs_ge_gozlenen, E-H6-M3-Pc-H02_delta_degisim-P_abs_ge_gozlenen; E-P-en-iyi-rakip-degisti; tohum = bölünme indeksi: E-HP-tohum
+Yeniden hesaplanan yirmi ölçünün 8'inde $\rho_{\mathrm{val}}$ ön-kayıtlı 0.10 eşiğinden fazla oynadı; en büyük değişim 0.22'dir (eğitim-modu $\mathrm{LI}_{\mathrm{edge}}$; Tablo~\ref{tab:t7b-h05-rho}, $^{\S}$ işareti). Kararlardan sonra eklenen muhafazakâr bir plasebo, mevcut beş bölünmeyi 3'e 2 alt kümelere ayırır ve bölünme ile tohum gürültüsünü birlikte içerir (Bölüm~\ref{sec:yontem-aileP}, Ek~\ref{sec:ek-tekrar}, Tablo~\ref{tab:t8d-plasebo}). Bu plaseboya göre 8 ölçünün oynaması ($P=0.039$), en büyük oynama ($P=0.007$) ve medyan oynama ($P<0.001$) gürültü tabanının üstündedir; 20 ölçünün 13'ü kendi plasebo \%95'ini aşar ($^{*}$ işareti). Asıl ilgilenilen nicelik ise tabandan ayırt edilemez: H02'nin rakipten farkı $+0.13$'ten $+0.06$'ya indi, ama bu düşüş için $P=0.097$'dir (daha liberal P-c'de 0.018). En iyi rakibin kimliği değişmedi.
+
+
+\subsection{Keşif: \texorpdfstring{$[X\|AX]$}{[X||AX]} haritası ve şüpheci denetim (Aile-K)}\label{sec:bulgular-kesif}
+
+% ev: E-H6-M5-val-{ego-ham,ego-Dinv,etkilesim}-{gozlenen,ga-alt,ga-ust}, E-H6-M5-val-etkilesim-p_boot, E-H6-M5-test-etkilesim-{gozlenen,ga-alt,ga-ust}; E-BLAS-1/-2/-4 uyari (ρ ±0.03); E-H6-M6-mek-r-AXdw-DA (Spearman 1.00)
+Karar almayan Aile-K'nın iki ablasyon haritası, (i) $[X\|AX]$ ve (ii) $D^{-1}AX$, H01 ve H02 ile birlikte komşu bloğunda $D^{-1}$ ve ego bloğu var/yok biçiminde bir 2$\times$2 düzen kurar (Bölüm~\ref{sec:yontem-aileK}, Tablo~\ref{tab:t6-ablasyon}). Ayrıştırma bir etkileşimle uyumludur (Tablo~\ref{tab:t11-2x2}, B paneli): ego bloğunun etkisi ham toplamda $+0.38$ [$0.02$, $0.85$], $D^{-1}$ altında $+0.12$ [$-0.25$, $0.57$]'dir; etkileşim val'de $-0.25$ [$-0.55$, $-0.004$] (ham $p=0.047$), testte $-0.21$ [$-0.53$, $0.08$]. Val GA'sının üst ucu, $\rho$'nun $\pm0.03$'lük iş parçacığı belirsizliği içinde sıfırdan ayırt edilemez (Bölüm~\ref{sec:deney}). Türetimin tek bloklu harita için öngördüğü denklik (Bölüm~\ref{sec:yontem-aileK}) sayısal olarak da doğrulandı: (ii) ile dereceyle ağırlıklı etiketli $AX$-KR'nin graf değerleri arasında Spearman 1.00'dır.
+
+\input{../evidence/tables/T6_ablasyon}
+
+% ev: E-K-i-val-delta_rho, E-K-i-test-delta_rho, E-ABL-i-delta_rho_H05; L-INCELE-esik; E-K-a-*-rho_c_i (maks |0.401|), E-K-a-*-kismi_i (0.84–0.88)
+(i)'nin rakibe göre $\Delta\rho$'su val, test ve H05 hedeflerinde $+0.34$ ile $+0.37$ arasındadır. $|\rho_{\mathrm{val}}|$ ön-kayıtlı İNCELE eşiğini (0.80) aştığı için (i) dört yönden denetlendi. \textit{Vekil:} etiketsiz graf istatistiklerinin (i) ile ilişkisi mutlak değerce en çok 0.40'tır; bunlar kontrol edildiğinde (i)'nin kısmi korelasyonu 0.84--0.88 aralığında kalır (Ek~\ref{sec:ek-tekrar}, Tablo~\ref{tab:t8a-vekil}).
+
+% ev: E-K-b-i-lofo_dag-min, E-K-b-i-logo_dag-min, E-K-b-i-l2o_dag-min
+\textit{Etkili gözlem:} LOFO, LOGO ve L2O altkümelerinde (i)'nin en küçük $\rho$'su sırasıyla 0.82, 0.84 ve 0.81'dir (Şekil~\ref{fig:f5-disarida}; Ek~\ref{sec:ek-tekrar}, Tablo~\ref{tab:t8b-disarida}); sıralama tek bir aileye ya da grafa dayanmıyor. L2O alt örnekleri 19 grafın 17'sini paylaştığından bu bağımsız kanıt değildir.
+
+\input{../figures/f5_disarida}
+
+% ev: E-H6-M6-ego0-A-val-rho, E-H6-M6-AX-eps1e-07-val-rho, E-H6-M6-AX-eps1e-09-val-rho, E-H6-M6-ego-A-eps1e-07-val-rho, E-H6-M6-ego-A-eps1e-09-val-rho, E-H6-M6-sayac-izoleli-graf, E-H6-M6-izolesizB-ego-A-val-rho, E-H6-M6-izolesizB-AX-val-rho, E-H6-M6-kosul-AX-tekil, E-H6-M6-kosul-ego-A-tekil, E-H6-M6-kosul-mannwhitney-p
+\textit{Veri yolu:} (i) ile H01 yalnız ego bloğunda ayrışır, ama $\rho$'ları 0.86 ve 0.49'dur; fark önce veri yolu yapaylığı olarak soruşturuldu. Ego bloğu sıfırlanınca sonuç H01'e döner, çekirdekteki norm kırpma sabiti on kat değiştirilince iki $\rho$ da değişmez, izole düğümler (4 graf) çıkarılınca (i) 0.86'da kalır. Ego bloğu eğitim çekirdeğinin koşulunu düzeltir: $AX$'te 19 grafın 11'inde sayısal olarak tekil olan çekirdek $[X\|AX]$'te yalnız birinde tekildir. Ancak (i)$-$H01 farkı tekil olan ve olmayan graflar arasında ayırt edilemez (Mann--Whitney $p=0.31$); mekanizma yalnız kısmen açıklanmıştır.
+
+% ev: E-H6-M6-ego-A-val-rho, -val-rho-ga-alt (0.61), -val-rho-ga-ust (0.97); E-H6-M6-alfa-03-val-rho; E-H6-M6-alfa-3-val-rho, -val-rho-ga-alt (−0.04), -val-rho-ga-ust (0.77); E-H6-M6-alfa-10-val-rho; E-H6-M6-blok-birim-val-rho; E-H6-M6-alfa-dmed-val-rho (0.54); E-D-H02-val-rho (0.62)
+\textit{Ego ölçeği:} Şekil~\ref{fig:f8-alfa}'daki üç kat aralıklı ızgarada $[\lambda X\|AX]$'in tepesi $\lambda=1$'dedir (0.86); $\rho_{\mathrm{val}}$, $\lambda=0.3$'te 0.70'e, $\lambda=3$'te 0.44'e iner, blokları ayrı ayrı birim norma getirmek 0.50 verir. Bu düşüş nokta tahminlerine dayanır: $\lambda=1$ ile $\lambda=3$'ün GA'ları ([$0.61$, $0.97$] ve [$-0.04$, $0.77$]) örtüşür. $\lambda=10$'daki 0.19 ise kırılganlık kanıtı sayılmaz: büyük $\lambda$'da harita $X$'e yakınsar ve sinyal yapısal olarak kaybolur (Bölüm~\ref{sec:yontem-aileK}). H02 eğrinin sağ koluna düşer: $[X\|D^{-1}AX]$, düğüm başına $d_v$ ego ağırlığı taşıyan $[dX\|AX]$'e denktir ve derecesi 1'i aşan düğümlerde ego ağırlığı 1'in üstündedir; tek sabitli karşılığı $[d_{\mathrm{med}}X\|AX]$ 0.54 verir (H02: 0.62). Bu, etkileşimin yönünü betimsel olarak açıklar.
+
+\input{../figures/f8_alfa}
+
+% ev: E-K-c-ham-i-p_williams, E-K-c-holm6-i-p_williams, E-K-c-bonf-m_genis_boot; E-K-i-test-p_boot
+\textit{Çatallanan yollar:} (i)'nin rakipten farkı düzeltmesiz Williams testinde $p=0.009$'dur; aday kümesine göre düzeltilince $p$, 0.056 (Holm $m=6$, Williams) ile 0.355 (Bonferroni $m=12$, bootstrap) arasına çıkar (Ek~\ref{sec:ek-tekrar}, Tablo~\ref{tab:t8c-catallanma}); K3.5'in keşif korelasyonları düzeltmeye girmediğinden bu değerler bir alt sınırdır (Bölüm~\ref{sec:yontem-aileK}). Testte düzeltmesiz bootstrap $p$ değeri 0.056'dır.
+
+\textit{Hüküm:} Denetim sızıntı, vekil, etkili gözlem ya da veri yolu yapaylığı bulmadı. Ancak seçim düzeltmesinden sonra fark anlamlı değildir, değer taranan ölçek ızgarasının tepesindedir, test kör değildir, hipotezler aynı 19 graftan türetilmiştir ve ablasyonun bağımsız bir uygulaması yoktur. $[X\|AX]$ bu yüzden bağımsız graflarda ön-kayıtlı doğrulama bekleyen bir keşiftir (Bölüm~\ref{sec:bulgular-guc}).

@@ -1,0 +1,52 @@
+% Üretici: figures/scripts/f5_disarida.py (elle düzenlemeyin; veriyi yeniden üretin)
+% ev: E-K-b-*, E-TUR-F5-l2o-*
+\providecommand{\figdatadir}{figures/data}
+\begin{figure}[!htbp]
+\centering
+\definecolor{aileD}{HTML}{0072B2}
+\definecolor{aileK}{HTML}{E69F00}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 2, vertical sep=1.9cm},
+  width=12.4cm, tick label style={font=\small}, label style={font=\small}, title style={font=\small},
+  grid style={gray!20}]
+\nextgroupplot[height=6.0cm, xmin=0.3, xmax=11.7, ymin=0.2, ymax=1.0, ymajorgrids,
+  title={(a) Spearman $\rho$ with $\Delta^{*}{}_{\mathrm{val}}$ after leaving out families, graphs or graph pairs},
+  ylabel={$\rho$}, xtick={2,6,10},
+  xticklabels={{leave one family out (8)},{leave one graph out (19)},{leave two graphs out (171)}},
+  legend to name=f5lejant, legend style={font=\small, draw=none, legend columns=4, column sep=0.3cm},
+  legend cell align=left]
+    \draw[black, dotted, line width=1.0pt] (axis cs:0.3,0.490813) -- (axis cs:11.7,0.490813);
+    \draw[aileD, dotted, line width=1.0pt] (axis cs:0.3,0.621053) -- (axis cs:11.7,0.621053);
+    \draw[aileK!85!black, dotted, line width=1.0pt] (axis cs:0.3,0.863158) -- (axis cs:11.7,0.863158);
+    \addplot[boxplot={draw position=1, box extend=0.62, draw direction=y}, draw=black, fill=black!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=rakip] {\figdatadir/f5_lofo.dat};
+    \addplot[boxplot={draw position=2, box extend=0.62, draw direction=y}, draw=aileD, fill=aileD!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=H02] {\figdatadir/f5_lofo.dat};
+    \addplot[boxplot={draw position=3, box extend=0.62, draw direction=y}, draw=aileK!85!black, fill=aileK!85!black!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=i] {\figdatadir/f5_lofo.dat};
+    \addplot[boxplot={draw position=5, box extend=0.62, draw direction=y}, draw=black, fill=black!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=rakip] {\figdatadir/f5_logo.dat};
+    \addplot[boxplot={draw position=6, box extend=0.62, draw direction=y}, draw=aileD, fill=aileD!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=H02] {\figdatadir/f5_logo.dat};
+    \addplot[boxplot={draw position=7, box extend=0.62, draw direction=y}, draw=aileK!85!black, fill=aileK!85!black!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=i] {\figdatadir/f5_logo.dat};
+    \addplot[boxplot={draw position=9, box extend=0.62, draw direction=y}, draw=black, fill=black!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=rakip] {\figdatadir/f5_l2o.dat};
+    \addplot[boxplot={draw position=10, box extend=0.62, draw direction=y}, draw=aileD, fill=aileD!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=H02] {\figdatadir/f5_l2o.dat};
+    \addplot[boxplot={draw position=11, box extend=0.62, draw direction=y}, draw=aileK!85!black, fill=aileK!85!black!22, line width=0.9pt, mark=*, mark size=0.9pt, forget plot] table[y=i] {\figdatadir/f5_l2o.dat};
+    \addlegendimage{area legend, draw=black, fill=black!22}\addlegendentry{rival train CPM-KR}
+    \addlegendimage{area legend, draw=aileD, fill=aileD!22}\addlegendentry{H02 (D)}
+    \addlegendimage{area legend, draw=aileK!85!black, fill=aileK!22}\addlegendentry{$[X\|AX]$ (K)}
+    \addlegendimage{black, dotted, line width=1.0pt}\addlegendentry{all 19 graphs}
+\nextgroupplot[height=3.6cm, xmin=-0.15, xmax=0.6, ymin=0.4, ymax=2.6, xmajorgrids,
+  title={(b) Leave two graphs out: $\Delta\rho$ relative to the rival (171 pairs)},
+  xlabel={$\Delta\rho$}, ytick={1,2}, yticklabels={{H02},{$[X\|AX]$}}]
+    \draw[gray!70, dashed, line width=0.8pt] (axis cs:0,0.4) -- (axis cs:0,2.6);
+    \addplot[boxplot={draw position=1, box extend=0.5, draw direction=x}, draw=aileD, fill=aileD!22, line width=0.9pt, mark=*, mark size=0.9pt]
+      table[y=d_H02] {\figdatadir/f5_l2o.dat};
+    \addplot[boxplot={draw position=2, box extend=0.5, draw direction=x}, draw=aileK!85!black, fill=aileK!22, line width=0.9pt, mark=*, mark size=0.9pt]
+      table[y=d_i] {\figdatadir/f5_l2o.dat};
+    \node[anchor=west, font=\small, fill=white, inner sep=1pt] at (axis cs:0.36,1) {$\Delta\rho>0$: 158/171};
+    \node[anchor=west, font=\small, fill=white, inner sep=1pt] at (axis cs:-0.13,2) {$\Delta\rho>0$: 171/171};
+\end{groupplot}
+\node[anchor=north] at ($(group c1r2.south)+(0,-1.25cm)$) {\pgfplotslegendfromname{f5lejant}};
+\end{tikzpicture}}
+\caption{Dışarıda bırakma dağılımları (betimsel, Aile-K denetimi). (a) Kutu: kalan graflarda Spearman $\rho$ (bıyık 1.5 IQR);
+noktalı çizgi 19 grafın tamamı. (b) İki graf dışarıda bırakılınca rakibe göre $\Delta\rho$; kesikli çizgi fark yok. Alt örnekler örtüşür, bağımsız kanıt değildir. D/K: Aile-D/Aile-K.}
+\label{fig:f5-disarida}
+\end{figure}

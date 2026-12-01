@@ -1,0 +1,6 @@
+# F7 tur basina en iyi Aile-D adayi
+# kaynak: <DW>/sonuclar/karar_H02.json; <DW>/sonuclar/karar_H04.json
+# uretici: <WS>/figures/scripts/f7_butce.py
+x tur ad rho
+0.91 1 H02 0.6210526316
+1.91 2 H04 0.1473684211

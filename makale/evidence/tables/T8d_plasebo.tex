@@ -1,0 +1,26 @@
+% Üretici: evidence/scripts/build_tables.py (elle düzenlemeyin; evidence.json'dan yeniden üretin)
+% ev: E-H6-M3-Pa-H02_delta_degisim-P_abs_ge_gozlenen, E-H6-M3-Pa-H02_delta_degisim-q95_abs, E-H6-M3-Pa-cekilis, E-H6-M3-Pa-kendi_q95_ustu, E-H6-M3-Pa-maks_abs-P_ge_gozlenen, E-H6-M3-Pa-maks_abs-q95, E-H6-M3-Pa-medyan_abs-P_ge_gozlenen, E-H6-M3-Pa-medyan_abs-q95, E-H6-M3-Pa-sayi_010-P_ge_gozlenen, E-H6-M3-Pa-sayi_010-q95, E-H6-M3-Pb-H02_delta_degisim-P_abs_ge_gozlenen, E-H6-M3-Pb-H02_delta_degisim-q95_abs, E-H6-M3-Pb-kendi_q95_ustu, E-H6-M3-Pb-maks_abs-P_ge_gozlenen, E-H6-M3-Pb-maks_abs-q95, E-H6-M3-Pb-medyan_abs-P_ge_gozlenen, E-H6-M3-Pb-medyan_abs-q95, E-H6-M3-Pb-sayi_010-P_ge_gozlenen, E-H6-M3-Pb-sayi_010-q95, E-H6-M3-Pc-H02_delta_degisim-P_abs_ge_gozlenen, E-H6-M3-Pc-H02_delta_degisim-q95_abs, E-H6-M3-Pc-cekilis, E-H6-M3-Pc-kendi_q95_ustu, E-H6-M3-Pc-maks_abs-P_ge_gozlenen, E-H6-M3-Pc-maks_abs-q95, E-H6-M3-Pc-medyan_abs-P_ge_gozlenen, E-H6-M3-Pc-medyan_abs-q95, E-H6-M3-Pc-sayi_010-P_ge_gozlenen, E-H6-M3-Pc-sayi_010-q95, E-H6-M3-gozlenen-H02_delta_degisim, E-H6-M3-gozlenen-maks, E-H6-M3-gozlenen-medyan, E-H6-M3-gozlenen-sayi_010
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Protokol-içi plasebo: H05'in ölçü $\rho$'larını oynatması ile aynı şemada bölünmelerin yeniden örneklenmesinin ürettiği oynama. Renk yok.}\label{tab:t8d-plasebo}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X ccccc}
+\toprule
+& $|\Delta\rho|\ge0.10$ & en büyük & medyan & H02$-$rakip & kendi \%95'ini \\
+Koşul & (ölçü sayısı) & $|\Delta\rho|$ & $|\Delta\rho|$ & farkının değişimi & aşan ölçü \\
+\midrule
+Gözlenen (H05) & 8 & 0.22 & 0.096 & $-$0.07 & -- \\
+\midrule
+\multicolumn{6}{l}{P-a: Planetoid, 3 ile 2 bölünme (H05-eşi; muhafazakâr)} \\
+\quad plasebo \%95 & 7 & 0.19 & 0.048 & 0.09 & 13/20 \\
+\quad P(gözlenen) & 0.039 & 0.007 & $<$0.001 & 0.097 & \\
+\multicolumn{6}{l}{P-c: Planetoid bölünme-bootstrap (hafif liberal)} \\
+\quad plasebo \%95 & 4 & 0.14 & 0.033 & 0.05 & 15/20 \\
+\quad P(gözlenen) & 0.004 & $<$0.001 & $<$0.001 & 0.018 & \\
+\multicolumn{6}{l}{P-b: 19 graf birden, 60/40 (kıyaslanamaz)$^{a}$} \\
+\quad plasebo \%95 & 15 & 0.35 & 0.184 & 0.38 & 2/20 \\
+\quad P(gözlenen) & 0.531 & 0.435 & 0.375 & 0.730 & \\
+\botrule
+\end{tabularx}
+\footnotetext{P: gözlenen değere eşit ya da büyük plasebo değerlerinin payı (H02 farkı için mutlak değer). Plasebolar mevcut K3 bölünmelerini yeniden örnekler (P-a 1000 kombinasyon; P-b, P-c 2000 çekiliş). K3'te model tohumu bölünme indeksine eşit olduğundan plasebo bölünme ve tohum gürültüsünü birlikte, ayrıştırmadan içerir. P-a, H05'in beşe beş karşılaştırması yerine üçe iki alt küme kullandığı için muhafazakârdır. Aile-K, betimsel. $^{a}$Bütün grafları değiştirir; H05'te yalnız 3 graf değişir.}
+\end{table}

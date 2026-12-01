@@ -1,0 +1,13 @@
+{
+ "rho_rakip": 0.49081310978568643,
+ "rho_H02": 0.6210526315789473,
+ "rho_i": 0.863157894736842,
+ "rakip_sifir_graf": 9,
+ "kaynak": [
+  "<DW>/sonuclar/hata-analizi/delta_graf.csv",
+  "<DW>/sonuclar/olculer_train.csv",
+  "<DW>/sonuclar/ongorucu_H02.csv",
+  "<DW>/sonuclar/ongorucu_H02abl.csv"
+ ],
+ "denetim": "d_mekanizma.graf ile |fark| < 1e-4; rho'lar karar_H02.json / ablasyon_H02.json ile < 1e-12"
+}

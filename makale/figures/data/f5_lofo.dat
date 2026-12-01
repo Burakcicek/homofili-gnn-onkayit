@@ -1,0 +1,12 @@
+# F5 LOFO rho (8 aile)
+# kaynak: <DW>/sonuclar/hata-analizi/delta_graf.csv; <DW>/sonuclar/olculer_train.csv; <DW>/sonuclar/ongorucu_H02.csv; <DW>/sonuclar/ongorucu_H02abl.csv; <DW>/sonuclar/k5_abl_i_denetim.json
+# uretici: <WS>/figures/scripts/f5_disarida.py
+aile rakip H02 i
+actor 0.4743255284 0.6160990712 0.8596491228
+amazon-copurchase 0.5230914208 0.6348039216 0.887254902
+coauthor 0.4028035551 0.7058823529 0.8235294118
+planetoid 0.3467889921 0.4676470588 0.8352941176
+platonov-filtered 0.6121578792 0.6053921569 0.8848039216
+platonov-yeni 0.5562322941 0.7406593407 0.8725274725
+webkb 0.4409439793 0.6176470588 0.8264705882
+wikics 0.5348317462 0.6099071207 0.8926728586

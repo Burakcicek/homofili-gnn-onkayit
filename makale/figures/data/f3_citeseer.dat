@@ -1,0 +1,6 @@
+# F3 citeseer: Delta*_val split basina; x=0 random20 (K3), x=1 strat602020 (H05)
+# kaynak: <DW>/sonuclar/hata-analizi/delta_split.csv; <DW>/sonuclar/delta_split_H05.csv
+# uretici: <WS>/figures/scripts/f3_planetoid.py
+x xm s0 s1 s2 s3 s4 ort
+0 -0.16 14.60000277 8.000004292 15.19999802 17.3999995 10.60000062 13.16000104
+1 1.16 3.903901577 3.003001213 4.204207659 2.552551031 2.702701092 3.273272514

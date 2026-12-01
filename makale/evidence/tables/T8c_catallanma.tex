@@ -1,0 +1,17 @@
+% Üretici: evidence/scripts/build_tables.py (elle düzenlemeyin; evidence.json'dan yeniden üretin)
+% ev: E-K-c-bonf-m_genis_boot, E-K-c-bonf-m_genis_williams, E-K-c-ham-i-p_boot, E-K-c-ham-i-p_williams, E-K-c-holm6-i-p_boot, E-K-c-holm6-i-p_williams, E-K-c-m-genis, E-K-c-maxT-i-ga-alt, E-K-c-maxT-i-ga-ust, E-K-c-maxT-i-p
+\begin{table}[!htbp]
+\centering\small
+\caption{Aile-K keşfi (i) $[X\|AX]$ için çatallanan yollar: rakibe göre $\Delta\rho_{\mathrm{val}}$'nin $p$ değeri, düzeltmesiz ve üç düzeltme altında. Renk yok.}\label{tab:t8c-catallanma}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc}
+\toprule
+Düzeltme & $p$ (Williams) & $p$ (bootstrap) \\
+\midrule
+Ham (düzeltmesiz) & 0.009 & 0.030 \\
+Holm, $m=6$ (H01--H04, (i), (ii)) & 0.056 & 0.178 \\
+Bonferroni, $m=12$ (bütün aday nicelikler) & 0.112 & 0.355 \\
+Merkezlenmiş max-$|T|$ bootstrap (6 aday) & -- & 0.327 \\
+\botrule
+\end{tabular*}
+\footnotetext{Eşzamanlı \%95 GA (max-$|T|$): [$-$0.26, 1.00]. Ön-kayıtlı karar ailesi Aile-D'dir ($m=4$); bu tablo betimseldir.}
+\end{table}
