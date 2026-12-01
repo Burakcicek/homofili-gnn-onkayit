@@ -1,0 +1,480 @@
+{
+  "kuyruk": "k3-baseline",
+  "toplam": 380,
+  "koşulan": 65,
+  "basarili": 24,
+  "basarisiz": 41,
+  "sure_sn": 4119.3,
+  "bitis": "2026-10-15T01:14:05",
+  "kademeli": true,
+  "durduruldu_asama": 2,
+  "kapi_raporlari": [
+    {
+      "asama": 1,
+      "rc": 0,
+      "rapor": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\sonuclar\\beklenti-k3-baseline-asama1.md"
+    },
+    {
+      "asama": 2,
+      "rc": 2,
+      "rapor": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\sonuclar\\beklenti-k3-baseline-asama2.md"
+    }
+  ],
+  "sonuclar": [
+    {
+      "sira": 0,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 1,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 2,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 3,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 4,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 5,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 6,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 7,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 8,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 9,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 10,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 11,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 12,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 13,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 14,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 15,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 16,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 17,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 18,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 19,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 1
+    },
+    {
+      "sira": 20,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 21,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 22,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 23,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 24,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 25,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 1073807364
+    },
+    {
+      "sira": 26,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 27,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 28,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 29,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 30,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 31,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 32,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 33,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 34,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 35,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 36,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 37,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 38,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 39,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 40,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 41,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 42,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 43,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 44,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 45,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 46,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 47,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 48,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 49,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 50,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 51,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 52,
+      "varyant": "baseline-gat",
+      "seed": "1",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 53,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 54,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 55,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 56,
+      "varyant": "baseline-gat",
+      "seed": "1",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 57,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 58,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 59,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 60,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 61,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 62,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 63,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    },
+    {
+      "sira": 64,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 3221226091
+    }
+  ]
+}

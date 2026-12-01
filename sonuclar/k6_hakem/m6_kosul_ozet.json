@@ -1,0 +1,61 @@
+{
+ "medyan_log10_kosul": {
+  "AX": 18.96565569768711,
+  "DA": 18.876251113303407,
+  "X": 6.238305474442513,
+  "blok_birim": 4.65184993060093,
+  "ego_A": 6.435715632631803,
+  "ego_DA": 4.615705186014876
+ },
+ "tekil_15_ustu": {
+  "AX": [
+   "actor",
+   "amazon-computers",
+   "amazon-photo",
+   "chameleon-filtered",
+   "cornell",
+   "minesweeper",
+   "questions",
+   "texas",
+   "tolokers",
+   "wikics",
+   "wisconsin"
+  ],
+  "DA": [
+   "actor",
+   "amazon-computers",
+   "amazon-photo",
+   "chameleon-filtered",
+   "cornell",
+   "minesweeper",
+   "questions",
+   "texas",
+   "wikics",
+   "wisconsin"
+  ],
+  "X": [
+   "actor",
+   "amazon-ratings",
+   "chameleon-filtered",
+   "minesweeper",
+   "questions",
+   "roman-empire",
+   "squirrel-filtered",
+   "tolokers"
+  ],
+  "blok_birim": [
+   "minesweeper"
+  ],
+  "ego_A": [
+   "minesweeper"
+  ],
+  "ego_DA": [
+   "minesweeper"
+  ]
+ },
+ "fark_i_H01_medyan_tekil": 14.726999999999986,
+ "fark_i_H01_medyan_diger": 5.543205128205132,
+ "n_tekil": 11,
+ "rho_dlogkosul_fark": 0.4070175438596491,
+ "mannwhitney_p": 0.31004736577492
+}

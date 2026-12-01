@@ -1,0 +1,992 @@
+2026-10-15T00:05:25 KUYRUK-BAŞLADI k3-baseline toplam=380 paralel=1 pid=17496 kademeli=1,2,3
+2026-10-15T00:05:25 AŞAMA-BAŞLADI k3-baseline asama=1 kosum=9
+2026-10-15T00:05:28 BAŞLADI 20261015-000526_baseline-resnet_s0 pid=12676 varyant=baseline-resnet seed=0
+2026-10-15T00:05:51 BİTTİ 20261015-000526_baseline-resnet_s0 rc=0 sure=23.0s val_score=56.31067752838135, val_accuracy=56.31067752838135, test_score=55.87716102600098, test_accuracy=55.87716102600098, onucus_val_acc_resnet_roman_empire=56.31067752838135, onucus_test_acc_resnet_roman_empire=55.87716102600098
+2026-10-15T00:05:53 BAŞLADI 20261015-000551_baseline-gcn_s0 pid=1400 varyant=baseline-gcn seed=0
+2026-10-15T00:06:18 BİTTİ 20261015-000551_baseline-gcn_s0 rc=0 sure=24.8s val_score=38.55251371860504, val_accuracy=38.55251371860504, test_score=39.022237062454224, test_accuracy=39.022237062454224, onucus_val_acc_gcn_roman_empire=38.55251371860504, onucus_test_acc_gcn_roman_empire=39.022237062454224
+2026-10-15T00:06:20 BAŞLADI 20261015-000618_baseline-sage_s0 pid=23220 varyant=baseline-sage seed=0
+2026-10-15T00:06:52 BİTTİ 20261015-000618_baseline-sage_s0 rc=0 sure=31.6s val_score=60.794347524642944, val_accuracy=60.794347524642944, test_score=60.60712933540344, test_accuracy=60.60712933540344, onucus_val_acc_sage_roman_empire=60.794347524642944, onucus_test_acc_sage_roman_empire=60.60712933540344
+2026-10-15T00:06:54 BAŞLADI 20261015-000652_baseline-gat_s0 pid=13468 varyant=baseline-gat seed=0
+2026-10-15T00:07:34 BİTTİ 20261015-000652_baseline-gat_s0 rc=0 sure=40.3s val_score=43.74227523803711, val_accuracy=43.74227523803711, test_score=43.91104578971863, test_accuracy=43.91104578971863, onucus_val_acc_gat_roman_empire=43.74227523803711, onucus_test_acc_gat_roman_empire=43.91104578971863
+2026-10-15T00:07:37 BAŞLADI 20261015-000735_baseline-resnet_s0 pid=11248 varyant=baseline-resnet seed=0
+2026-10-15T00:07:52 BİTTİ 20261015-000735_baseline-resnet_s0 rc=0 sure=15.3s val_score=51.71, val_roc_auc=51.71, test_score=52.607499999999995, test_roc_auc=52.607499999999995, onucus_val_auc_resnet_minesweeper=51.71, onucus_test_auc_resnet_minesweeper=52.607499999999995
+2026-10-15T00:07:54 BAŞLADI 20261015-000752_baseline-gcn_s0 pid=21216 varyant=baseline-gcn seed=0
+2026-10-15T00:08:11 BİTTİ 20261015-000752_baseline-gcn_s0 rc=0 sure=16.5s val_score=76.30580000000002, val_roc_auc=76.30580000000002, test_score=75.80630000000001, test_roc_auc=75.80630000000001, onucus_val_auc_gcn_minesweeper=76.30580000000002, onucus_test_auc_gcn_minesweeper=75.80630000000001
+2026-10-15T00:08:13 BAŞLADI 20261015-000811_baseline-sage_s0 pid=5076 varyant=baseline-sage seed=0
+2026-10-15T00:08:33 BİTTİ 20261015-000811_baseline-sage_s0 rc=0 sure=19.6s val_score=85.6567, val_roc_auc=85.6567, test_score=85.91029999999999, test_roc_auc=85.91029999999999, onucus_val_auc_sage_minesweeper=85.6567, onucus_test_auc_sage_minesweeper=85.91029999999999
+2026-10-15T00:08:35 BAŞLADI 20261015-000833_baseline-gat_s0 pid=10740 varyant=baseline-gat seed=0
+2026-10-15T00:09:00 BİTTİ 20261015-000833_baseline-gat_s0 rc=0 sure=25.2s val_score=84.6883, val_roc_auc=84.6883, test_score=84.5959, test_roc_auc=84.5959, onucus_val_auc_gat_minesweeper=84.6883, onucus_test_auc_gat_minesweeper=84.5959
+2026-10-15T00:09:03 BAŞLADI 20261015-000901_baseline-gat_s0 pid=16360 varyant=baseline-gat seed=0
+2026-10-15T00:10:52 BİTTİ 20261015-000901_baseline-gat_s0 rc=0 sure=109.8s val_score=64.49349704726113, val_roc_auc=64.49349704726113, test_score=64.10843459729536, test_roc_auc=64.10843459729536, onucus_val_auc_gat_questions=64.49349704726113, onucus_test_auc_gat_questions=64.10843459729536
+2026-10-15T00:10:53 AŞAMA-GEÇTİ k3-baseline asama=1 rc=0 rapor=C:\Users\Necati Berkay ÇİÇEK\Desktop\yzmakaleuretimskill (1)\yzmakaleuretimskill\deney_workspace\7-6-homofili\sonuclar\beklenti-k3-baseline-asama1.md
+2026-10-15T00:10:53 AŞAMA-BAŞLADI k3-baseline asama=2 kosum=56
+2026-10-15T00:10:55 BAŞLADI 20261015-001053_baseline-resnet_s0 pid=16944 varyant=baseline-resnet seed=0
+2026-10-15T00:12:18 BİTTİ 20261015-001053_baseline-resnet_s0 rc=0 sure=83.1s val_score=65.29567241668701, val_accuracy=65.29567241668701, test_score=65.40769338607788, test_accuracy=65.40769338607788, onucus_val_acc_resnet_roman_empire_l1=65.29567241668701, onucus_test_acc_resnet_roman_empire_l1=65.40769338607788
+2026-10-15T00:12:20 BAŞLADI 20261015-001218_baseline-resnet_s0 pid=7536 varyant=baseline-resnet seed=0
+2026-10-15T00:14:40 BİTTİ 20261015-001218_baseline-resnet_s0 rc=0 sure=139.8s val_score=65.5781090259552, val_accuracy=65.5781090259552, test_score=65.49593806266785, test_accuracy=65.49593806266785, onucus_val_acc_resnet_roman_empire_l2=65.5781090259552, onucus_test_acc_resnet_roman_empire_l2=65.49593806266785
+2026-10-15T00:14:42 BAŞLADI 20261015-001441_baseline-resnet_s0 pid=21964 varyant=baseline-resnet seed=0
+2026-10-15T00:18:00 BİTTİ 20261015-001441_baseline-resnet_s0 rc=0 sure=197.2s val_score=65.68402051925659, val_accuracy=65.68402051925659, test_score=65.6018316745758, test_accuracy=65.6018316745758, onucus_val_acc_resnet_roman_empire_l3=65.68402051925659, onucus_test_acc_resnet_roman_empire_l3=65.6018316745758
+2026-10-15T00:18:02 BAŞLADI 20261015-001800_baseline-resnet_s0 pid=11704 varyant=baseline-resnet seed=0
+2026-10-15T00:22:17 BİTTİ 20261015-001800_baseline-resnet_s0 rc=0 sure=254.9s val_score=65.38393497467041, val_accuracy=65.38393497467041, test_score=65.24885296821594, test_accuracy=65.24885296821594, onucus_val_acc_resnet_roman_empire_l4=65.38393497467041, onucus_test_acc_resnet_roman_empire_l4=65.24885296821594
+2026-10-15T00:22:20 BAŞLADI 20261015-002218_baseline-resnet_s0 pid=18920 varyant=baseline-resnet seed=0
+2026-10-15T00:27:32 BİTTİ 20261015-002218_baseline-resnet_s0 rc=0 sure=311.9s val_score=65.26036858558655, val_accuracy=65.26036858558655, test_score=65.72538018226624, test_accuracy=65.72538018226624, onucus_val_acc_resnet_roman_empire_l5=65.26036858558655, onucus_test_acc_resnet_roman_empire_l5=65.72538018226624
+2026-10-15T00:27:34 BAŞLADI 20261015-002732_baseline-gcn_s0 pid=21844 varyant=baseline-gcn seed=0
+2026-10-15T00:29:02 BİTTİ 20261015-002732_baseline-gcn_s0 rc=0 sure=88.3s val_score=74.26301836967468, val_accuracy=74.26301836967468, test_score=73.42039942741394, test_accuracy=73.42039942741394, onucus_val_acc_gcn_roman_empire_l1=74.26301836967468, onucus_test_acc_gcn_roman_empire_l1=73.42039942741394
+2026-10-15T00:29:04 BAŞLADI 20261015-002902_baseline-gcn_s0 pid=11892 varyant=baseline-gcn seed=0
+2026-10-15T00:31:35 BİTTİ 20261015-002902_baseline-gcn_s0 rc=0 sure=150.2s val_score=72.40952849388123, val_accuracy=72.40952849388123, test_score=72.00846672058105, test_accuracy=72.00846672058105, onucus_val_acc_gcn_roman_empire_l2=72.40952849388123, onucus_test_acc_gcn_roman_empire_l2=72.00846672058105
+2026-10-15T00:31:37 BAŞLADI 20261015-003135_baseline-gcn_s0 pid=2852 varyant=baseline-gcn seed=0
+2026-10-15T00:35:09 BİTTİ 20261015-003135_baseline-gcn_s0 rc=0 sure=212.1s val_score=72.67431616783142, val_accuracy=72.67431616783142, test_score=71.51429653167725, test_accuracy=71.51429653167725, onucus_val_acc_gcn_roman_empire_l3=72.67431616783142, onucus_test_acc_gcn_roman_empire_l3=71.51429653167725
+2026-10-15T00:35:11 BAŞLADI 20261015-003509_baseline-gcn_s0 pid=2652 varyant=baseline-gcn seed=0
+2026-10-15T00:39:46 BİTTİ 20261015-003509_baseline-gcn_s0 rc=0 sure=274.1s val_score=71.703439950943, val_accuracy=71.703439950943, test_score=70.0141191482544, test_accuracy=70.0141191482544, onucus_val_acc_gcn_roman_empire_l4=71.703439950943, onucus_test_acc_gcn_roman_empire_l4=70.0141191482544
+2026-10-15T00:39:48 BAŞLADI 20261015-003946_baseline-gcn_s0 pid=14384 varyant=baseline-gcn seed=0
+2026-10-15T00:45:24 BİTTİ 20261015-003946_baseline-gcn_s0 rc=0 sure=336.2s val_score=70.25595307350159, val_accuracy=70.25595307350159, test_score=68.67278218269348, test_accuracy=68.67278218269348, onucus_val_acc_gcn_roman_empire_l5=70.25595307350159, onucus_test_acc_gcn_roman_empire_l5=68.67278218269348
+2026-10-15T00:45:26 BAŞLADI 20261015-004524_baseline-sage_s0 pid=17928 varyant=baseline-sage seed=0
+2026-10-15T00:45:57 BİTTİ 20261015-004524_baseline-sage_s0 rc=1 sure=30.9s METRİK YOK
+2026-10-15T00:46:00 BAŞLADI 20261015-004558_baseline-sage_s0 pid=3376 varyant=baseline-sage seed=0
+2026-10-15T00:49:27 BİTTİ 20261015-004558_baseline-sage_s0 rc=0 sure=207.0s val_score=83.565753698349, val_accuracy=83.565753698349, test_score=82.50970244407654, test_accuracy=82.50970244407654, onucus_val_acc_sage_roman_empire_l2=83.565753698349, onucus_test_acc_sage_roman_empire_l2=82.50970244407654
+2026-10-15T00:49:29 BAŞLADI 20261015-004927_baseline-sage_s0 pid=4460 varyant=baseline-sage seed=0
+2026-10-15T00:54:26 BİTTİ 20261015-004927_baseline-sage_s0 rc=0 sure=297.2s val_score=84.41306352615356, val_accuracy=84.41306352615356, test_score=84.11577343940735, test_accuracy=84.11577343940735, onucus_val_acc_sage_roman_empire_l3=84.41306352615356, onucus_test_acc_sage_roman_empire_l3=84.11577343940735
+2026-10-15T00:54:28 BAŞLADI 20261015-005426_baseline-sage_s0 pid=17960 varyant=baseline-sage seed=0
+2026-10-15T01:00:57 BİTTİ 20261015-005426_baseline-sage_s0 rc=0 sure=388.5s val_score=85.4898452758789, val_accuracy=85.4898452758789, test_score=84.53935384750366, test_accuracy=84.53935384750366, onucus_val_acc_sage_roman_empire_l4=85.4898452758789, onucus_test_acc_sage_roman_empire_l4=84.53935384750366
+2026-10-15T01:00:59 BAŞLADI 20261015-010057_baseline-sage_s0 pid=20772 varyant=baseline-sage seed=0
+2026-10-15T01:08:59 BİTTİ 20261015-010057_baseline-sage_s0 rc=0 sure=479.6s val_score=85.94880700111389, val_accuracy=85.94880700111389, test_score=84.76879596710205, test_accuracy=84.76879596710205, onucus_val_acc_sage_roman_empire_l5=85.94880700111389, onucus_test_acc_sage_roman_empire_l5=84.76879596710205
+2026-10-15T01:09:02 BAŞLADI 20261015-010859_baseline-gat_s0 pid=5996 varyant=baseline-gat seed=0
+2026-10-15T01:11:32 BİTTİ 20261015-010859_baseline-gat_s0 rc=0 sure=150.2s val_score=76.96381211280823, val_accuracy=76.96381211280823, test_score=75.73243975639343, test_accuracy=75.73243975639343, onucus_val_acc_gat_roman_empire_l1=76.96381211280823, onucus_test_acc_gat_roman_empire_l1=75.73243975639343
+2026-10-15T01:11:34 BAŞLADI 20261015-011132_baseline-gat_s0 pid=21196 varyant=baseline-gat seed=0
+2026-10-15T01:14:05 KUYRUK-DURDU k3-baseline asama=2 beklenti-kapisi rc=2 rapor=C:\Users\Necati Berkay ÇİÇEK\Desktop\yzmakaleuretimskill (1)\yzmakaleuretimskill\deney_workspace\7-6-homofili\sonuclar\beklenti-k3-baseline-asama2.md
+2026-10-18T19:17:58 KUYRUK-BAŞLADI k3-baseline-v2 toplam=380 paralel=1 pid=11432 kademeli=1,2,3
+2026-10-18T19:17:58 AŞAMA-BAŞLADI k3-baseline-v2 asama=1 kosum=9
+2026-10-18T19:18:02 BAŞLADI 20261018-191758_baseline-resnet_s0 pid=12572 varyant=baseline-resnet seed=0
+2026-10-18T19:18:31 BİTTİ 20261018-191758_baseline-resnet_s0 rc=0 sure=28.7s val_score=56.31067752838135, val_accuracy=56.31067752838135, test_score=55.87716102600098, test_accuracy=55.87716102600098, onucus_val_acc_resnet_roman_empire=56.31067752838135, onucus_test_acc_resnet_roman_empire=55.87716102600098
+2026-10-18T19:18:34 BAŞLADI 20261018-191831_baseline-gcn_s0 pid=22212 varyant=baseline-gcn seed=0
+2026-10-18T19:18:59 BİTTİ 20261018-191831_baseline-gcn_s0 rc=0 sure=25.0s val_score=38.55251371860504, val_accuracy=38.55251371860504, test_score=39.022237062454224, test_accuracy=39.022237062454224, onucus_val_acc_gcn_roman_empire=38.55251371860504, onucus_test_acc_gcn_roman_empire=39.022237062454224
+2026-10-18T19:19:01 BAŞLADI 20261018-191859_baseline-sage_s0 pid=12952 varyant=baseline-sage seed=0
+2026-10-18T19:19:33 BİTTİ 20261018-191859_baseline-sage_s0 rc=0 sure=31.4s val_score=60.794347524642944, val_accuracy=60.794347524642944, test_score=60.60712933540344, test_accuracy=60.60712933540344, onucus_val_acc_sage_roman_empire=60.794347524642944, onucus_test_acc_sage_roman_empire=60.60712933540344
+2026-10-18T19:19:35 BAŞLADI 20261018-191933_baseline-gat_s0 pid=11908 varyant=baseline-gat seed=0
+2026-10-18T19:20:15 BİTTİ 20261018-191933_baseline-gat_s0 rc=0 sure=39.9s val_score=43.74227523803711, val_accuracy=43.74227523803711, test_score=43.91104578971863, test_accuracy=43.91104578971863, onucus_val_acc_gat_roman_empire=43.74227523803711, onucus_test_acc_gat_roman_empire=43.91104578971863
+2026-10-18T19:20:17 BAŞLADI 20261018-192015_baseline-resnet_s0 pid=7616 varyant=baseline-resnet seed=0
+2026-10-18T19:20:33 BİTTİ 20261018-192015_baseline-resnet_s0 rc=0 sure=15.3s val_score=51.71, val_roc_auc=51.71, test_score=52.607499999999995, test_roc_auc=52.607499999999995, onucus_val_auc_resnet_minesweeper=51.71, onucus_test_auc_resnet_minesweeper=52.607499999999995
+2026-10-18T19:20:35 BAŞLADI 20261018-192033_baseline-gcn_s0 pid=7776 varyant=baseline-gcn seed=0
+2026-10-18T19:20:51 BİTTİ 20261018-192033_baseline-gcn_s0 rc=0 sure=16.2s val_score=76.30580000000002, val_roc_auc=76.30580000000002, test_score=75.80630000000001, test_roc_auc=75.80630000000001, onucus_val_auc_gcn_minesweeper=76.30580000000002, onucus_test_auc_gcn_minesweeper=75.80630000000001
+2026-10-18T19:20:54 BAŞLADI 20261018-192052_baseline-sage_s0 pid=960 varyant=baseline-sage seed=0
+2026-10-18T19:21:13 BİTTİ 20261018-192052_baseline-sage_s0 rc=0 sure=19.7s val_score=85.6567, val_roc_auc=85.6567, test_score=85.91029999999999, test_roc_auc=85.91029999999999, onucus_val_auc_sage_minesweeper=85.6567, onucus_test_auc_sage_minesweeper=85.91029999999999
+2026-10-18T19:21:16 BAŞLADI 20261018-192114_baseline-gat_s0 pid=21400 varyant=baseline-gat seed=0
+2026-10-18T19:21:41 BİTTİ 20261018-192114_baseline-gat_s0 rc=0 sure=25.0s val_score=84.6883, val_roc_auc=84.6883, test_score=84.5959, test_roc_auc=84.5959, onucus_val_auc_gat_minesweeper=84.6883, onucus_test_auc_gat_minesweeper=84.5959
+2026-10-18T19:21:43 BAŞLADI 20261018-192141_baseline-gat_s0 pid=5332 varyant=baseline-gat seed=0
+2026-10-18T19:23:33 BİTTİ 20261018-192141_baseline-gat_s0 rc=0 sure=110.5s val_score=64.49350859267213, val_roc_auc=64.49350859267213, test_score=64.10849231948539, test_roc_auc=64.10849231948539, onucus_val_auc_gat_questions=64.49350859267213, onucus_test_auc_gat_questions=64.10849231948539
+2026-10-18T19:23:34 AŞAMA-GEÇTİ k3-baseline-v2 asama=1 rc=0 rapor=C:\Users\Necati Berkay ÇİÇEK\Desktop\yzmakaleuretimskill (1)\yzmakaleuretimskill\deney_workspace\7-6-homofili\sonuclar\beklenti-k3-baseline-v2-asama1.md
+2026-10-18T19:23:34 AŞAMA-BAŞLADI k3-baseline-v2 asama=2 kosum=56
+2026-10-18T19:23:36 BAŞLADI 20261018-192334_baseline-resnet_s0 pid=18080 varyant=baseline-resnet seed=0
+2026-10-18T19:24:59 BİTTİ 20261018-192334_baseline-resnet_s0 rc=0 sure=82.5s val_score=65.29567241668701, val_accuracy=65.29567241668701, test_score=65.40769338607788, test_accuracy=65.40769338607788, onucus_val_acc_resnet_roman_empire_l1=65.29567241668701, onucus_test_acc_resnet_roman_empire_l1=65.40769338607788
+2026-10-18T19:25:01 BAŞLADI 20261018-192459_baseline-resnet_s0 pid=13372 varyant=baseline-resnet seed=0
+2026-10-18T19:27:21 BİTTİ 20261018-192459_baseline-resnet_s0 rc=0 sure=139.7s val_score=65.5781090259552, val_accuracy=65.5781090259552, test_score=65.49593806266785, test_accuracy=65.49593806266785, onucus_val_acc_resnet_roman_empire_l2=65.5781090259552, onucus_test_acc_resnet_roman_empire_l2=65.49593806266785
+2026-10-18T19:27:23 BAŞLADI 20261018-192721_baseline-resnet_s0 pid=19640 varyant=baseline-resnet seed=0
+2026-10-18T19:30:40 BİTTİ 20261018-192721_baseline-resnet_s0 rc=0 sure=196.5s val_score=65.68402051925659, val_accuracy=65.68402051925659, test_score=65.6018316745758, test_accuracy=65.6018316745758, onucus_val_acc_resnet_roman_empire_l3=65.68402051925659, onucus_test_acc_resnet_roman_empire_l3=65.6018316745758
+2026-10-18T19:30:42 BAŞLADI 20261018-193040_baseline-resnet_s0 pid=13664 varyant=baseline-resnet seed=0
+2026-10-18T19:34:55 BİTTİ 20261018-193040_baseline-resnet_s0 rc=0 sure=253.0s val_score=65.38393497467041, val_accuracy=65.38393497467041, test_score=65.24885296821594, test_accuracy=65.24885296821594, onucus_val_acc_resnet_roman_empire_l4=65.38393497467041, onucus_test_acc_resnet_roman_empire_l4=65.24885296821594
+2026-10-18T19:34:58 BAŞLADI 20261018-193456_baseline-resnet_s0 pid=18680 varyant=baseline-resnet seed=0
+2026-10-18T19:40:09 BİTTİ 20261018-193456_baseline-resnet_s0 rc=0 sure=310.9s val_score=65.26036858558655, val_accuracy=65.26036858558655, test_score=65.72538018226624, test_accuracy=65.72538018226624, onucus_val_acc_resnet_roman_empire_l5=65.26036858558655, onucus_test_acc_resnet_roman_empire_l5=65.72538018226624
+2026-10-18T19:40:11 BAŞLADI 20261018-194009_baseline-gcn_s0 pid=19348 varyant=baseline-gcn seed=0
+2026-10-18T19:41:39 BİTTİ 20261018-194009_baseline-gcn_s0 rc=0 sure=88.0s val_score=74.26301836967468, val_accuracy=74.26301836967468, test_score=73.42039942741394, test_accuracy=73.42039942741394, onucus_val_acc_gcn_roman_empire_l1=74.26301836967468, onucus_test_acc_gcn_roman_empire_l1=73.42039942741394
+2026-10-18T19:41:42 BAŞLADI 20261018-194140_baseline-gcn_s0 pid=7536 varyant=baseline-gcn seed=0
+2026-10-18T19:44:11 BİTTİ 20261018-194140_baseline-gcn_s0 rc=0 sure=149.9s val_score=72.40952849388123, val_accuracy=72.40952849388123, test_score=72.00846672058105, test_accuracy=72.00846672058105, onucus_val_acc_gcn_roman_empire_l2=72.40952849388123, onucus_test_acc_gcn_roman_empire_l2=72.00846672058105
+2026-10-18T19:44:14 BAŞLADI 20261018-194412_baseline-gcn_s0 pid=13372 varyant=baseline-gcn seed=0
+2026-10-18T19:47:46 BİTTİ 20261018-194412_baseline-gcn_s0 rc=0 sure=212.0s val_score=72.67431616783142, val_accuracy=72.67431616783142, test_score=71.51429653167725, test_accuracy=71.51429653167725, onucus_val_acc_gcn_roman_empire_l3=72.67431616783142, onucus_test_acc_gcn_roman_empire_l3=71.51429653167725
+2026-10-18T19:47:48 BAŞLADI 20261018-194746_baseline-gcn_s0 pid=11768 varyant=baseline-gcn seed=0
+2026-10-18T19:52:22 BİTTİ 20261018-194746_baseline-gcn_s0 rc=0 sure=273.9s val_score=71.703439950943, val_accuracy=71.703439950943, test_score=70.0141191482544, test_accuracy=70.0141191482544, onucus_val_acc_gcn_roman_empire_l4=71.703439950943, onucus_test_acc_gcn_roman_empire_l4=70.0141191482544
+2026-10-18T19:52:25 BAŞLADI 20261018-195223_baseline-gcn_s0 pid=19976 varyant=baseline-gcn seed=0
+2026-10-18T19:58:02 BİTTİ 20261018-195223_baseline-gcn_s0 rc=0 sure=337.1s val_score=70.25595307350159, val_accuracy=70.25595307350159, test_score=68.67278218269348, test_accuracy=68.67278218269348, onucus_val_acc_gcn_roman_empire_l5=70.25595307350159, onucus_test_acc_gcn_roman_empire_l5=68.67278218269348
+2026-10-18T19:58:04 BAŞLADI 20261018-195802_baseline-sage_s0 pid=18292 varyant=baseline-sage seed=0
+2026-10-18T20:00:00 BİTTİ 20261018-195802_baseline-sage_s0 rc=0 sure=115.8s val_score=79.27625775337219, val_accuracy=79.27625775337219, test_score=77.77973413467407, test_accuracy=77.77973413467407, onucus_val_acc_sage_roman_empire_l1=79.27625775337219, onucus_test_acc_sage_roman_empire_l1=77.77973413467407
+2026-10-18T20:00:03 BAŞLADI 20261018-200000_baseline-sage_s0 pid=6892 varyant=baseline-sage seed=0
+2026-10-18T20:03:29 BİTTİ 20261018-200000_baseline-sage_s0 rc=0 sure=206.1s val_score=83.565753698349, val_accuracy=83.565753698349, test_score=82.50970244407654, test_accuracy=82.50970244407654, onucus_val_acc_sage_roman_empire_l2=83.565753698349, onucus_test_acc_sage_roman_empire_l2=82.50970244407654
+2026-10-18T20:03:31 BAŞLADI 20261018-200329_baseline-sage_s0 pid=17588 varyant=baseline-sage seed=0
+2026-10-18T20:08:27 BİTTİ 20261018-200329_baseline-sage_s0 rc=0 sure=296.3s val_score=84.41306352615356, val_accuracy=84.41306352615356, test_score=84.11577343940735, test_accuracy=84.11577343940735, onucus_val_acc_sage_roman_empire_l3=84.41306352615356, onucus_test_acc_sage_roman_empire_l3=84.11577343940735
+2026-10-18T20:08:30 BAŞLADI 20261018-200828_baseline-sage_s0 pid=12368 varyant=baseline-sage seed=0
+2026-10-18T20:14:57 BİTTİ 20261018-200828_baseline-sage_s0 rc=0 sure=387.7s val_score=85.4898452758789, val_accuracy=85.4898452758789, test_score=84.53935384750366, test_accuracy=84.53935384750366, onucus_val_acc_sage_roman_empire_l4=85.4898452758789, onucus_test_acc_sage_roman_empire_l4=84.53935384750366
+2026-10-18T20:15:00 BAŞLADI 20261018-201458_baseline-sage_s0 pid=15860 varyant=baseline-sage seed=0
+2026-10-18T20:22:58 BİTTİ 20261018-201458_baseline-sage_s0 rc=0 sure=478.5s val_score=85.94880700111389, val_accuracy=85.94880700111389, test_score=84.76879596710205, test_accuracy=84.76879596710205, onucus_val_acc_sage_roman_empire_l5=85.94880700111389, onucus_test_acc_sage_roman_empire_l5=84.76879596710205
+2026-10-18T20:23:01 BAŞLADI 20261018-202259_baseline-gat_s0 pid=15956 varyant=baseline-gat seed=0
+2026-10-18T20:25:32 BİTTİ 20261018-202259_baseline-gat_s0 rc=0 sure=150.5s val_score=76.94615721702576, val_accuracy=76.94615721702576, test_score=75.67948698997498, test_accuracy=75.67948698997498, onucus_val_acc_gat_roman_empire_l1=76.94615721702576, onucus_test_acc_gat_roman_empire_l1=75.67948698997498
+2026-10-18T20:25:34 BAŞLADI 20261018-202532_baseline-gat_s0 pid=19632 varyant=baseline-gat seed=0
+2026-10-18T20:30:09 BİTTİ 20261018-202532_baseline-gat_s0 rc=0 sure=275.0s val_score=80.07060885429382, val_accuracy=80.07060885429382, test_score=79.42110896110535, test_accuracy=79.42110896110535, onucus_val_acc_gat_roman_empire_l2=80.07060885429382, onucus_test_acc_gat_roman_empire_l2=79.42110896110535
+2026-10-18T20:30:11 BAŞLADI 20261018-203009_baseline-gat_s0 pid=17572 varyant=baseline-gat seed=0
+2026-10-18T20:36:52 BİTTİ 20261018-203009_baseline-gat_s0 rc=0 sure=400.2s val_score=81.78287744522095, val_accuracy=81.78287744522095, test_score=80.76243996620178, test_accuracy=80.76243996620178, onucus_val_acc_gat_roman_empire_l3=81.78287744522095, onucus_test_acc_gat_roman_empire_l3=80.76243996620178
+2026-10-18T20:36:54 BAŞLADI 20261018-203652_baseline-gat_s0 pid=5176 varyant=baseline-gat seed=0
+2026-10-18T20:45:39 BİTTİ 20261018-203652_baseline-gat_s0 rc=0 sure=525.2s val_score=81.72991871833801, val_accuracy=81.72991871833801, test_score=80.49770593643188, test_accuracy=80.49770593643188, onucus_val_acc_gat_roman_empire_l4=81.72991871833801, onucus_test_acc_gat_roman_empire_l4=80.49770593643188
+2026-10-18T20:45:42 BAŞLADI 20261018-204540_baseline-gat_s0 pid=21260 varyant=baseline-gat seed=0
+2026-10-18T20:56:31 BİTTİ 20261018-204540_baseline-gat_s0 rc=0 sure=649.0s val_score=81.67695999145508, val_accuracy=81.67695999145508, test_score=80.74479103088379, test_accuracy=80.74479103088379, onucus_val_acc_gat_roman_empire_l5=81.67695999145508, onucus_test_acc_gat_roman_empire_l5=80.74479103088379
+2026-10-18T20:56:33 BAŞLADI 20261018-205631_baseline-resnet_s0 pid=10492 varyant=baseline-resnet seed=0
+2026-10-18T20:57:16 BİTTİ 20261018-205631_baseline-resnet_s0 rc=0 sure=43.2s val_score=50.30490000000001, val_roc_auc=50.30490000000001, test_score=52.563500000000005, test_roc_auc=52.563500000000005, onucus_val_auc_resnet_minesweeper_l1=50.30490000000001, onucus_test_auc_resnet_minesweeper_l1=52.563500000000005
+2026-10-18T20:57:19 BAŞLADI 20261018-205717_baseline-resnet_s0 pid=16832 varyant=baseline-resnet seed=0
+2026-10-18T20:58:29 BİTTİ 20261018-205717_baseline-resnet_s0 rc=0 sure=70.8s val_score=51.7312, val_roc_auc=51.7312, test_score=51.3377, test_roc_auc=51.3377, onucus_val_auc_resnet_minesweeper_l2=51.7312, onucus_test_auc_resnet_minesweeper_l2=51.3377
+2026-10-18T20:58:32 BAŞLADI 20261018-205830_baseline-resnet_s0 pid=20540 varyant=baseline-resnet seed=0
+2026-10-18T21:00:10 BİTTİ 20261018-205830_baseline-resnet_s0 rc=0 sure=98.1s val_score=52.00990000000001, val_roc_auc=52.00990000000001, test_score=51.96350000000001, test_roc_auc=51.96350000000001, onucus_val_auc_resnet_minesweeper_l3=52.00990000000001, onucus_test_auc_resnet_minesweeper_l3=51.96350000000001
+2026-10-18T21:00:12 BAŞLADI 20261018-210010_baseline-resnet_s0 pid=14256 varyant=baseline-resnet seed=0
+2026-10-18T21:02:18 BİTTİ 20261018-210010_baseline-resnet_s0 rc=0 sure=125.6s val_score=51.9118, val_roc_auc=51.9118, test_score=51.48409999999999, test_roc_auc=51.48409999999999, onucus_val_auc_resnet_minesweeper_l4=51.9118, onucus_test_auc_resnet_minesweeper_l4=51.48409999999999
+2026-10-18T21:02:20 BAŞLADI 20261018-210218_baseline-resnet_s0 pid=12224 varyant=baseline-resnet seed=0
+2026-10-18T21:04:53 BİTTİ 20261018-210218_baseline-resnet_s0 rc=0 sure=153.2s val_score=51.71, val_roc_auc=51.71, test_score=52.607499999999995, test_roc_auc=52.607499999999995, onucus_val_auc_resnet_minesweeper_l5=51.71, onucus_test_auc_resnet_minesweeper_l5=52.607499999999995
+2026-10-18T21:04:56 BAŞLADI 20261018-210454_baseline-gcn_s0 pid=11568 varyant=baseline-gcn seed=0
+2026-10-18T21:05:43 BİTTİ 20261018-210454_baseline-gcn_s0 rc=0 sure=46.9s val_score=86.84095, val_roc_auc=86.84095, test_score=86.8514, test_roc_auc=86.8514, onucus_val_auc_gcn_minesweeper_l1=86.84095, onucus_test_auc_gcn_minesweeper_l1=86.8514
+2026-10-18T21:05:45 BAŞLADI 20261018-210543_baseline-gcn_s0 pid=14992 varyant=baseline-gcn seed=0
+2026-10-18T21:07:03 BİTTİ 20261018-210543_baseline-gcn_s0 rc=0 sure=77.5s val_score=88.3988, val_roc_auc=88.3988, test_score=89.8115, test_roc_auc=89.8115, onucus_val_auc_gcn_minesweeper_l2=88.3988, onucus_test_auc_gcn_minesweeper_l2=89.8115
+2026-10-18T21:07:05 BAŞLADI 20261018-210703_baseline-gcn_s0 pid=9436 varyant=baseline-gcn seed=0
+2026-10-18T21:08:53 BİTTİ 20261018-210703_baseline-gcn_s0 rc=0 sure=108.2s val_score=87.91690000000001, val_roc_auc=87.91690000000001, test_score=89.4763, test_roc_auc=89.4763, onucus_val_auc_gcn_minesweeper_l3=87.91690000000001, onucus_test_auc_gcn_minesweeper_l3=89.4763
+2026-10-18T21:08:56 BAŞLADI 20261018-210854_baseline-gcn_s0 pid=12984 varyant=baseline-gcn seed=0
+2026-10-18T21:11:16 BİTTİ 20261018-210854_baseline-gcn_s0 rc=0 sure=140.8s val_score=88.05449999999999, val_roc_auc=88.05449999999999, test_score=89.9087, test_roc_auc=89.9087, onucus_val_auc_gcn_minesweeper_l4=88.05449999999999, onucus_test_auc_gcn_minesweeper_l4=89.9087
+2026-10-18T21:11:19 BAŞLADI 20261018-211117_baseline-gcn_s0 pid=1260 varyant=baseline-gcn seed=0
+2026-10-18T21:14:09 BİTTİ 20261018-211117_baseline-gcn_s0 rc=0 sure=170.3s val_score=87.4928, val_roc_auc=87.4928, test_score=89.8034, test_roc_auc=89.8034, onucus_val_auc_gcn_minesweeper_l5=87.4928, onucus_test_auc_gcn_minesweeper_l5=89.8034
+2026-10-18T21:14:12 BAŞLADI 20261018-211410_baseline-sage_s0 pid=13576 varyant=baseline-sage seed=0
+2026-10-18T21:15:12 BİTTİ 20261018-211410_baseline-sage_s0 rc=0 sure=60.0s val_score=87.27955, val_roc_auc=87.27955, test_score=87.73345000000002, test_roc_auc=87.73345000000002, onucus_val_auc_sage_minesweeper_l1=87.27955, onucus_test_auc_sage_minesweeper_l1=87.73345000000002
+2026-10-18T21:15:14 BAŞLADI 20261018-211512_baseline-sage_s0 pid=18552 varyant=baseline-sage seed=0
+2026-10-18T21:16:58 BİTTİ 20261018-211512_baseline-sage_s0 rc=0 sure=104.0s val_score=89.57700000000001, val_roc_auc=89.57700000000001, test_score=90.52650000000001, test_roc_auc=90.52650000000001, onucus_val_auc_sage_minesweeper_l2=89.57700000000001, onucus_test_auc_sage_minesweeper_l2=90.52650000000001
+2026-10-18T21:17:01 BAŞLADI 20261018-211658_baseline-sage_s0 pid=20080 varyant=baseline-sage seed=0
+2026-10-18T21:19:29 BİTTİ 20261018-211658_baseline-sage_s0 rc=0 sure=148.6s val_score=90.93100000000001, val_roc_auc=90.93100000000001, test_score=92.0984, test_roc_auc=92.0984, onucus_val_auc_sage_minesweeper_l3=90.93100000000001, onucus_test_auc_sage_minesweeper_l3=92.0984
+2026-10-18T21:19:32 BAŞLADI 20261018-211930_baseline-sage_s0 pid=8484 varyant=baseline-sage seed=0
+2026-10-18T21:22:44 BİTTİ 20261018-211930_baseline-sage_s0 rc=0 sure=192.7s val_score=92.7201, val_roc_auc=92.7201, test_score=93.86800000000001, test_roc_auc=93.86800000000001, onucus_val_auc_sage_minesweeper_l4=92.7201, onucus_test_auc_sage_minesweeper_l4=93.86800000000001
+2026-10-18T21:22:47 BAŞLADI 20261018-212245_baseline-sage_s0 pid=18420 varyant=baseline-sage seed=0
+2026-10-18T21:26:44 BİTTİ 20261018-212245_baseline-sage_s0 rc=0 sure=236.9s val_score=92.7827, val_roc_auc=92.7827, test_score=94.0068, test_roc_auc=94.0068, onucus_val_auc_sage_minesweeper_l5=92.7827, onucus_test_auc_sage_minesweeper_l5=94.0068
+2026-10-18T21:26:46 BAŞLADI 20261018-212644_baseline-gat_s0 pid=18228 varyant=baseline-gat seed=0
+2026-10-18T21:28:09 BİTTİ 20261018-212644_baseline-gat_s0 rc=0 sure=83.1s val_score=87.209, val_roc_auc=87.209, test_score=87.46284999999999, test_roc_auc=87.46284999999999, onucus_val_auc_gat_minesweeper_l1=87.209, onucus_test_auc_gat_minesweeper_l1=87.46284999999999
+2026-10-18T21:28:11 BAŞLADI 20261018-212809_baseline-gat_s0 pid=14856 varyant=baseline-gat seed=0
+2026-10-18T21:30:41 BİTTİ 20261018-212809_baseline-gat_s0 rc=0 sure=149.7s val_score=89.2515, val_roc_auc=89.2515, test_score=90.14059999999999, test_roc_auc=90.14059999999999, onucus_val_auc_gat_minesweeper_l2=89.2515, onucus_test_auc_gat_minesweeper_l2=90.14059999999999
+2026-10-18T21:30:43 BAŞLADI 20261018-213041_baseline-gat_s0 pid=6852 varyant=baseline-gat seed=0
+2026-10-18T21:34:20 BİTTİ 20261018-213041_baseline-gat_s0 rc=0 sure=216.4s val_score=90.4307, val_roc_auc=90.4307, test_score=91.5382, test_roc_auc=91.5382, onucus_val_auc_gat_minesweeper_l3=90.4307, onucus_test_auc_gat_minesweeper_l3=91.5382
+2026-10-18T21:34:22 BAŞLADI 20261018-213420_baseline-gat_s0 pid=11592 varyant=baseline-gat seed=0
+2026-10-18T21:39:05 BİTTİ 20261018-213420_baseline-gat_s0 rc=0 sure=283.2s val_score=91.9788, val_roc_auc=91.9788, test_score=92.42479999999999, test_roc_auc=92.42479999999999, onucus_val_auc_gat_minesweeper_l4=91.9788, onucus_test_auc_gat_minesweeper_l4=92.42479999999999
+2026-10-18T21:39:08 BAŞLADI 20261018-213906_baseline-gat_s0 pid=15380 varyant=baseline-gat seed=0
+2026-10-18T21:44:58 BİTTİ 20261018-213906_baseline-gat_s0 rc=0 sure=350.3s val_score=91.7766, val_roc_auc=91.7766, test_score=92.1528, test_roc_auc=92.1528, onucus_val_auc_gat_minesweeper_l5=91.7766, onucus_test_auc_gat_minesweeper_l5=92.1528
+2026-10-18T21:45:01 BAŞLADI 20261018-214459_baseline-resnet_s1 pid=14792 varyant=baseline-resnet seed=1
+2026-10-18T21:48:16 BİTTİ 20261018-214459_baseline-resnet_s1 rc=0 sure=195.0s val_score=66.09002351760864, val_accuracy=66.09002351760864, test_score=66.46664142608643, test_accuracy=66.46664142608643, onucus_val_acc_resnet_roman_empire=66.09002351760864, onucus_test_acc_resnet_roman_empire=66.46664142608643
+2026-10-18T21:48:18 BAŞLADI 20261018-214816_baseline-gcn_s1 pid=18740 varyant=baseline-gcn seed=1
+2026-10-18T21:49:44 BİTTİ 20261018-214816_baseline-gcn_s1 rc=0 sure=85.5s val_score=74.31597113609314, val_accuracy=74.31597113609314, test_score=73.79103302955627, test_accuracy=73.79103302955627, onucus_val_acc_gcn_roman_empire=74.31597113609314, onucus_test_acc_gcn_roman_empire=73.79103302955627
+2026-10-18T21:49:46 BAŞLADI 20261018-214944_baseline-sage_s1 pid=7144 varyant=baseline-sage seed=1
+2026-10-18T21:49:51 BİTTİ 20261018-214944_baseline-sage_s1 rc=1 sure=5.3s METRİK YOK
+2026-10-18T21:49:53 BAŞLADI 20261018-214951_baseline-gat_s1 pid=8124 varyant=baseline-gat seed=1
+2026-10-18T21:49:58 BİTTİ 20261018-214951_baseline-gat_s1 rc=1 sure=5.2s METRİK YOK
+2026-10-18T21:50:01 BAŞLADI 20261018-214959_baseline-resnet_s1 pid=6552 varyant=baseline-resnet seed=1
+2026-10-18T21:50:06 BİTTİ 20261018-214959_baseline-resnet_s1 rc=1 sure=5.3s METRİK YOK
+2026-10-18T21:50:08 BAŞLADI 20261018-215006_baseline-gcn_s1 pid=2756 varyant=baseline-gcn seed=1
+2026-10-18T21:50:13 BİTTİ 20261018-215006_baseline-gcn_s1 rc=1 sure=5.2s METRİK YOK
+2026-10-18T21:50:15 BAŞLADI 20261018-215014_baseline-sage_s1 pid=17556 varyant=baseline-sage seed=1
+2026-10-18T21:50:21 BİTTİ 20261018-215014_baseline-sage_s1 rc=1 sure=5.3s METRİK YOK
+2026-10-18T21:50:23 BAŞLADI 20261018-215021_baseline-gat_s1 pid=11552 varyant=baseline-gat seed=1
+2026-10-18T21:50:28 BİTTİ 20261018-215021_baseline-gat_s1 rc=1 sure=5.2s METRİK YOK
+2026-10-18T21:50:30 BAŞLADI 20261018-215028_baseline-resnet_s0 pid=19012 varyant=baseline-resnet seed=0
+2026-10-18T21:50:35 BİTTİ 20261018-215028_baseline-resnet_s0 rc=1 sure=5.2s METRİK YOK
+2026-10-18T21:50:37 BAŞLADI 20261018-215036_baseline-gcn_s0 pid=16792 varyant=baseline-gcn seed=0
+2026-10-18T21:50:43 BİTTİ 20261018-215036_baseline-gcn_s0 rc=1 sure=5.2s METRİK YOK
+2026-10-18T21:50:45 BAŞLADI 20261018-215043_baseline-sage_s0 pid=20696 varyant=baseline-sage seed=0
+2026-10-18T21:50:50 BİTTİ 20261018-215043_baseline-sage_s0 rc=1 sure=5.2s METRİK YOK
+2026-10-18T21:50:52 BAŞLADI 20261018-215050_baseline-gat_s0 pid=7176 varyant=baseline-gat seed=0
+2026-10-18T21:50:57 BİTTİ 20261018-215050_baseline-gat_s0 rc=1 sure=5.2s METRİK YOK
+2026-10-18T21:50:59 BAŞLADI 20261018-215057_baseline-resnet_s0 pid=10180 varyant=baseline-resnet seed=0
+2026-10-18T21:51:05 BİTTİ 20261018-215057_baseline-resnet_s0 rc=1 sure=5.4s METRİK YOK
+2026-10-18T21:51:07 BAŞLADI 20261018-215105_baseline-gcn_s0 pid=15528 varyant=baseline-gcn seed=0
+2026-10-18T21:51:13 BİTTİ 20261018-215105_baseline-gcn_s0 rc=1 sure=6.1s METRİK YOK
+2026-10-18T21:51:16 BAŞLADI 20261018-215113_baseline-sage_s0 pid=12696 varyant=baseline-sage seed=0
+2026-10-18T21:51:22 BİTTİ 20261018-215113_baseline-sage_s0 rc=1 sure=5.9s METRİK YOK
+2026-10-18T21:51:24 BAŞLADI 20261018-215122_baseline-gat_s0 pid=8224 varyant=baseline-gat seed=0
+2026-10-18T21:51:29 BİTTİ 20261018-215122_baseline-gat_s0 rc=1 sure=5.4s METRİK YOK
+2026-10-18T21:51:30 KUYRUK-DURDU k3-baseline-v2 asama=2 beklenti-kapisi rc=2 rapor=C:\Users\Necati Berkay ÇİÇEK\Desktop\yzmakaleuretimskill (1)\yzmakaleuretimskill\deney_workspace\7-6-homofili\sonuclar\beklenti-k3-baseline-v2-asama2.md
+2026-10-18T21:51:32 KUYRUK-BİTTİ k3-baseline-v2 DURDURULDU asama=2 basarili=51/380 sure=9212.2s
+2026-10-18T21:52:19 KUYRUK-BAŞLADI k3-baseline-v3 toplam=329 paralel=1 pid=10200 kademeli=2,3
+2026-10-18T21:52:19 AŞAMA-BAŞLADI k3-baseline-v3 asama=2 kosum=14
+2026-10-18T21:52:21 BAŞLADI 20261018-215219_baseline-sage_s1 pid=11480 varyant=baseline-sage seed=1
+2026-10-18T22:00:06 BİTTİ 20261018-215219_baseline-sage_s1 rc=0 sure=464.3s val_score=86.65489554405212, val_accuracy=86.65489554405212, test_score=86.67489886283875, test_accuracy=86.67489886283875, onucus_val_acc_sage_roman_empire=86.65489554405212, onucus_test_acc_sage_roman_empire=86.67489886283875
+2026-10-18T22:00:12 BAŞLADI 20261018-220006_baseline-gat_s1 pid=16200 varyant=baseline-gat seed=1
+2026-10-18T22:06:49 BİTTİ 20261018-220006_baseline-gat_s1 rc=0 sure=396.8s val_score=81.90644383430481, val_accuracy=81.90644383430481, test_score=80.78008890151978, test_accuracy=80.78008890151978, onucus_val_acc_gat_roman_empire=81.90644383430481, onucus_test_acc_gat_roman_empire=80.78008890151978
+2026-10-18T22:06:52 BAŞLADI 20261018-220649_baseline-resnet_s1 pid=22416 varyant=baseline-resnet seed=1
+2026-10-18T22:08:28 BİTTİ 20261018-220649_baseline-resnet_s1 rc=0 sure=96.6s val_score=51.560399999999994, val_roc_auc=51.560399999999994, test_score=52.33665, test_roc_auc=52.33665, onucus_val_auc_resnet_minesweeper=51.560399999999994, onucus_test_auc_resnet_minesweeper=52.33665
+2026-10-18T22:08:31 BAŞLADI 20261018-220828_baseline-gcn_s1 pid=8888 varyant=baseline-gcn seed=1
+2026-10-18T22:09:47 BİTTİ 20261018-220828_baseline-gcn_s1 rc=0 sure=76.1s val_score=90.36699999999999, val_roc_auc=90.36699999999999, test_score=89.5514, test_roc_auc=89.5514, onucus_val_auc_gcn_minesweeper=90.36699999999999, onucus_test_auc_gcn_minesweeper=89.5514
+2026-10-18T22:09:49 BAŞLADI 20261018-220947_baseline-sage_s1 pid=18332 varyant=baseline-sage seed=1
+2026-10-18T22:13:41 BİTTİ 20261018-220947_baseline-sage_s1 rc=0 sure=232.3s val_score=93.8029, val_roc_auc=93.8029, test_score=94.106, test_roc_auc=94.106, onucus_val_auc_sage_minesweeper=93.8029, onucus_test_auc_sage_minesweeper=94.106
+2026-10-18T22:13:44 BAŞLADI 20261018-221342_baseline-gat_s1 pid=5756 varyant=baseline-gat seed=1
+2026-10-18T22:18:22 BİTTİ 20261018-221342_baseline-gat_s1 rc=0 sure=278.2s val_score=91.9793, val_roc_auc=91.9793, test_score=92.32039999999999, test_roc_auc=92.32039999999999, onucus_val_auc_gat_minesweeper=91.9793, onucus_test_auc_gat_minesweeper=92.32039999999999
+2026-10-18T22:18:24 BAŞLADI 20261018-221822_baseline-resnet_s0 pid=10048 varyant=baseline-resnet seed=0
+2026-10-18T22:19:05 BİTTİ 20261018-221822_baseline-resnet_s0 rc=0 sure=40.3s val_score=48.20000231266022, val_accuracy=48.20000231266022, test_score=47.40000367164612, test_accuracy=47.40000367164612, onucus_val_acc_resnet_cora=48.20000231266022, onucus_test_acc_resnet_cora=47.40000367164612
+2026-10-18T22:19:07 BAŞLADI 20261018-221905_baseline-gcn_s0 pid=13680 varyant=baseline-gcn seed=0
+2026-10-18T22:19:33 BİTTİ 20261018-221905_baseline-gcn_s0 rc=0 sure=25.6s val_score=72.80000448226929, val_accuracy=72.80000448226929, test_score=69.10000443458557, test_accuracy=69.10000443458557, onucus_val_acc_gcn_cora=72.80000448226929, onucus_test_acc_gcn_cora=69.10000443458557
+2026-10-18T22:19:35 BAŞLADI 20261018-221933_baseline-sage_s0 pid=11472 varyant=baseline-sage seed=0
+2026-10-18T22:20:52 BİTTİ 20261018-221933_baseline-sage_s0 rc=0 sure=77.1s val_score=77.60000228881836, val_accuracy=77.60000228881836, test_score=72.30000495910645, test_accuracy=72.30000495910645, onucus_val_acc_sage_cora=77.60000228881836, onucus_test_acc_sage_cora=72.30000495910645
+2026-10-18T22:20:55 BAŞLADI 20261018-222053_baseline-gat_s0 pid=21248 varyant=baseline-gat seed=0
+2026-10-18T22:22:21 BİTTİ 20261018-222053_baseline-gat_s0 rc=0 sure=86.7s val_score=79.6000063419342, val_accuracy=79.6000063419342, test_score=76.30000114440918, test_accuracy=76.30000114440918, onucus_val_acc_gat_cora=79.6000063419342, onucus_test_acc_gat_cora=76.30000114440918
+2026-10-18T22:22:24 BAŞLADI 20261018-222222_baseline-resnet_s0 pid=14772 varyant=baseline-resnet seed=0
+2026-10-18T22:22:40 BİTTİ 20261018-222222_baseline-resnet_s0 rc=0 sure=16.5s val_score=79.6610176563263, val_accuracy=79.6610176563263, test_score=75.67567825317383, test_accuracy=75.67567825317383, onucus_val_acc_resnet_texas=79.6610176563263, onucus_test_acc_resnet_texas=75.67567825317383
+2026-10-18T22:22:43 BAŞLADI 20261018-222241_baseline-gcn_s0 pid=6440 varyant=baseline-gcn seed=0
+2026-10-18T22:22:58 BİTTİ 20261018-222241_baseline-gcn_s0 rc=0 sure=14.9s val_score=62.711864709854126, val_accuracy=62.711864709854126, test_score=62.162160873413086, test_accuracy=62.162160873413086, onucus_val_acc_gcn_texas=62.711864709854126, onucus_test_acc_gcn_texas=62.162160873413086
+2026-10-18T22:23:00 BAŞLADI 20261018-222258_baseline-sage_s0 pid=5964 varyant=baseline-sage seed=0
+2026-10-18T22:23:24 BİTTİ 20261018-222258_baseline-sage_s0 rc=0 sure=23.5s val_score=89.83050584793091, val_accuracy=89.83050584793091, test_score=81.08108043670654, test_accuracy=81.08108043670654, onucus_val_acc_sage_texas=89.83050584793091, onucus_test_acc_sage_texas=81.08108043670654
+2026-10-18T22:23:26 BAŞLADI 20261018-222324_baseline-gat_s0 pid=11480 varyant=baseline-gat seed=0
+2026-10-18T22:24:10 BİTTİ 20261018-222324_baseline-gat_s0 rc=0 sure=44.0s val_score=66.10169410705566, val_accuracy=66.10169410705566, test_score=62.162160873413086, test_accuracy=62.162160873413086, onucus_val_acc_gat_texas=66.10169410705566, onucus_test_acc_gat_texas=62.162160873413086
+2026-10-18T22:24:10 KUYRUK-DURDU k3-baseline-v3 asama=2 beklenti-kapisi rc=2 rapor=C:\Users\Necati Berkay ÇİÇEK\Desktop\yzmakaleuretimskill (1)\yzmakaleuretimskill\deney_workspace\7-6-homofili\sonuclar\beklenti-k3-baseline-v3-asama2.md
+2026-10-18T22:24:13 KUYRUK-BİTTİ k3-baseline-v3 DURDURULDU asama=2 basarili=14/329 sure=1911.0s
+2026-10-18T22:28:38 KUYRUK-BAŞLADI k3-baseline-v4 toplam=315 paralel=1 pid=13488 kademeli=3
+2026-10-18T22:28:38 AŞAMA-BAŞLADI k3-baseline-v4 asama=3 kosum=315
+2026-10-18T22:28:40 BAŞLADI 20261018-222838_baseline-resnet_s0 pid=2376 varyant=baseline-resnet seed=0
+2026-10-18T22:31:52 BİTTİ 20261018-222838_baseline-resnet_s0 rc=0 sure=191.5s val_score=65.68402051925659, val_accuracy=65.68402051925659, test_score=65.6018316745758, test_accuracy=65.6018316745758, val_acc_resnet_roman_empire=65.68402051925659, test_acc_resnet_roman_empire=65.6018316745758
+2026-10-18T22:31:54 BAŞLADI 20261018-223152_baseline-gcn_s0 pid=10540 varyant=baseline-gcn seed=0
+2026-10-18T22:33:21 BİTTİ 20261018-223152_baseline-gcn_s0 rc=0 sure=86.7s val_score=74.26301836967468, val_accuracy=74.26301836967468, test_score=73.42039942741394, test_accuracy=73.42039942741394, val_acc_gcn_roman_empire=74.26301836967468, test_acc_gcn_roman_empire=73.42039942741394
+2026-10-18T22:33:23 BAŞLADI 20261018-223321_baseline-sage_s0 pid=13420 varyant=baseline-sage seed=0
+2026-10-18T22:41:10 BİTTİ 20261018-223321_baseline-sage_s0 rc=0 sure=467.0s val_score=85.94880700111389, val_accuracy=85.94880700111389, test_score=84.76879596710205, test_accuracy=84.76879596710205, val_acc_sage_roman_empire=85.94880700111389, test_acc_sage_roman_empire=84.76879596710205
+2026-10-18T22:41:13 BAŞLADI 20261018-224111_baseline-resnet_s1 pid=5204 varyant=baseline-resnet seed=1
+2026-10-18T22:44:25 BİTTİ 20261018-224111_baseline-resnet_s1 rc=0 sure=192.7s val_score=66.09002351760864, val_accuracy=66.09002351760864, test_score=66.46664142608643, test_accuracy=66.46664142608643, val_acc_resnet_roman_empire=66.09002351760864, test_acc_resnet_roman_empire=66.46664142608643
+2026-10-18T22:44:28 BAŞLADI 20261018-224426_baseline-gcn_s1 pid=12680 varyant=baseline-gcn seed=1
+2026-10-18T22:45:54 BİTTİ 20261018-224426_baseline-gcn_s1 rc=0 sure=86.6s val_score=74.31597113609314, val_accuracy=74.31597113609314, test_score=73.79103302955627, test_accuracy=73.79103302955627, val_acc_gcn_roman_empire=74.31597113609314, test_acc_gcn_roman_empire=73.79103302955627
+2026-10-18T22:45:57 BAŞLADI 20261018-224555_baseline-sage_s1 pid=20540 varyant=baseline-sage seed=1
+2026-10-18T22:53:44 BİTTİ 20261018-224555_baseline-sage_s1 rc=0 sure=467.1s val_score=86.65489554405212, val_accuracy=86.65489554405212, test_score=86.67489886283875, test_accuracy=86.67489886283875, val_acc_sage_roman_empire=86.65489554405212, test_acc_sage_roman_empire=86.67489886283875
+2026-10-18T22:53:46 BAŞLADI 20261018-225344_baseline-resnet_s2 pid=15336 varyant=baseline-resnet seed=2
+2026-10-18T22:56:59 BİTTİ 20261018-225344_baseline-resnet_s2 rc=0 sure=192.7s val_score=65.50750136375427, val_accuracy=65.50750136375427, test_score=65.58418273925781, test_accuracy=65.58418273925781, val_acc_resnet_roman_empire=65.50750136375427, test_acc_resnet_roman_empire=65.58418273925781
+2026-10-18T22:57:02 BAŞLADI 20261018-225659_baseline-gcn_s2 pid=15080 varyant=baseline-gcn seed=2
+2026-10-18T22:58:28 BİTTİ 20261018-225659_baseline-gcn_s2 rc=0 sure=86.7s val_score=74.08649325370789, val_accuracy=74.08649325370789, test_score=73.94987344741821, test_accuracy=73.94987344741821, val_acc_gcn_roman_empire=74.08649325370789, test_acc_gcn_roman_empire=73.94987344741821
+2026-10-18T22:58:31 BAŞLADI 20261018-225829_baseline-sage_s2 pid=7524 varyant=baseline-sage seed=2
+2026-10-18T23:06:18 BİTTİ 20261018-225829_baseline-sage_s2 rc=0 sure=467.4s val_score=85.13680100440979, val_accuracy=85.13680100440979, test_score=85.1747214794159, test_accuracy=85.1747214794159, val_acc_sage_roman_empire=85.13680100440979, test_acc_sage_roman_empire=85.1747214794159
+2026-10-18T23:06:20 BAŞLADI 20261018-230618_baseline-resnet_s3 pid=15808 varyant=baseline-resnet seed=3
+2026-10-18T23:09:33 BİTTİ 20261018-230618_baseline-resnet_s3 rc=0 sure=192.6s val_score=65.45454263687134, val_accuracy=65.45454263687134, test_score=66.18425250053406, test_accuracy=66.18425250053406, val_acc_resnet_roman_empire=65.45454263687134, test_acc_resnet_roman_empire=66.18425250053406
+2026-10-18T23:09:36 BAŞLADI 20261018-230933_baseline-gcn_s3 pid=21100 varyant=baseline-gcn seed=3
+2026-10-18T23:11:02 BİTTİ 20261018-230933_baseline-gcn_s3 rc=0 sure=86.6s val_score=74.12179708480835, val_accuracy=74.12179708480835, test_score=74.14401769638062, test_accuracy=74.14401769638062, val_acc_gcn_roman_empire=74.12179708480835, test_acc_gcn_roman_empire=74.14401769638062
+2026-10-18T23:11:05 BAŞLADI 20261018-231102_baseline-sage_s3 pid=19588 varyant=baseline-sage seed=3
+2026-10-18T23:18:52 BİTTİ 20261018-231102_baseline-sage_s3 rc=0 sure=467.0s val_score=86.09002232551575, val_accuracy=86.09002232551575, test_score=86.14542484283447, test_accuracy=86.14542484283447, val_acc_sage_roman_empire=86.09002232551575, test_acc_sage_roman_empire=86.14542484283447
+2026-10-18T23:18:54 BAŞLADI 20261018-231852_baseline-resnet_s4 pid=9116 varyant=baseline-resnet seed=4
+2026-10-18T23:22:07 BİTTİ 20261018-231852_baseline-resnet_s4 rc=0 sure=193.0s val_score=65.91350436210632, val_accuracy=65.91350436210632, test_score=65.58418273925781, test_accuracy=65.58418273925781, val_acc_resnet_roman_empire=65.91350436210632, test_acc_resnet_roman_empire=65.58418273925781
+2026-10-18T23:22:09 BAŞLADI 20261018-232207_baseline-gcn_s4 pid=4688 varyant=baseline-gcn seed=4
+2026-10-18T23:23:36 BİTTİ 20261018-232207_baseline-gcn_s4 rc=0 sure=86.6s val_score=74.91614818572998, val_accuracy=74.91614818572998, test_score=72.43204712867737, test_accuracy=72.43204712867737, val_acc_gcn_roman_empire=74.91614818572998, test_acc_gcn_roman_empire=72.43204712867737
+2026-10-18T23:23:38 BAŞLADI 20261018-232336_baseline-sage_s4 pid=8584 varyant=baseline-sage seed=4
+2026-10-18T23:31:26 BİTTİ 20261018-232336_baseline-sage_s4 rc=0 sure=467.5s val_score=86.14298105239868, val_accuracy=86.14298105239868, test_score=86.0924780368805, test_accuracy=86.0924780368805, val_acc_sage_roman_empire=86.14298105239868, test_acc_sage_roman_empire=86.0924780368805
+2026-10-18T23:31:28 BAŞLADI 20261018-233126_baseline-resnet_s5 pid=11492 varyant=baseline-resnet seed=5
+2026-10-18T23:34:41 BİTTİ 20261018-233126_baseline-resnet_s5 rc=0 sure=192.8s val_score=65.36628007888794, val_accuracy=65.36628007888794, test_score=65.47828912734985, test_accuracy=65.47828912734985, val_acc_resnet_roman_empire=65.36628007888794, test_acc_resnet_roman_empire=65.47828912734985
+2026-10-18T23:34:44 BAŞLADI 20261018-233442_baseline-gcn_s5 pid=11552 varyant=baseline-gcn seed=5
+2026-10-18T23:36:10 BİTTİ 20261018-233442_baseline-gcn_s5 rc=0 sure=86.7s val_score=73.41570854187012, val_accuracy=73.41570854187012, test_score=74.24991130828857, test_accuracy=74.24991130828857, val_acc_gcn_roman_empire=73.41570854187012, test_acc_gcn_roman_empire=74.24991130828857
+2026-10-18T23:36:13 BAŞLADI 20261018-233611_baseline-sage_s5 pid=14660 varyant=baseline-sage seed=5
+2026-10-18T23:44:00 BİTTİ 20261018-233611_baseline-sage_s5 rc=0 sure=467.2s val_score=85.6663703918457, val_accuracy=85.6663703918457, test_score=87.08083033561707, test_accuracy=87.08083033561707, val_acc_sage_roman_empire=85.6663703918457, test_acc_sage_roman_empire=87.08083033561707
+2026-10-18T23:44:03 BAŞLADI 20261018-234400_baseline-resnet_s6 pid=21276 varyant=baseline-resnet seed=6
+2026-10-18T23:47:15 BİTTİ 20261018-234400_baseline-resnet_s6 rc=0 sure=192.9s val_score=65.59576392173767, val_accuracy=65.59576392173767, test_score=65.53123593330383, test_accuracy=65.53123593330383, val_acc_resnet_roman_empire=65.59576392173767, test_acc_resnet_roman_empire=65.53123593330383
+2026-10-18T23:47:18 BAŞLADI 20261018-234716_baseline-gcn_s6 pid=12252 varyant=baseline-gcn seed=6
+2026-10-18T23:48:45 BİTTİ 20261018-234716_baseline-gcn_s6 rc=0 sure=86.7s val_score=73.11562299728394, val_accuracy=73.11562299728394, test_score=73.19096326828003, test_accuracy=73.19096326828003, val_acc_gcn_roman_empire=73.11562299728394, test_acc_gcn_roman_empire=73.19096326828003
+2026-10-18T23:48:47 BAŞLADI 20261018-234845_baseline-sage_s6 pid=22500 varyant=baseline-sage seed=6
+2026-10-18T23:56:34 BİTTİ 20261018-234845_baseline-sage_s6 rc=0 sure=467.3s val_score=85.82524061203003, val_accuracy=85.82524061203003, test_score=85.8100950717926, test_accuracy=85.8100950717926, val_acc_sage_roman_empire=85.82524061203003, test_acc_sage_roman_empire=85.8100950717926
+2026-10-18T23:56:37 BAŞLADI 20261018-235635_baseline-resnet_s7 pid=12508 varyant=baseline-resnet seed=7
+2026-10-18T23:59:49 BİTTİ 20261018-235635_baseline-resnet_s7 rc=0 sure=192.7s val_score=65.20740985870361, val_accuracy=65.20740985870361, test_score=66.14895462989807, test_accuracy=66.14895462989807, val_acc_resnet_roman_empire=65.20740985870361, test_acc_resnet_roman_empire=66.14895462989807
+2026-10-18T23:59:52 BAŞLADI 20261018-235950_baseline-gcn_s7 pid=13600 varyant=baseline-gcn seed=7
+2026-10-19T00:01:19 BİTTİ 20261018-235950_baseline-gcn_s7 rc=0 sure=86.8s val_score=73.85701537132263, val_accuracy=73.85701537132263, test_score=73.84397983551025, test_accuracy=73.84397983551025, val_acc_gcn_roman_empire=73.85701537132263, test_acc_gcn_roman_empire=73.84397983551025
+2026-10-19T00:01:21 BAŞLADI 20261019-000119_baseline-sage_s7 pid=4028 varyant=baseline-sage seed=7
+2026-10-19T00:09:08 BİTTİ 20261019-000119_baseline-sage_s7 rc=0 sure=466.8s val_score=85.36628484725952, val_accuracy=85.36628484725952, test_score=85.1747214794159, test_accuracy=85.1747214794159, val_acc_sage_roman_empire=85.36628484725952, test_acc_sage_roman_empire=85.1747214794159
+2026-10-19T00:09:10 BAŞLADI 20261019-000908_baseline-resnet_s8 pid=15736 varyant=baseline-resnet seed=8
+2026-10-19T00:12:23 BİTTİ 20261019-000908_baseline-resnet_s8 rc=0 sure=192.6s val_score=65.63106775283813, val_accuracy=65.63106775283813, test_score=66.21955037117004, test_accuracy=66.21955037117004, val_acc_resnet_roman_empire=65.63106775283813, test_acc_resnet_roman_empire=66.21955037117004
+2026-10-19T00:12:25 BAŞLADI 20261019-001223_baseline-gcn_s8 pid=8408 varyant=baseline-gcn seed=8
+2026-10-19T00:13:52 BİTTİ 20261019-001223_baseline-gcn_s8 rc=0 sure=86.6s val_score=73.39805364608765, val_accuracy=73.39805364608765, test_score=73.59688878059387, test_accuracy=73.59688878059387, val_acc_gcn_roman_empire=73.39805364608765, test_acc_gcn_roman_empire=73.59688878059387
+2026-10-19T00:13:54 BAŞLADI 20261019-001352_baseline-sage_s8 pid=6904 varyant=baseline-sage seed=8
+2026-10-19T00:21:42 BİTTİ 20261019-001352_baseline-sage_s8 rc=0 sure=467.2s val_score=85.43689250946045, val_accuracy=85.43689250946045, test_score=84.83939170837402, test_accuracy=84.83939170837402, val_acc_sage_roman_empire=85.43689250946045, test_acc_sage_roman_empire=84.83939170837402
+2026-10-19T00:21:44 BAŞLADI 20261019-002142_baseline-resnet_s9 pid=2544 varyant=baseline-resnet seed=9
+2026-10-19T00:24:57 BİTTİ 20261019-002142_baseline-resnet_s9 rc=0 sure=192.7s val_score=66.4077639579773, val_accuracy=66.4077639579773, test_score=65.30179977416992, test_accuracy=65.30179977416992, val_acc_resnet_roman_empire=66.4077639579773, test_acc_resnet_roman_empire=65.30179977416992
+2026-10-19T00:24:59 BAŞLADI 20261019-002457_baseline-gcn_s9 pid=15768 varyant=baseline-gcn seed=9
+2026-10-19T00:26:26 BİTTİ 20261019-002457_baseline-gcn_s9 rc=0 sure=86.8s val_score=73.59223365783691, val_accuracy=73.59223365783691, test_score=73.15566539764404, test_accuracy=73.15566539764404, val_acc_gcn_roman_empire=73.59223365783691, test_acc_gcn_roman_empire=73.15566539764404
+2026-10-19T00:26:28 BAŞLADI 20261019-002626_baseline-sage_s9 pid=7500 varyant=baseline-sage seed=9
+2026-10-19T00:34:16 BİTTİ 20261019-002626_baseline-sage_s9 rc=0 sure=467.2s val_score=86.14298105239868, val_accuracy=86.14298105239868, test_score=85.51005721092224, test_accuracy=85.51005721092224, val_acc_sage_roman_empire=86.14298105239868, test_acc_sage_roman_empire=85.51005721092224
+2026-10-19T00:34:18 BAŞLADI 20261019-003416_baseline-resnet_s0 pid=18340 varyant=baseline-resnet seed=0
+2026-10-19T00:35:55 BİTTİ 20261019-003416_baseline-resnet_s0 rc=0 sure=96.5s val_score=52.00990000000001, val_roc_auc=52.00990000000001, test_score=51.96350000000001, test_roc_auc=51.96350000000001, val_auc_resnet_minesweeper=52.00990000000001, test_auc_resnet_minesweeper=51.96350000000001
+2026-10-19T00:35:57 BAŞLADI 20261019-003555_baseline-gcn_s0 pid=14772 varyant=baseline-gcn seed=0
+2026-10-19T00:37:13 BİTTİ 20261019-003555_baseline-gcn_s0 rc=0 sure=76.4s val_score=88.3988, val_roc_auc=88.3988, test_score=89.8115, test_roc_auc=89.8115, val_auc_gcn_minesweeper=88.3988, test_auc_gcn_minesweeper=89.8115
+2026-10-19T00:37:16 BAŞLADI 20261019-003714_baseline-sage_s0 pid=16268 varyant=baseline-sage seed=0
+2026-10-19T00:41:08 BİTTİ 20261019-003714_baseline-sage_s0 rc=0 sure=232.0s val_score=92.7827, val_roc_auc=92.7827, test_score=94.0068, test_roc_auc=94.0068, val_auc_sage_minesweeper=92.7827, test_auc_sage_minesweeper=94.0068
+2026-10-19T00:41:10 BAŞLADI 20261019-004108_baseline-resnet_s1 pid=20760 varyant=baseline-resnet seed=1
+2026-10-19T00:42:47 BİTTİ 20261019-004108_baseline-resnet_s1 rc=0 sure=96.5s val_score=51.560399999999994, val_roc_auc=51.560399999999994, test_score=52.33665, test_roc_auc=52.33665, val_auc_resnet_minesweeper=51.560399999999994, test_auc_resnet_minesweeper=52.33665
+2026-10-19T00:42:49 BAŞLADI 20261019-004247_baseline-gcn_s1 pid=13128 varyant=baseline-gcn seed=1
+2026-10-19T00:44:05 BİTTİ 20261019-004247_baseline-gcn_s1 rc=0 sure=76.2s val_score=90.36699999999999, val_roc_auc=90.36699999999999, test_score=89.5514, test_roc_auc=89.5514, val_auc_gcn_minesweeper=90.36699999999999, test_auc_gcn_minesweeper=89.5514
+2026-10-19T00:44:08 BAŞLADI 20261019-004406_baseline-sage_s1 pid=1448 varyant=baseline-sage seed=1
+2026-10-19T00:48:00 BİTTİ 20261019-004406_baseline-sage_s1 rc=0 sure=231.9s val_score=93.8029, val_roc_auc=93.8029, test_score=94.106, test_roc_auc=94.106, val_auc_sage_minesweeper=93.8029, test_auc_sage_minesweeper=94.106
+2026-10-19T00:48:02 BAŞLADI 20261019-004800_baseline-resnet_s2 pid=8404 varyant=baseline-resnet seed=2
+2026-10-19T00:49:39 BİTTİ 20261019-004800_baseline-resnet_s2 rc=0 sure=96.4s val_score=51.28649999999999, val_roc_auc=51.28649999999999, test_score=52.4655, test_roc_auc=52.4655, val_auc_resnet_minesweeper=51.28649999999999, test_auc_resnet_minesweeper=52.4655
+2026-10-19T00:49:41 BAŞLADI 20261019-004939_baseline-gcn_s2 pid=4356 varyant=baseline-gcn seed=2
+2026-10-19T00:50:57 BİTTİ 20261019-004939_baseline-gcn_s2 rc=0 sure=76.2s val_score=89.34840000000001, val_roc_auc=89.34840000000001, test_score=89.8366, test_roc_auc=89.8366, val_auc_gcn_minesweeper=89.34840000000001, test_auc_gcn_minesweeper=89.8366
+2026-10-19T00:51:00 BAŞLADI 20261019-005057_baseline-sage_s2 pid=14296 varyant=baseline-sage seed=2
+2026-10-19T00:54:52 BİTTİ 20261019-005057_baseline-sage_s2 rc=0 sure=232.0s val_score=93.59429999999999, val_roc_auc=93.59429999999999, test_score=93.83750000000002, test_roc_auc=93.83750000000002, val_auc_sage_minesweeper=93.59429999999999, test_auc_sage_minesweeper=93.83750000000002
+2026-10-19T00:54:54 BAŞLADI 20261019-005452_baseline-resnet_s3 pid=4188 varyant=baseline-resnet seed=3
+2026-10-19T00:56:31 BİTTİ 20261019-005452_baseline-resnet_s3 rc=0 sure=97.0s val_score=51.15475000000001, val_roc_auc=51.15475000000001, test_score=51.70595, test_roc_auc=51.70595, val_auc_resnet_minesweeper=51.15475000000001, test_auc_resnet_minesweeper=51.70595
+2026-10-19T00:56:34 BAŞLADI 20261019-005632_baseline-gcn_s3 pid=10100 varyant=baseline-gcn seed=3
+2026-10-19T00:57:50 BİTTİ 20261019-005632_baseline-gcn_s3 rc=0 sure=76.2s val_score=88.3449, val_roc_auc=88.3449, test_score=89.2886, test_roc_auc=89.2886, val_auc_gcn_minesweeper=88.3449, test_auc_gcn_minesweeper=89.2886
+2026-10-19T00:57:52 BAŞLADI 20261019-005750_baseline-sage_s3 pid=15040 varyant=baseline-sage seed=3
+2026-10-19T01:01:44 BİTTİ 20261019-005750_baseline-sage_s3 rc=0 sure=232.0s val_score=93.45889999999999, val_roc_auc=93.45889999999999, test_score=92.9614, test_roc_auc=92.9614, val_auc_sage_minesweeper=93.45889999999999, test_auc_sage_minesweeper=92.9614
+2026-10-19T01:01:47 BAŞLADI 20261019-010145_baseline-resnet_s4 pid=21548 varyant=baseline-resnet seed=4
+2026-10-19T01:03:23 BİTTİ 20261019-010145_baseline-resnet_s4 rc=0 sure=96.3s val_score=52.43260000000001, val_roc_auc=52.43260000000001, test_score=49.06405, test_roc_auc=49.06405, val_auc_resnet_minesweeper=52.43260000000001, test_auc_resnet_minesweeper=49.06405
+2026-10-19T01:03:26 BAŞLADI 20261019-010323_baseline-gcn_s4 pid=16032 varyant=baseline-gcn seed=4
+2026-10-19T01:04:42 BİTTİ 20261019-010323_baseline-gcn_s4 rc=0 sure=76.0s val_score=89.3515, val_roc_auc=89.3515, test_score=89.93150000000001, test_roc_auc=89.93150000000001, val_auc_gcn_minesweeper=89.3515, test_auc_gcn_minesweeper=89.93150000000001
+2026-10-19T01:04:44 BAŞLADI 20261019-010442_baseline-sage_s4 pid=15828 varyant=baseline-sage seed=4
+2026-10-19T01:08:36 BİTTİ 20261019-010442_baseline-sage_s4 rc=0 sure=231.7s val_score=93.92229999999999, val_roc_auc=93.92229999999999, test_score=93.23780000000001, test_roc_auc=93.23780000000001, val_auc_sage_minesweeper=93.92229999999999, test_auc_sage_minesweeper=93.23780000000001
+2026-10-19T01:08:38 BAŞLADI 20261019-010836_baseline-resnet_s5 pid=20028 varyant=baseline-resnet seed=5
+2026-10-19T01:10:15 BİTTİ 20261019-010836_baseline-resnet_s5 rc=0 sure=96.4s val_score=53.294850000000004, val_roc_auc=53.294850000000004, test_score=49.89545, test_roc_auc=49.89545, val_auc_resnet_minesweeper=53.294850000000004, test_auc_resnet_minesweeper=49.89545
+2026-10-19T01:10:17 BAŞLADI 20261019-011015_baseline-gcn_s5 pid=10884 varyant=baseline-gcn seed=5
+2026-10-19T01:11:33 BİTTİ 20261019-011015_baseline-gcn_s5 rc=0 sure=76.1s val_score=89.22150000000002, val_roc_auc=89.22150000000002, test_score=90.5217, test_roc_auc=90.5217, val_auc_gcn_minesweeper=89.22150000000002, test_auc_gcn_minesweeper=90.5217
+2026-10-19T01:11:35 BAŞLADI 20261019-011133_baseline-sage_s5 pid=6052 varyant=baseline-sage seed=5
+2026-10-19T01:15:27 BİTTİ 20261019-011133_baseline-sage_s5 rc=0 sure=231.9s val_score=92.5671, val_roc_auc=92.5671, test_score=93.716, test_roc_auc=93.716, val_auc_sage_minesweeper=92.5671, test_auc_sage_minesweeper=93.716
+2026-10-19T01:15:30 BAŞLADI 20261019-011528_baseline-resnet_s6 pid=18368 varyant=baseline-resnet seed=6
+2026-10-19T01:17:06 BİTTİ 20261019-011528_baseline-resnet_s6 rc=0 sure=96.5s val_score=51.9637, val_roc_auc=51.9637, test_score=49.551700000000004, test_roc_auc=49.551700000000004, val_auc_resnet_minesweeper=51.9637, test_auc_resnet_minesweeper=49.551700000000004
+2026-10-19T01:17:09 BAŞLADI 20261019-011707_baseline-gcn_s6 pid=21588 varyant=baseline-gcn seed=6
+2026-10-19T01:18:25 BİTTİ 20261019-011707_baseline-gcn_s6 rc=0 sure=76.1s val_score=91.7188, val_roc_auc=91.7188, test_score=89.0243, test_roc_auc=89.0243, val_auc_gcn_minesweeper=91.7188, test_auc_gcn_minesweeper=89.0243
+2026-10-19T01:18:27 BAŞLADI 20261019-011825_baseline-sage_s6 pid=9000 varyant=baseline-sage seed=6
+2026-10-19T01:22:19 BİTTİ 20261019-011825_baseline-sage_s6 rc=0 sure=231.9s val_score=94.0778, val_roc_auc=94.0778, test_score=92.60470000000001, test_roc_auc=92.60470000000001, val_auc_sage_minesweeper=94.0778, test_auc_sage_minesweeper=92.60470000000001
+2026-10-19T01:22:22 BAŞLADI 20261019-012220_baseline-resnet_s7 pid=13908 varyant=baseline-resnet seed=7
+2026-10-19T01:23:58 BİTTİ 20261019-012220_baseline-resnet_s7 rc=0 sure=96.4s val_score=51.410599999999995, val_roc_auc=51.410599999999995, test_score=51.47439999999999, test_roc_auc=51.47439999999999, val_auc_resnet_minesweeper=51.410599999999995, test_auc_resnet_minesweeper=51.47439999999999
+2026-10-19T01:24:01 BAŞLADI 20261019-012358_baseline-gcn_s7 pid=18616 varyant=baseline-gcn seed=7
+2026-10-19T01:25:17 BİTTİ 20261019-012358_baseline-gcn_s7 rc=0 sure=76.1s val_score=88.82900000000001, val_roc_auc=88.82900000000001, test_score=89.32530000000001, test_roc_auc=89.32530000000001, val_auc_gcn_minesweeper=88.82900000000001, test_auc_gcn_minesweeper=89.32530000000001
+2026-10-19T01:25:19 BAŞLADI 20261019-012517_baseline-sage_s7 pid=11344 varyant=baseline-sage seed=7
+2026-10-19T01:29:11 BİTTİ 20261019-012517_baseline-sage_s7 rc=0 sure=231.6s val_score=93.63470000000001, val_roc_auc=93.63470000000001, test_score=93.8351, test_roc_auc=93.8351, val_auc_sage_minesweeper=93.63470000000001, test_auc_sage_minesweeper=93.8351
+2026-10-19T01:29:13 BAŞLADI 20261019-012911_baseline-resnet_s8 pid=19988 varyant=baseline-resnet seed=8
+2026-10-19T01:30:50 BİTTİ 20261019-012911_baseline-resnet_s8 rc=0 sure=96.4s val_score=53.58045, val_roc_auc=53.58045, test_score=48.7247, test_roc_auc=48.7247, val_auc_resnet_minesweeper=53.58045, test_auc_resnet_minesweeper=48.7247
+2026-10-19T01:30:52 BAŞLADI 20261019-013050_baseline-gcn_s8 pid=21668 varyant=baseline-gcn seed=8
+2026-10-19T01:32:08 BİTTİ 20261019-013050_baseline-gcn_s8 rc=0 sure=76.1s val_score=90.21430000000001, val_roc_auc=90.21430000000001, test_score=90.1238, test_roc_auc=90.1238, val_auc_gcn_minesweeper=90.21430000000001, test_auc_gcn_minesweeper=90.1238
+2026-10-19T01:32:11 BAŞLADI 20261019-013209_baseline-sage_s8 pid=14016 varyant=baseline-sage seed=8
+2026-10-19T01:36:03 BİTTİ 20261019-013209_baseline-sage_s8 rc=0 sure=232.0s val_score=93.7921, val_roc_auc=93.7921, test_score=93.34389999999999, test_roc_auc=93.34389999999999, val_auc_sage_minesweeper=93.7921, test_auc_sage_minesweeper=93.34389999999999
+2026-10-19T01:36:05 BAŞLADI 20261019-013603_baseline-resnet_s9 pid=16952 varyant=baseline-resnet seed=9
+2026-10-19T01:37:42 BİTTİ 20261019-013603_baseline-resnet_s9 rc=0 sure=96.4s val_score=52.038799999999995, val_roc_auc=52.038799999999995, test_score=50.17940000000001, test_roc_auc=50.17940000000001, val_auc_resnet_minesweeper=52.038799999999995, test_auc_resnet_minesweeper=50.17940000000001
+2026-10-19T01:37:44 BAŞLADI 20261019-013742_baseline-gcn_s9 pid=12716 varyant=baseline-gcn seed=9
+2026-10-19T01:39:00 BİTTİ 20261019-013742_baseline-gcn_s9 rc=0 sure=76.2s val_score=89.22489999999999, val_roc_auc=89.22489999999999, test_score=90.8285, test_roc_auc=90.8285, val_auc_gcn_minesweeper=89.22489999999999, test_auc_gcn_minesweeper=90.8285
+2026-10-19T01:39:03 BAŞLADI 20261019-013901_baseline-sage_s9 pid=12328 varyant=baseline-sage seed=9
+2026-10-19T01:42:54 BİTTİ 20261019-013901_baseline-sage_s9 rc=0 sure=231.8s val_score=93.2872, val_roc_auc=93.2872, test_score=93.89200000000001, test_roc_auc=93.89200000000001, val_auc_sage_minesweeper=93.2872, test_auc_sage_minesweeper=93.89200000000001
+2026-10-19T01:42:57 BAŞLADI 20261019-014255_baseline-resnet_s0 pid=12480 varyant=baseline-resnet seed=0
+2026-10-19T01:43:13 BİTTİ 20261019-014255_baseline-resnet_s0 rc=0 sure=16.5s val_score=79.6610176563263, val_accuracy=79.6610176563263, test_score=75.67567825317383, test_accuracy=75.67567825317383, val_acc_resnet_texas=79.6610176563263, test_acc_resnet_texas=75.67567825317383
+2026-10-19T01:43:16 BAŞLADI 20261019-014314_baseline-gcn_s0 pid=14204 varyant=baseline-gcn seed=0
+2026-10-19T01:43:31 BİTTİ 20261019-014314_baseline-gcn_s0 rc=0 sure=14.9s val_score=62.711864709854126, val_accuracy=62.711864709854126, test_score=62.162160873413086, test_accuracy=62.162160873413086, val_acc_gcn_texas=62.711864709854126, test_acc_gcn_texas=62.162160873413086
+2026-10-19T01:43:33 BAŞLADI 20261019-014331_baseline-sage_s0 pid=2660 varyant=baseline-sage seed=0
+2026-10-19T01:43:57 BİTTİ 20261019-014331_baseline-sage_s0 rc=0 sure=23.5s val_score=89.83050584793091, val_accuracy=89.83050584793091, test_score=81.08108043670654, test_accuracy=81.08108043670654, val_acc_sage_texas=89.83050584793091, test_acc_sage_texas=81.08108043670654
+2026-10-19T01:43:59 BAŞLADI 20261019-014357_baseline-resnet_s1 pid=10112 varyant=baseline-resnet seed=1
+2026-10-19T01:44:16 BİTTİ 20261019-014357_baseline-resnet_s1 rc=0 sure=16.7s val_score=77.96609997749329, val_accuracy=77.96609997749329, test_score=78.37837934494019, test_accuracy=78.37837934494019, val_acc_resnet_texas=77.96609997749329, test_acc_resnet_texas=78.37837934494019
+2026-10-19T01:44:18 BAŞLADI 20261019-014416_baseline-gcn_s1 pid=15204 varyant=baseline-gcn seed=1
+2026-10-19T01:44:33 BİTTİ 20261019-014416_baseline-gcn_s1 rc=0 sure=14.7s val_score=66.10169410705566, val_accuracy=66.10169410705566, test_score=56.75675868988037, test_accuracy=56.75675868988037, val_acc_gcn_texas=66.10169410705566, test_acc_gcn_texas=56.75675868988037
+2026-10-19T01:44:35 BAŞLADI 20261019-014433_baseline-sage_s1 pid=12212 varyant=baseline-sage seed=1
+2026-10-19T01:44:59 BİTTİ 20261019-014433_baseline-sage_s1 rc=0 sure=23.5s val_score=88.13559412956238, val_accuracy=88.13559412956238, test_score=83.78378748893738, test_accuracy=83.78378748893738, val_acc_sage_texas=88.13559412956238, test_acc_sage_texas=83.78378748893738
+2026-10-19T01:45:01 BAŞLADI 20261019-014459_baseline-resnet_s2 pid=18404 varyant=baseline-resnet seed=2
+2026-10-19T01:45:18 BİTTİ 20261019-014459_baseline-resnet_s2 rc=0 sure=16.4s val_score=86.44067645072937, val_accuracy=86.44067645072937, test_score=72.97297716140747, test_accuracy=72.97297716140747, val_acc_resnet_texas=86.44067645072937, test_acc_resnet_texas=72.97297716140747
+2026-10-19T01:45:20 BAŞLADI 20261019-014518_baseline-gcn_s2 pid=8540 varyant=baseline-gcn seed=2
+2026-10-19T01:45:35 BİTTİ 20261019-014518_baseline-gcn_s2 rc=0 sure=14.7s val_score=59.32203531265259, val_accuracy=59.32203531265259, test_score=51.35135054588318, test_accuracy=51.35135054588318, val_acc_gcn_texas=59.32203531265259, test_acc_gcn_texas=51.35135054588318
+2026-10-19T01:45:37 BAŞLADI 20261019-014535_baseline-sage_s2 pid=4424 varyant=baseline-sage seed=2
+2026-10-19T01:46:01 BİTTİ 20261019-014535_baseline-sage_s2 rc=0 sure=23.8s val_score=86.44067645072937, val_accuracy=86.44067645072937, test_score=72.97297716140747, test_accuracy=72.97297716140747, val_acc_sage_texas=86.44067645072937, test_acc_sage_texas=72.97297716140747
+2026-10-19T01:46:03 BAŞLADI 20261019-014601_baseline-resnet_s3 pid=4284 varyant=baseline-resnet seed=3
+2026-10-19T01:46:20 BİTTİ 20261019-014601_baseline-resnet_s3 rc=0 sure=16.5s val_score=83.05084705352783, val_accuracy=83.05084705352783, test_score=75.67567825317383, test_accuracy=75.67567825317383, val_acc_resnet_texas=83.05084705352783, test_acc_resnet_texas=75.67567825317383
+2026-10-19T01:46:22 BAŞLADI 20261019-014620_baseline-gcn_s3 pid=1972 varyant=baseline-gcn seed=3
+2026-10-19T01:46:37 BİTTİ 20261019-014620_baseline-gcn_s3 rc=0 sure=14.8s val_score=59.32203531265259, val_accuracy=59.32203531265259, test_score=62.162160873413086, test_accuracy=62.162160873413086, val_acc_gcn_texas=59.32203531265259, test_acc_gcn_texas=62.162160873413086
+2026-10-19T01:46:39 BAŞLADI 20261019-014637_baseline-sage_s3 pid=6816 varyant=baseline-sage seed=3
+2026-10-19T01:47:03 BİTTİ 20261019-014637_baseline-sage_s3 rc=0 sure=23.8s val_score=79.6610176563263, val_accuracy=79.6610176563263, test_score=70.27027010917664, test_accuracy=70.27027010917664, val_acc_sage_texas=79.6610176563263, test_acc_sage_texas=70.27027010917664
+2026-10-19T01:47:06 BAŞLADI 20261019-014703_baseline-resnet_s4 pid=16560 varyant=baseline-resnet seed=4
+2026-10-19T01:47:22 BİTTİ 20261019-014703_baseline-resnet_s4 rc=0 sure=16.4s val_score=88.13559412956238, val_accuracy=88.13559412956238, test_score=81.08108043670654, test_accuracy=81.08108043670654, val_acc_resnet_texas=88.13559412956238, test_acc_resnet_texas=81.08108043670654
+2026-10-19T01:47:24 BAŞLADI 20261019-014722_baseline-gcn_s4 pid=444 varyant=baseline-gcn seed=4
+2026-10-19T01:47:39 BİTTİ 20261019-014722_baseline-gcn_s4 rc=0 sure=14.9s val_score=64.40678238868713, val_accuracy=64.40678238868713, test_score=56.75675868988037, test_accuracy=56.75675868988037, val_acc_gcn_texas=64.40678238868713, test_acc_gcn_texas=56.75675868988037
+2026-10-19T01:47:42 BAŞLADI 20261019-014740_baseline-sage_s4 pid=7664 varyant=baseline-sage seed=4
+2026-10-19T01:48:05 BİTTİ 20261019-014740_baseline-sage_s4 rc=0 sure=23.8s val_score=91.52542352676392, val_accuracy=91.52542352676392, test_score=75.67567825317383, test_accuracy=75.67567825317383, val_acc_sage_texas=91.52542352676392, test_acc_sage_texas=75.67567825317383
+2026-10-19T01:48:08 BAŞLADI 20261019-014806_baseline-resnet_s0 pid=19696 varyant=baseline-resnet seed=0
+2026-10-19T01:48:23 BİTTİ 20261019-014806_baseline-resnet_s0 rc=0 sure=15.0s val_score=81.35592937469482, val_accuracy=81.35592937469482, test_score=75.67567825317383, test_accuracy=75.67567825317383, val_acc_resnet_cornell=81.35592937469482, test_acc_resnet_cornell=75.67567825317383
+2026-10-19T01:48:25 BAŞLADI 20261019-014823_baseline-gcn_s0 pid=20772 varyant=baseline-gcn seed=0
+2026-10-19T01:48:39 BİTTİ 20261019-014823_baseline-gcn_s0 rc=0 sure=13.4s val_score=59.32203531265259, val_accuracy=59.32203531265259, test_score=51.35135054588318, test_accuracy=51.35135054588318, val_acc_gcn_cornell=59.32203531265259, test_acc_gcn_cornell=51.35135054588318
+2026-10-19T01:48:41 BAŞLADI 20261019-014839_baseline-sage_s0 pid=2260 varyant=baseline-sage seed=0
+2026-10-19T01:49:03 BİTTİ 20261019-014839_baseline-sage_s0 rc=0 sure=22.2s val_score=81.35592937469482, val_accuracy=81.35592937469482, test_score=72.97297716140747, test_accuracy=72.97297716140747, val_acc_sage_cornell=81.35592937469482, test_acc_sage_cornell=72.97297716140747
+2026-10-19T01:49:06 BAŞLADI 20261019-014904_baseline-resnet_s1 pid=17560 varyant=baseline-resnet seed=1
+2026-10-19T01:49:21 BİTTİ 20261019-014904_baseline-resnet_s1 rc=0 sure=15.0s val_score=76.27118825912476, val_accuracy=76.27118825912476, test_score=67.56756901741028, test_accuracy=67.56756901741028, val_acc_resnet_cornell=76.27118825912476, test_acc_resnet_cornell=67.56756901741028
+2026-10-19T01:49:23 BAŞLADI 20261019-014921_baseline-gcn_s1 pid=6852 varyant=baseline-gcn seed=1
+2026-10-19T01:49:36 BİTTİ 20261019-014921_baseline-gcn_s1 rc=0 sure=13.4s val_score=67.79661178588867, val_accuracy=67.79661178588867, test_score=51.35135054588318, test_accuracy=51.35135054588318, val_acc_gcn_cornell=67.79661178588867, test_acc_gcn_cornell=51.35135054588318
+2026-10-19T01:49:39 BAŞLADI 20261019-014937_baseline-sage_s1 pid=13820 varyant=baseline-sage seed=1
+2026-10-19T01:50:01 BİTTİ 20261019-014937_baseline-sage_s1 rc=0 sure=22.3s val_score=72.88135886192322, val_accuracy=72.88135886192322, test_score=75.67567825317383, test_accuracy=75.67567825317383, val_acc_sage_cornell=72.88135886192322, test_acc_sage_cornell=75.67567825317383
+2026-10-19T01:50:03 BAŞLADI 20261019-015001_baseline-resnet_s2 pid=6312 varyant=baseline-resnet seed=2
+2026-10-19T01:50:18 BİTTİ 20261019-015001_baseline-resnet_s2 rc=0 sure=15.0s val_score=66.10169410705566, val_accuracy=66.10169410705566, test_score=78.37837934494019, test_accuracy=78.37837934494019, val_acc_resnet_cornell=66.10169410705566, test_acc_resnet_cornell=78.37837934494019
+2026-10-19T01:50:21 BAŞLADI 20261019-015019_baseline-gcn_s2 pid=17260 varyant=baseline-gcn seed=2
+2026-10-19T01:50:34 BİTTİ 20261019-015019_baseline-gcn_s2 rc=0 sure=13.4s val_score=45.76271176338196, val_accuracy=45.76271176338196, test_score=51.35135054588318, test_accuracy=51.35135054588318, val_acc_gcn_cornell=45.76271176338196, test_acc_gcn_cornell=51.35135054588318
+2026-10-19T01:50:37 BAŞLADI 20261019-015035_baseline-sage_s2 pid=19188 varyant=baseline-sage seed=2
+2026-10-19T01:50:59 BİTTİ 20261019-015035_baseline-sage_s2 rc=0 sure=22.0s val_score=67.79661178588867, val_accuracy=67.79661178588867, test_score=72.97297716140747, test_accuracy=72.97297716140747, val_acc_sage_cornell=67.79661178588867, test_acc_sage_cornell=72.97297716140747
+2026-10-19T01:51:01 BAŞLADI 20261019-015059_baseline-resnet_s3 pid=12348 varyant=baseline-resnet seed=3
+2026-10-19T01:51:16 BİTTİ 20261019-015059_baseline-resnet_s3 rc=0 sure=14.9s val_score=71.18644118309021, val_accuracy=71.18644118309021, test_score=72.97297716140747, test_accuracy=72.97297716140747, val_acc_resnet_cornell=71.18644118309021, test_acc_resnet_cornell=72.97297716140747
+2026-10-19T01:51:18 BAŞLADI 20261019-015116_baseline-gcn_s3 pid=20452 varyant=baseline-gcn seed=3
+2026-10-19T01:51:32 BİTTİ 20261019-015116_baseline-gcn_s3 rc=0 sure=13.3s val_score=50.847458839416504, val_accuracy=50.847458839416504, test_score=48.64864945411682, test_accuracy=48.64864945411682, val_acc_gcn_cornell=50.847458839416504, test_acc_gcn_cornell=48.64864945411682
+2026-10-19T01:51:34 BAŞLADI 20261019-015132_baseline-sage_s3 pid=9536 varyant=baseline-sage seed=3
+2026-10-19T01:51:56 BİTTİ 20261019-015132_baseline-sage_s3 rc=0 sure=22.0s val_score=55.93220591545105, val_accuracy=55.93220591545105, test_score=72.97297716140747, test_accuracy=72.97297716140747, val_acc_sage_cornell=55.93220591545105, test_acc_sage_cornell=72.97297716140747
+2026-10-19T01:51:58 BAŞLADI 20261019-015156_baseline-resnet_s4 pid=12696 varyant=baseline-resnet seed=4
+2026-10-19T01:52:14 BİTTİ 20261019-015156_baseline-resnet_s4 rc=0 sure=15.1s val_score=69.4915235042572, val_accuracy=69.4915235042572, test_score=72.97297716140747, test_accuracy=72.97297716140747, val_acc_resnet_cornell=69.4915235042572, test_acc_resnet_cornell=72.97297716140747
+2026-10-19T01:52:16 BAŞLADI 20261019-015214_baseline-gcn_s4 pid=17148 varyant=baseline-gcn seed=4
+2026-10-19T01:52:29 BİTTİ 20261019-015214_baseline-gcn_s4 rc=0 sure=13.3s val_score=52.542370557785034, val_accuracy=52.542370557785034, test_score=56.75675868988037, test_accuracy=56.75675868988037, val_acc_gcn_cornell=52.542370557785034, test_acc_gcn_cornell=56.75675868988037
+2026-10-19T01:52:32 BAŞLADI 20261019-015230_baseline-sage_s4 pid=10184 varyant=baseline-sage seed=4
+2026-10-19T01:52:54 BİTTİ 20261019-015230_baseline-sage_s4 rc=0 sure=22.2s val_score=67.79661178588867, val_accuracy=67.79661178588867, test_score=67.56756901741028, test_accuracy=67.56756901741028, val_acc_sage_cornell=67.79661178588867, test_acc_sage_cornell=67.56756901741028
+2026-10-19T01:52:56 BAŞLADI 20261019-015254_baseline-resnet_s0 pid=11428 varyant=baseline-resnet seed=0
+2026-10-19T01:53:11 BİTTİ 20261019-015254_baseline-resnet_s0 rc=0 sure=15.2s val_score=86.2500011920929, val_accuracy=86.2500011920929, test_score=80.39215803146362, test_accuracy=80.39215803146362, val_acc_resnet_wisconsin=86.2500011920929, test_acc_resnet_wisconsin=80.39215803146362
+2026-10-19T01:53:14 BAŞLADI 20261019-015312_baseline-gcn_s0 pid=1700 varyant=baseline-gcn seed=0
+2026-10-19T01:53:27 BİTTİ 20261019-015312_baseline-gcn_s0 rc=0 sure=13.3s val_score=72.50000238418579, val_accuracy=72.50000238418579, test_score=66.66666865348816, test_accuracy=66.66666865348816, val_acc_gcn_wisconsin=72.50000238418579, test_acc_gcn_wisconsin=66.66666865348816
+2026-10-19T01:53:29 BAŞLADI 20261019-015327_baseline-sage_s0 pid=21268 varyant=baseline-sage seed=0
+2026-10-19T01:53:52 BİTTİ 20261019-015327_baseline-sage_s0 rc=0 sure=22.4s val_score=82.4999988079071, val_accuracy=82.4999988079071, test_score=68.6274528503418, test_accuracy=68.6274528503418, val_acc_sage_wisconsin=82.4999988079071, test_acc_sage_wisconsin=68.6274528503418
+2026-10-19T01:53:54 BAŞLADI 20261019-015352_baseline-resnet_s1 pid=2216 varyant=baseline-resnet seed=1
+2026-10-19T01:54:09 BİTTİ 20261019-015352_baseline-resnet_s1 rc=0 sure=15.2s val_score=76.2499988079071, val_accuracy=76.2499988079071, test_score=88.23529481887817, test_accuracy=88.23529481887817, val_acc_resnet_wisconsin=76.2499988079071, test_acc_resnet_wisconsin=88.23529481887817
+2026-10-19T01:54:12 BAŞLADI 20261019-015410_baseline-gcn_s1 pid=11884 varyant=baseline-gcn seed=1
+2026-10-19T01:54:25 BİTTİ 20261019-015410_baseline-gcn_s1 rc=0 sure=13.3s val_score=69.9999988079071, val_accuracy=69.9999988079071, test_score=68.6274528503418, test_accuracy=68.6274528503418, val_acc_gcn_wisconsin=69.9999988079071, test_acc_gcn_wisconsin=68.6274528503418
+2026-10-19T01:54:28 BAŞLADI 20261019-015426_baseline-sage_s1 pid=21276 varyant=baseline-sage seed=1
+2026-10-19T01:54:50 BİTTİ 20261019-015426_baseline-sage_s1 rc=0 sure=22.8s val_score=76.2499988079071, val_accuracy=76.2499988079071, test_score=88.23529481887817, test_accuracy=88.23529481887817, val_acc_sage_wisconsin=76.2499988079071, test_acc_sage_wisconsin=88.23529481887817
+2026-10-19T01:54:53 BAŞLADI 20261019-015451_baseline-resnet_s2 pid=8320 varyant=baseline-resnet seed=2
+2026-10-19T01:55:09 BİTTİ 20261019-015451_baseline-resnet_s2 rc=0 sure=15.6s val_score=86.2500011920929, val_accuracy=86.2500011920929, test_score=84.3137264251709, test_accuracy=84.3137264251709, val_acc_resnet_wisconsin=86.2500011920929, test_acc_resnet_wisconsin=84.3137264251709
+2026-10-19T01:55:11 BAŞLADI 20261019-015509_baseline-gcn_s2 pid=13600 varyant=baseline-gcn seed=2
+2026-10-19T01:55:24 BİTTİ 20261019-015509_baseline-gcn_s2 rc=0 sure=13.3s val_score=69.9999988079071, val_accuracy=69.9999988079071, test_score=62.745100259780884, test_accuracy=62.745100259780884, val_acc_gcn_wisconsin=69.9999988079071, test_acc_gcn_wisconsin=62.745100259780884
+2026-10-19T01:55:27 BAŞLADI 20261019-015525_baseline-sage_s2 pid=18812 varyant=baseline-sage seed=2
+2026-10-19T01:55:49 BİTTİ 20261019-015525_baseline-sage_s2 rc=0 sure=22.4s val_score=83.75000357627869, val_accuracy=83.75000357627869, test_score=82.35294222831726, test_accuracy=82.35294222831726, val_acc_sage_wisconsin=83.75000357627869, test_acc_sage_wisconsin=82.35294222831726
+2026-10-19T01:55:52 BAŞLADI 20261019-015550_baseline-resnet_s3 pid=8796 varyant=baseline-resnet seed=3
+2026-10-19T01:56:07 BİTTİ 20261019-015550_baseline-resnet_s3 rc=0 sure=15.2s val_score=80.0000011920929, val_accuracy=80.0000011920929, test_score=86.27451062202454, test_accuracy=86.27451062202454, val_acc_resnet_wisconsin=80.0000011920929, test_acc_resnet_wisconsin=86.27451062202454
+2026-10-19T01:56:09 BAŞLADI 20261019-015607_baseline-gcn_s3 pid=10432 varyant=baseline-gcn seed=3
+2026-10-19T01:56:22 BİTTİ 20261019-015607_baseline-gcn_s3 rc=0 sure=13.2s val_score=68.75, val_accuracy=68.75, test_score=64.70588445663452, test_accuracy=64.70588445663452, val_acc_gcn_wisconsin=68.75, test_acc_gcn_wisconsin=64.70588445663452
+2026-10-19T01:56:25 BAŞLADI 20261019-015623_baseline-sage_s3 pid=12236 varyant=baseline-sage seed=3
+2026-10-19T01:56:47 BİTTİ 20261019-015623_baseline-sage_s3 rc=0 sure=22.4s val_score=86.2500011920929, val_accuracy=86.2500011920929, test_score=82.35294222831726, test_accuracy=82.35294222831726, val_acc_sage_wisconsin=86.2500011920929, test_acc_sage_wisconsin=82.35294222831726
+2026-10-19T01:56:49 BAŞLADI 20261019-015647_baseline-resnet_s4 pid=21492 varyant=baseline-resnet seed=4
+2026-10-19T01:57:05 BİTTİ 20261019-015647_baseline-resnet_s4 rc=0 sure=15.2s val_score=81.25, val_accuracy=81.25, test_score=78.43137383460999, test_accuracy=78.43137383460999, val_acc_resnet_wisconsin=81.25, test_acc_resnet_wisconsin=78.43137383460999
+2026-10-19T01:57:07 BAŞLADI 20261019-015705_baseline-gcn_s4 pid=6556 varyant=baseline-gcn seed=4
+2026-10-19T01:57:21 BİTTİ 20261019-015705_baseline-gcn_s4 rc=0 sure=13.5s val_score=63.749998807907104, val_accuracy=63.749998807907104, test_score=70.58823704719543, test_accuracy=70.58823704719543, val_acc_gcn_wisconsin=63.749998807907104, test_acc_gcn_wisconsin=70.58823704719543
+2026-10-19T01:57:23 BAŞLADI 20261019-015721_baseline-sage_s4 pid=18604 varyant=baseline-sage seed=4
+2026-10-19T01:57:45 BİTTİ 20261019-015721_baseline-sage_s4 rc=0 sure=22.5s val_score=76.2499988079071, val_accuracy=76.2499988079071, test_score=78.43137383460999, test_accuracy=78.43137383460999, val_acc_sage_wisconsin=76.2499988079071, test_acc_sage_wisconsin=78.43137383460999
+2026-10-19T01:57:48 BAŞLADI 20261019-015746_baseline-resnet_s0 pid=7744 varyant=baseline-resnet seed=0
+2026-10-19T01:58:09 BİTTİ 20261019-015746_baseline-resnet_s0 rc=0 sure=21.1s val_score=43.90243887901306, val_accuracy=43.90243887901306, test_score=33.50515365600586, test_accuracy=33.50515365600586, val_acc_resnet_chameleon_filtered=43.90243887901306, test_acc_resnet_chameleon_filtered=33.50515365600586
+2026-10-19T01:58:11 BAŞLADI 20261019-015809_baseline-gcn_s0 pid=6012 varyant=baseline-gcn seed=0
+2026-10-19T01:58:28 BİTTİ 20261019-015809_baseline-gcn_s0 rc=0 sure=16.2s val_score=44.9477344751358, val_accuracy=44.9477344751358, test_score=43.29896867275238, test_accuracy=43.29896867275238, val_acc_gcn_chameleon_filtered=44.9477344751358, test_acc_gcn_chameleon_filtered=43.29896867275238
+2026-10-19T01:58:30 BAŞLADI 20261019-015828_baseline-sage_s0 pid=18260 varyant=baseline-sage seed=0
+2026-10-19T01:59:08 BİTTİ 20261019-015828_baseline-sage_s0 rc=0 sure=37.7s val_score=47.735193371772766, val_accuracy=47.735193371772766, test_score=38.14432919025421, test_accuracy=38.14432919025421, val_acc_sage_chameleon_filtered=47.735193371772766, test_acc_sage_chameleon_filtered=38.14432919025421
+2026-10-19T01:59:10 BAŞLADI 20261019-015908_baseline-resnet_s1 pid=20332 varyant=baseline-resnet seed=1
+2026-10-19T01:59:31 BİTTİ 20261019-015908_baseline-resnet_s1 rc=0 sure=21.0s val_score=37.748345732688904, val_accuracy=37.748345732688904, test_score=36.64596378803253, test_accuracy=36.64596378803253, val_acc_resnet_chameleon_filtered=37.748345732688904, test_acc_resnet_chameleon_filtered=36.64596378803253
+2026-10-19T01:59:34 BAŞLADI 20261019-015932_baseline-gcn_s1 pid=20504 varyant=baseline-gcn seed=1
+2026-10-19T01:59:50 BİTTİ 20261019-015932_baseline-gcn_s1 rc=0 sure=16.2s val_score=39.73509967327118, val_accuracy=39.73509967327118, test_score=39.13043439388275, test_accuracy=39.13043439388275, val_acc_gcn_chameleon_filtered=39.73509967327118, test_acc_gcn_chameleon_filtered=39.13043439388275
+2026-10-19T01:59:52 BAŞLADI 20261019-015950_baseline-sage_s1 pid=21276 varyant=baseline-sage seed=1
+2026-10-19T02:00:30 BİTTİ 20261019-015950_baseline-sage_s1 rc=0 sure=37.7s val_score=40.72847664356232, val_accuracy=40.72847664356232, test_score=41.61490797996521, test_accuracy=41.61490797996521, val_acc_sage_chameleon_filtered=40.72847664356232, test_acc_sage_chameleon_filtered=41.61490797996521
+2026-10-19T02:00:32 BAŞLADI 20261019-020030_baseline-resnet_s2 pid=18224 varyant=baseline-resnet seed=2
+2026-10-19T02:00:53 BİTTİ 20261019-020030_baseline-resnet_s2 rc=0 sure=21.1s val_score=40.00000059604645, val_accuracy=40.00000059604645, test_score=38.20224702358246, test_accuracy=38.20224702358246, val_acc_resnet_chameleon_filtered=40.00000059604645, test_acc_resnet_chameleon_filtered=38.20224702358246
+2026-10-19T02:00:56 BAŞLADI 20261019-020054_baseline-gcn_s2 pid=20696 varyant=baseline-gcn seed=2
+2026-10-19T02:01:12 BİTTİ 20261019-020054_baseline-gcn_s2 rc=0 sure=16.5s val_score=47.24137783050537, val_accuracy=47.24137783050537, test_score=35.393258929252625, test_accuracy=35.393258929252625, val_acc_gcn_chameleon_filtered=47.24137783050537, test_acc_gcn_chameleon_filtered=35.393258929252625
+2026-10-19T02:01:15 BAŞLADI 20261019-020113_baseline-sage_s2 pid=15368 varyant=baseline-sage seed=2
+2026-10-19T02:01:52 BİTTİ 20261019-020113_baseline-sage_s2 rc=0 sure=37.5s val_score=46.206897497177124, val_accuracy=46.206897497177124, test_score=34.26966369152069, test_accuracy=34.26966369152069, val_acc_sage_chameleon_filtered=46.206897497177124, test_acc_sage_chameleon_filtered=34.26966369152069
+2026-10-19T02:01:55 BAŞLADI 20261019-020153_baseline-resnet_s3 pid=11812 varyant=baseline-resnet seed=3
+2026-10-19T02:02:16 BİTTİ 20261019-020153_baseline-resnet_s3 rc=0 sure=21.5s val_score=38.77550959587097, val_accuracy=38.77550959587097, test_score=41.84782803058624, test_accuracy=41.84782803058624, val_acc_resnet_chameleon_filtered=38.77550959587097, test_acc_resnet_chameleon_filtered=41.84782803058624
+2026-10-19T02:02:18 BAŞLADI 20261019-020216_baseline-gcn_s3 pid=5952 varyant=baseline-gcn seed=3
+2026-10-19T02:02:35 BİTTİ 20261019-020216_baseline-gcn_s3 rc=0 sure=16.2s val_score=43.197277188301086, val_accuracy=43.197277188301086, test_score=44.021740555763245, test_accuracy=44.021740555763245, val_acc_gcn_chameleon_filtered=43.197277188301086, test_acc_gcn_chameleon_filtered=44.021740555763245
+2026-10-19T02:02:37 BAŞLADI 20261019-020235_baseline-sage_s3 pid=12252 varyant=baseline-sage seed=3
+2026-10-19T02:03:15 BİTTİ 20261019-020235_baseline-sage_s3 rc=0 sure=37.5s val_score=39.455780386924744, val_accuracy=39.455780386924744, test_score=43.478262424468994, test_accuracy=43.478262424468994, val_acc_sage_chameleon_filtered=39.455780386924744, test_acc_sage_chameleon_filtered=43.478262424468994
+2026-10-19T02:03:17 BAŞLADI 20261019-020315_baseline-resnet_s4 pid=4884 varyant=baseline-resnet seed=4
+2026-10-19T02:03:38 BİTTİ 20261019-020315_baseline-resnet_s4 rc=0 sure=21.1s val_score=41.79104268550873, val_accuracy=41.79104268550873, test_score=41.208791732788086, test_accuracy=41.208791732788086, val_acc_resnet_chameleon_filtered=41.79104268550873, test_acc_resnet_chameleon_filtered=41.208791732788086
+2026-10-19T02:03:40 BAŞLADI 20261019-020338_baseline-gcn_s4 pid=12704 varyant=baseline-gcn seed=4
+2026-10-19T02:03:56 BİTTİ 20261019-020338_baseline-gcn_s4 rc=0 sure=16.1s val_score=46.268656849861145, val_accuracy=46.268656849861145, test_score=42.307692766189575, test_accuracy=42.307692766189575, val_acc_gcn_chameleon_filtered=46.268656849861145, test_acc_gcn_chameleon_filtered=42.307692766189575
+2026-10-19T02:03:59 BAŞLADI 20261019-020357_baseline-sage_s4 pid=2792 varyant=baseline-sage seed=4
+2026-10-19T02:04:37 BİTTİ 20261019-020357_baseline-sage_s4 rc=0 sure=37.8s val_score=44.77611780166626, val_accuracy=44.77611780166626, test_score=41.208791732788086, test_accuracy=41.208791732788086, val_acc_sage_chameleon_filtered=44.77611780166626, test_acc_sage_chameleon_filtered=41.208791732788086
+2026-10-19T02:04:39 BAŞLADI 20261019-020437_baseline-resnet_s0 pid=11040 varyant=baseline-resnet seed=0
+2026-10-19T02:05:19 BİTTİ 20261019-020437_baseline-resnet_s0 rc=0 sure=40.1s val_score=48.20000231266022, val_accuracy=48.20000231266022, test_score=47.40000367164612, test_accuracy=47.40000367164612, val_acc_resnet_cora=48.20000231266022, test_acc_resnet_cora=47.40000367164612
+2026-10-19T02:05:22 BAŞLADI 20261019-020520_baseline-gcn_s0 pid=2932 varyant=baseline-gcn seed=0
+2026-10-19T02:05:47 BİTTİ 20261019-020520_baseline-gcn_s0 rc=0 sure=25.6s val_score=72.80000448226929, val_accuracy=72.80000448226929, test_score=69.10000443458557, test_accuracy=69.10000443458557, val_acc_gcn_cora=72.80000448226929, test_acc_gcn_cora=69.10000443458557
+2026-10-19T02:05:50 BAŞLADI 20261019-020548_baseline-sage_s0 pid=7924 varyant=baseline-sage seed=0
+2026-10-19T02:07:06 BİTTİ 20261019-020548_baseline-sage_s0 rc=0 sure=76.8s val_score=77.60000228881836, val_accuracy=77.60000228881836, test_score=72.30000495910645, test_accuracy=72.30000495910645, val_acc_sage_cora=77.60000228881836, test_acc_sage_cora=72.30000495910645
+2026-10-19T02:07:09 BAŞLADI 20261019-020707_baseline-resnet_s1 pid=7984 varyant=baseline-resnet seed=1
+2026-10-19T02:07:49 BİTTİ 20261019-020707_baseline-resnet_s1 rc=0 sure=40.1s val_score=47.600001096725464, val_accuracy=47.600001096725464, test_score=51.600003242492676, test_accuracy=51.600003242492676, val_acc_resnet_cora=47.600001096725464, test_acc_resnet_cora=51.600003242492676
+2026-10-19T02:07:51 BAŞLADI 20261019-020749_baseline-gcn_s1 pid=1260 varyant=baseline-gcn seed=1
+2026-10-19T02:08:17 BİTTİ 20261019-020749_baseline-gcn_s1 rc=0 sure=25.6s val_score=69.0000057220459, val_accuracy=69.0000057220459, test_score=71.30000591278076, test_accuracy=71.30000591278076, val_acc_gcn_cora=69.0000057220459, test_acc_gcn_cora=71.30000591278076
+2026-10-19T02:08:19 BAŞLADI 20261019-020817_baseline-sage_s1 pid=19400 varyant=baseline-sage seed=1
+2026-10-19T02:09:36 BİTTİ 20261019-020817_baseline-sage_s1 rc=0 sure=76.9s val_score=73.4000027179718, val_accuracy=73.4000027179718, test_score=74.30000305175781, test_accuracy=74.30000305175781, val_acc_sage_cora=73.4000027179718, test_acc_sage_cora=74.30000305175781
+2026-10-19T02:09:39 BAŞLADI 20261019-020936_baseline-resnet_s2 pid=6012 varyant=baseline-resnet seed=2
+2026-10-19T02:10:19 BİTTİ 20261019-020936_baseline-resnet_s2 rc=0 sure=40.1s val_score=52.20000147819519, val_accuracy=52.20000147819519, test_score=53.200000524520874, test_accuracy=53.200000524520874, val_acc_resnet_cora=52.20000147819519, test_acc_resnet_cora=53.200000524520874
+2026-10-19T02:10:21 BAŞLADI 20261019-021019_baseline-gcn_s2 pid=3784 varyant=baseline-gcn seed=2
+2026-10-19T02:10:47 BİTTİ 20261019-021019_baseline-gcn_s2 rc=0 sure=25.7s val_score=74.00000095367432, val_accuracy=74.00000095367432, test_score=71.50000333786011, test_accuracy=71.50000333786011, val_acc_gcn_cora=74.00000095367432, test_acc_gcn_cora=71.50000333786011
+2026-10-19T02:10:49 BAŞLADI 20261019-021047_baseline-sage_s2 pid=17420 varyant=baseline-sage seed=2
+2026-10-19T02:12:06 BİTTİ 20261019-021047_baseline-sage_s2 rc=0 sure=77.1s val_score=78.4000039100647, val_accuracy=78.4000039100647, test_score=73.7000048160553, test_accuracy=73.7000048160553, val_acc_sage_cora=78.4000039100647, test_acc_sage_cora=73.7000048160553
+2026-10-19T02:12:09 BAŞLADI 20261019-021207_baseline-resnet_s3 pid=5656 varyant=baseline-resnet seed=3
+2026-10-19T02:12:49 BİTTİ 20261019-021207_baseline-resnet_s3 rc=0 sure=40.2s val_score=49.60000216960907, val_accuracy=49.60000216960907, test_score=48.00000190734863, test_accuracy=48.00000190734863, val_acc_resnet_cora=49.60000216960907, test_acc_resnet_cora=48.00000190734863
+2026-10-19T02:12:51 BAŞLADI 20261019-021249_baseline-gcn_s3 pid=16832 varyant=baseline-gcn seed=3
+2026-10-19T02:13:17 BİTTİ 20261019-021249_baseline-gcn_s3 rc=0 sure=25.8s val_score=75.00000596046448, val_accuracy=75.00000596046448, test_score=75.10000467300415, test_accuracy=75.10000467300415, val_acc_gcn_cora=75.00000596046448, test_acc_gcn_cora=75.10000467300415
+2026-10-19T02:13:19 BAŞLADI 20261019-021317_baseline-sage_s3 pid=11092 varyant=baseline-sage seed=3
+2026-10-19T02:14:36 BİTTİ 20261019-021317_baseline-sage_s3 rc=0 sure=76.9s val_score=78.4000039100647, val_accuracy=78.4000039100647, test_score=74.80000257492065, test_accuracy=74.80000257492065, val_acc_sage_cora=78.4000039100647, test_acc_sage_cora=74.80000257492065
+2026-10-19T02:14:39 BAŞLADI 20261019-021437_baseline-resnet_s4 pid=15092 varyant=baseline-resnet seed=4
+2026-10-19T02:15:19 BİTTİ 20261019-021437_baseline-resnet_s4 rc=0 sure=40.3s val_score=49.800002574920654, val_accuracy=49.800002574920654, test_score=51.70000195503235, test_accuracy=51.70000195503235, val_acc_resnet_cora=49.800002574920654, test_acc_resnet_cora=51.70000195503235
+2026-10-19T02:15:22 BAŞLADI 20261019-021519_baseline-gcn_s4 pid=9912 varyant=baseline-gcn seed=4
+2026-10-19T02:15:47 BİTTİ 20261019-021519_baseline-gcn_s4 rc=0 sure=25.7s val_score=72.60000109672546, val_accuracy=72.60000109672546, test_score=75.80000162124634, test_accuracy=75.80000162124634, val_acc_gcn_cora=72.60000109672546, test_acc_gcn_cora=75.80000162124634
+2026-10-19T02:15:50 BAŞLADI 20261019-021548_baseline-sage_s4 pid=17772 varyant=baseline-sage seed=4
+2026-10-19T02:17:06 BİTTİ 20261019-021548_baseline-sage_s4 rc=0 sure=76.9s val_score=76.40000581741333, val_accuracy=76.40000581741333, test_score=79.10000085830688, test_accuracy=79.10000085830688, val_acc_sage_cora=76.40000581741333, test_acc_sage_cora=79.10000085830688
+2026-10-19T02:17:09 BAŞLADI 20261019-021707_baseline-resnet_s0 pid=4528 varyant=baseline-resnet seed=0
+2026-10-19T02:17:43 BİTTİ 20261019-021707_baseline-resnet_s0 rc=0 sure=34.0s val_score=38.44011127948761, val_accuracy=38.44011127948761, test_score=39.38052952289581, test_accuracy=39.38052952289581, val_acc_resnet_squirrel_filtered=38.44011127948761, test_acc_resnet_squirrel_filtered=39.38052952289581
+2026-10-19T02:17:45 BAŞLADI 20261019-021743_baseline-gcn_s0 pid=6556 varyant=baseline-gcn seed=0
+2026-10-19T02:18:09 BİTTİ 20261019-021743_baseline-gcn_s0 rc=0 sure=23.9s val_score=36.62952482700348, val_accuracy=36.62952482700348, test_score=41.37168228626251, test_accuracy=41.37168228626251, val_acc_gcn_squirrel_filtered=36.62952482700348, test_acc_gcn_squirrel_filtered=41.37168228626251
+2026-10-19T02:18:12 BAŞLADI 20261019-021810_baseline-sage_s0 pid=6852 varyant=baseline-sage seed=0
+2026-10-19T02:19:23 BİTTİ 20261019-021810_baseline-sage_s0 rc=0 sure=71.3s val_score=38.16155791282654, val_accuracy=38.16155791282654, test_score=36.725664138793945, test_accuracy=36.725664138793945, val_acc_sage_squirrel_filtered=38.16155791282654, test_acc_sage_squirrel_filtered=36.725664138793945
+2026-10-19T02:19:25 BAŞLADI 20261019-021923_baseline-resnet_s1 pid=10852 varyant=baseline-resnet seed=1
+2026-10-19T02:19:59 BİTTİ 20261019-021923_baseline-resnet_s1 rc=0 sure=33.9s val_score=35.85714101791382, val_accuracy=35.85714101791382, test_score=36.79458200931549, test_accuracy=36.79458200931549, val_acc_resnet_squirrel_filtered=35.85714101791382, test_acc_resnet_squirrel_filtered=36.79458200931549
+2026-10-19T02:20:02 BAŞLADI 20261019-022000_baseline-gcn_s1 pid=2104 varyant=baseline-gcn seed=1
+2026-10-19T02:20:26 BİTTİ 20261019-022000_baseline-gcn_s1 rc=0 sure=23.8s val_score=41.999998688697815, val_accuracy=41.999998688697815, test_score=36.34311556816101, test_accuracy=36.34311556816101, val_acc_gcn_squirrel_filtered=41.999998688697815, test_acc_gcn_squirrel_filtered=36.34311556816101
+2026-10-19T02:20:28 BAŞLADI 20261019-022026_baseline-sage_s1 pid=20824 varyant=baseline-sage seed=1
+2026-10-19T02:21:39 BİTTİ 20261019-022026_baseline-sage_s1 rc=0 sure=71.3s val_score=38.14285695552826, val_accuracy=38.14285695552826, test_score=37.92325258255005, test_accuracy=37.92325258255005, val_acc_sage_squirrel_filtered=38.14285695552826, test_acc_sage_squirrel_filtered=37.92325258255005
+2026-10-19T02:21:42 BAŞLADI 20261019-022140_baseline-resnet_s2 pid=12192 varyant=baseline-resnet seed=2
+2026-10-19T02:22:16 BİTTİ 20261019-022140_baseline-resnet_s2 rc=0 sure=34.0s val_score=38.016530871391296, val_accuracy=38.016530871391296, test_score=39.33333456516266, test_accuracy=39.33333456516266, val_acc_resnet_squirrel_filtered=38.016530871391296, test_acc_resnet_squirrel_filtered=39.33333456516266
+2026-10-19T02:22:18 BAŞLADI 20261019-022216_baseline-gcn_s2 pid=9636 varyant=baseline-gcn seed=2
+2026-10-19T02:22:42 BİTTİ 20261019-022216_baseline-gcn_s2 rc=0 sure=23.8s val_score=38.5674923658371, val_accuracy=38.5674923658371, test_score=40.00000059604645, test_accuracy=40.00000059604645, val_acc_gcn_squirrel_filtered=38.5674923658371, test_acc_gcn_squirrel_filtered=40.00000059604645
+2026-10-19T02:22:44 BAŞLADI 20261019-022242_baseline-sage_s2 pid=1064 varyant=baseline-sage seed=2
+2026-10-19T02:23:56 BİTTİ 20261019-022242_baseline-sage_s2 rc=0 sure=71.4s val_score=37.60330677032471, val_accuracy=37.60330677032471, test_score=37.99999952316284, test_accuracy=37.99999952316284, val_acc_sage_squirrel_filtered=37.60330677032471, test_acc_sage_squirrel_filtered=37.99999952316284
+2026-10-19T02:23:58 BAŞLADI 20261019-022356_baseline-resnet_s3 pid=11768 varyant=baseline-resnet seed=3
+2026-10-19T02:24:32 BİTTİ 20261019-022356_baseline-resnet_s3 rc=0 sure=34.2s val_score=37.30715215206146, val_accuracy=37.30715215206146, test_score=37.55555748939514, test_accuracy=37.55555748939514, val_acc_resnet_squirrel_filtered=37.30715215206146, test_acc_resnet_squirrel_filtered=37.55555748939514
+2026-10-19T02:24:35 BAŞLADI 20261019-022433_baseline-gcn_s3 pid=11136 varyant=baseline-gcn seed=3
+2026-10-19T02:24:58 BİTTİ 20261019-022433_baseline-gcn_s3 rc=0 sure=23.8s val_score=38.28892111778259, val_accuracy=38.28892111778259, test_score=39.7777795791626, test_accuracy=39.7777795791626, val_acc_gcn_squirrel_filtered=38.28892111778259, test_acc_gcn_squirrel_filtered=39.7777795791626
+2026-10-19T02:25:01 BAŞLADI 20261019-022459_baseline-sage_s3 pid=13328 varyant=baseline-sage seed=3
+2026-10-19T02:26:12 BİTTİ 20261019-022459_baseline-sage_s3 rc=0 sure=71.4s val_score=36.886394023895264, val_accuracy=36.886394023895264, test_score=34.88889038562775, test_accuracy=34.88889038562775, val_acc_sage_squirrel_filtered=36.886394023895264, test_acc_sage_squirrel_filtered=34.88889038562775
+2026-10-19T02:26:15 BAŞLADI 20261019-022613_baseline-resnet_s4 pid=12544 varyant=baseline-resnet seed=4
+2026-10-19T02:26:49 BİTTİ 20261019-022613_baseline-resnet_s4 rc=0 sure=34.0s val_score=35.18775999546051, val_accuracy=35.18775999546051, test_score=38.08463215827942, test_accuracy=38.08463215827942, val_acc_resnet_squirrel_filtered=35.18775999546051, test_acc_resnet_squirrel_filtered=38.08463215827942
+2026-10-19T02:26:51 BAŞLADI 20261019-022649_baseline-gcn_s4 pid=20932 varyant=baseline-gcn seed=4
+2026-10-19T02:27:15 BİTTİ 20261019-022649_baseline-gcn_s4 rc=0 sure=23.8s val_score=36.02225482463837, val_accuracy=36.02225482463837, test_score=36.97104752063751, test_accuracy=36.97104752063751, val_acc_gcn_squirrel_filtered=36.02225482463837, test_acc_gcn_squirrel_filtered=36.97104752063751
+2026-10-19T02:27:17 BAŞLADI 20261019-022715_baseline-sage_s4 pid=21032 varyant=baseline-sage seed=4
+2026-10-19T02:28:29 BİTTİ 20261019-022715_baseline-sage_s4 rc=0 sure=71.3s val_score=36.02225482463837, val_accuracy=36.02225482463837, test_score=36.5256130695343, test_accuracy=36.5256130695343, val_acc_sage_squirrel_filtered=36.02225482463837, test_acc_sage_squirrel_filtered=36.5256130695343
+2026-10-19T02:28:31 BAŞLADI 20261019-022829_baseline-resnet_s0 pid=4832 varyant=baseline-resnet seed=0
+2026-10-19T02:29:22 BİTTİ 20261019-022829_baseline-resnet_s0 rc=0 sure=50.8s val_score=49.400001764297485, val_accuracy=49.400001764297485, test_score=49.400001764297485, test_accuracy=49.400001764297485, val_acc_resnet_citeseer=49.400001764297485, test_acc_resnet_citeseer=49.400001764297485
+2026-10-19T02:29:24 BAŞLADI 20261019-022922_baseline-gcn_s0 pid=11548 varyant=baseline-gcn seed=0
+2026-10-19T02:30:00 BİTTİ 20261019-022922_baseline-gcn_s0 rc=0 sure=35.3s val_score=61.80000305175781, val_accuracy=61.80000305175781, test_score=60.40000319480896, test_accuracy=60.40000319480896, val_acc_gcn_citeseer=61.80000305175781, test_acc_gcn_citeseer=60.40000319480896
+2026-10-19T02:30:02 BAŞLADI 20261019-023000_baseline-sage_s0 pid=20572 varyant=baseline-sage seed=0
+2026-10-19T02:31:34 BİTTİ 20261019-023000_baseline-sage_s0 rc=0 sure=91.9s val_score=64.000004529953, val_accuracy=64.000004529953, test_score=63.50000500679016, test_accuracy=63.50000500679016, val_acc_sage_citeseer=64.000004529953, test_acc_sage_citeseer=63.50000500679016
+2026-10-19T02:31:37 BAŞLADI 20261019-023134_baseline-resnet_s1 pid=7112 varyant=baseline-resnet seed=1
+2026-10-19T02:32:27 BİTTİ 20261019-023134_baseline-resnet_s1 rc=0 sure=50.7s val_score=51.80000066757202, val_accuracy=51.80000066757202, test_score=45.40000259876251, test_accuracy=45.40000259876251, val_acc_resnet_citeseer=51.80000066757202, test_acc_resnet_citeseer=45.40000259876251
+2026-10-19T02:32:30 BAŞLADI 20261019-023228_baseline-gcn_s1 pid=15900 varyant=baseline-gcn seed=1
+2026-10-19T02:33:05 BİTTİ 20261019-023228_baseline-gcn_s1 rc=0 sure=35.3s val_score=59.00000333786011, val_accuracy=59.00000333786011, test_score=57.50000476837158, test_accuracy=57.50000476837158, val_acc_gcn_citeseer=59.00000333786011, test_acc_gcn_citeseer=57.50000476837158
+2026-10-19T02:33:07 BAŞLADI 20261019-023305_baseline-sage_s1 pid=11828 varyant=baseline-sage seed=1
+2026-10-19T02:34:39 BİTTİ 20261019-023305_baseline-sage_s1 rc=0 sure=92.1s val_score=59.800004959106445, val_accuracy=59.800004959106445, test_score=56.49999976158142, test_accuracy=56.49999976158142, val_acc_sage_citeseer=59.800004959106445, test_acc_sage_citeseer=56.49999976158142
+2026-10-19T02:34:42 BAŞLADI 20261019-023440_baseline-resnet_s2 pid=20088 varyant=baseline-resnet seed=2
+2026-10-19T02:35:33 BİTTİ 20261019-023440_baseline-resnet_s2 rc=0 sure=50.7s val_score=49.60000216960907, val_accuracy=49.60000216960907, test_score=48.500001430511475, test_accuracy=48.500001430511475, val_acc_resnet_citeseer=49.60000216960907, test_acc_resnet_citeseer=48.500001430511475
+2026-10-19T02:35:35 BAŞLADI 20261019-023533_baseline-gcn_s2 pid=9100 varyant=baseline-gcn seed=2
+2026-10-19T02:36:11 BİTTİ 20261019-023533_baseline-gcn_s2 rc=0 sure=35.4s val_score=62.00000047683716, val_accuracy=62.00000047683716, test_score=60.100001096725464, test_accuracy=60.100001096725464, val_acc_gcn_citeseer=62.00000047683716, test_acc_gcn_citeseer=60.100001096725464
+2026-10-19T02:36:13 BAŞLADI 20261019-023611_baseline-sage_s2 pid=21664 varyant=baseline-sage seed=2
+2026-10-19T02:37:45 BİTTİ 20261019-023611_baseline-sage_s2 rc=0 sure=92.2s val_score=64.80000019073486, val_accuracy=64.80000019073486, test_score=63.80000114440918, test_accuracy=63.80000114440918, val_acc_sage_citeseer=64.80000019073486, test_acc_sage_citeseer=63.80000114440918
+2026-10-19T02:37:48 BAŞLADI 20261019-023745_baseline-resnet_s3 pid=13592 varyant=baseline-resnet seed=3
+2026-10-19T02:38:38 BİTTİ 20261019-023745_baseline-resnet_s3 rc=0 sure=50.8s val_score=43.60000193119049, val_accuracy=43.60000193119049, test_score=45.900002121925354, test_accuracy=45.900002121925354, val_acc_resnet_citeseer=43.60000193119049, test_acc_resnet_citeseer=45.900002121925354
+2026-10-19T02:38:41 BAŞLADI 20261019-023839_baseline-gcn_s3 pid=20232 varyant=baseline-gcn seed=3
+2026-10-19T02:39:16 BİTTİ 20261019-023839_baseline-gcn_s3 rc=0 sure=35.5s val_score=60.600000619888306, val_accuracy=60.600000619888306, test_score=60.40000319480896, test_accuracy=60.40000319480896, val_acc_gcn_citeseer=60.600000619888306, test_acc_gcn_citeseer=60.40000319480896
+2026-10-19T02:39:19 BAŞLADI 20261019-023917_baseline-sage_s3 pid=21536 varyant=baseline-sage seed=3
+2026-10-19T02:40:51 BİTTİ 20261019-023917_baseline-sage_s3 rc=0 sure=92.2s val_score=61.000001430511475, val_accuracy=61.000001430511475, test_score=62.10000514984131, test_accuracy=62.10000514984131, val_acc_sage_citeseer=61.000001430511475, test_acc_sage_citeseer=62.10000514984131
+2026-10-19T02:40:53 BAŞLADI 20261019-024051_baseline-resnet_s4 pid=19460 varyant=baseline-resnet seed=4
+2026-10-19T02:41:44 BİTTİ 20261019-024051_baseline-resnet_s4 rc=0 sure=51.0s val_score=52.60000228881836, val_accuracy=52.60000228881836, test_score=52.20000147819519, test_accuracy=52.20000147819519, val_acc_resnet_citeseer=52.60000228881836, test_acc_resnet_citeseer=52.20000147819519
+2026-10-19T02:41:47 BAŞLADI 20261019-024145_baseline-gcn_s4 pid=7800 varyant=baseline-gcn seed=4
+2026-10-19T02:42:22 BİTTİ 20261019-024145_baseline-gcn_s4 rc=0 sure=35.4s val_score=64.20000195503235, val_accuracy=64.20000195503235, test_score=62.40000128746033, test_accuracy=62.40000128746033, val_acc_gcn_citeseer=64.20000195503235, test_acc_gcn_citeseer=62.40000128746033
+2026-10-19T02:42:24 BAŞLADI 20261019-024222_baseline-sage_s4 pid=11384 varyant=baseline-sage seed=4
+2026-10-19T02:43:57 BİTTİ 20261019-024222_baseline-sage_s4 rc=0 sure=92.1s val_score=63.200002908706665, val_accuracy=63.200002908706665, test_score=63.200002908706665, test_accuracy=63.200002908706665, val_acc_sage_citeseer=63.200002908706665, test_acc_sage_citeseer=63.200002908706665
+2026-10-19T02:43:59 BAŞLADI 20261019-024357_baseline-resnet_s0 pid=19712 varyant=baseline-resnet seed=0
+2026-10-19T02:45:15 BİTTİ 20261019-024357_baseline-resnet_s0 rc=0 sure=75.8s val_score=34.375, val_accuracy=34.375, test_score=33.75000059604645, test_accuracy=33.75000059604645, val_acc_resnet_actor=34.375, test_acc_resnet_actor=33.75000059604645
+2026-10-19T02:45:17 BAŞLADI 20261019-024515_baseline-gcn_s0 pid=9436 varyant=baseline-gcn seed=0
+2026-10-19T02:45:58 BİTTİ 20261019-024515_baseline-gcn_s0 rc=0 sure=40.7s val_score=30.46875, val_accuracy=30.46875, test_score=29.47368621826172, test_accuracy=29.47368621826172, val_acc_gcn_actor=30.46875, test_acc_gcn_actor=29.47368621826172
+2026-10-19T02:46:00 BAŞLADI 20261019-024558_baseline-sage_s0 pid=2968 varyant=baseline-sage seed=0
+2026-10-19T02:49:02 BİTTİ 20261019-024558_baseline-sage_s0 rc=0 sure=181.4s val_score=35.81414520740509, val_accuracy=35.81414520740509, test_score=35.72368621826172, test_accuracy=35.72368621826172, val_acc_sage_actor=35.81414520740509, test_acc_sage_actor=35.72368621826172
+2026-10-19T02:49:04 BAŞLADI 20261019-024902_baseline-resnet_s1 pid=12864 varyant=baseline-resnet seed=1
+2026-10-19T02:50:20 BİTTİ 20261019-024902_baseline-resnet_s1 rc=0 sure=75.5s val_score=34.457236528396606, val_accuracy=34.457236528396606, test_score=32.434213161468506, test_accuracy=32.434213161468506, val_acc_resnet_actor=34.457236528396606, test_acc_resnet_actor=32.434213161468506
+2026-10-19T02:50:22 BAŞLADI 20261019-025020_baseline-gcn_s1 pid=15728 varyant=baseline-gcn seed=1
+2026-10-19T02:51:03 BİTTİ 20261019-025020_baseline-gcn_s1 rc=0 sure=40.9s val_score=28.289473056793213, val_accuracy=28.289473056793213, test_score=28.81579101085663, test_accuracy=28.81579101085663, val_acc_gcn_actor=28.289473056793213, test_acc_gcn_actor=28.81579101085663
+2026-10-19T02:51:05 BAŞLADI 20261019-025103_baseline-sage_s1 pid=14112 varyant=baseline-sage seed=1
+2026-10-19T02:54:07 BİTTİ 20261019-025103_baseline-sage_s1 rc=0 sure=181.3s val_score=37.047699093818665, val_accuracy=37.047699093818665, test_score=36.97368502616882, test_accuracy=36.97368502616882, val_acc_sage_actor=37.047699093818665, test_acc_sage_actor=36.97368502616882
+2026-10-19T02:54:09 BAŞLADI 20261019-025407_baseline-resnet_s2 pid=17796 varyant=baseline-resnet seed=2
+2026-10-19T02:55:25 BİTTİ 20261019-025407_baseline-resnet_s2 rc=0 sure=75.5s val_score=34.21052694320679, val_accuracy=34.21052694320679, test_score=33.42105448246002, test_accuracy=33.42105448246002, val_acc_resnet_actor=34.21052694320679, test_acc_resnet_actor=33.42105448246002
+2026-10-19T02:55:27 BAŞLADI 20261019-025525_baseline-gcn_s2 pid=21248 varyant=baseline-gcn seed=2
+2026-10-19T02:56:08 BİTTİ 20261019-025525_baseline-gcn_s2 rc=0 sure=40.7s val_score=31.291118264198303, val_accuracy=31.291118264198303, test_score=31.644737720489502, test_accuracy=31.644737720489502, val_acc_gcn_actor=31.291118264198303, test_acc_gcn_actor=31.644737720489502
+2026-10-19T02:56:10 BAŞLADI 20261019-025608_baseline-sage_s2 pid=16252 varyant=baseline-sage seed=2
+2026-10-19T02:59:11 BİTTİ 20261019-025608_baseline-sage_s2 rc=0 sure=181.1s val_score=38.610199093818665, val_accuracy=38.610199093818665, test_score=35.98684370517731, test_accuracy=35.98684370517731, val_acc_sage_actor=38.610199093818665, test_acc_sage_actor=35.98684370517731
+2026-10-19T02:59:14 BAŞLADI 20261019-025912_baseline-resnet_s3 pid=4240 varyant=baseline-resnet seed=3
+2026-10-19T03:00:29 BİTTİ 20261019-025912_baseline-resnet_s3 rc=0 sure=75.5s val_score=33.922699093818665, val_accuracy=33.922699093818665, test_score=33.61842334270477, test_accuracy=33.61842334270477, val_acc_resnet_actor=33.922699093818665, test_acc_resnet_actor=33.61842334270477
+2026-10-19T03:00:32 BAŞLADI 20261019-030029_baseline-gcn_s3 pid=14384 varyant=baseline-gcn seed=3
+2026-10-19T03:01:12 BİTTİ 20261019-030029_baseline-gcn_s3 rc=0 sure=40.7s val_score=31.702303886413574, val_accuracy=31.702303886413574, test_score=30.263158679008484, test_accuracy=30.263158679008484, val_acc_gcn_actor=31.702303886413574, test_acc_gcn_actor=30.263158679008484
+2026-10-19T03:01:15 BAŞLADI 20261019-030113_baseline-sage_s3 pid=15368 varyant=baseline-sage seed=3
+2026-10-19T03:04:16 BİTTİ 20261019-030113_baseline-sage_s3 rc=0 sure=181.2s val_score=37.37664520740509, val_accuracy=37.37664520740509, test_score=38.026317954063416, test_accuracy=38.026317954063416, val_acc_sage_actor=37.37664520740509, test_acc_sage_actor=38.026317954063416
+2026-10-19T03:04:18 BAŞLADI 20261019-030416_baseline-resnet_s4 pid=5432 varyant=baseline-resnet seed=4
+2026-10-19T03:05:34 BİTTİ 20261019-030416_baseline-resnet_s4 rc=0 sure=75.5s val_score=33.6348682641983, val_accuracy=33.6348682641983, test_score=31.973686814308167, test_accuracy=31.973686814308167, val_acc_resnet_actor=33.6348682641983, test_acc_resnet_actor=31.973686814308167
+2026-10-19T03:05:36 BAŞLADI 20261019-030534_baseline-gcn_s4 pid=20280 varyant=baseline-gcn seed=4
+2026-10-19T03:06:17 BİTTİ 20261019-030534_baseline-gcn_s4 rc=0 sure=40.7s val_score=30.87993562221527, val_accuracy=30.87993562221527, test_score=29.868420958518982, test_accuracy=29.868420958518982, val_acc_gcn_actor=30.87993562221527, test_acc_gcn_actor=29.868420958518982
+2026-10-19T03:06:19 BAŞLADI 20261019-030617_baseline-sage_s4 pid=17500 varyant=baseline-sage seed=4
+2026-10-19T03:09:21 BİTTİ 20261019-030617_baseline-sage_s4 rc=0 sure=181.3s val_score=36.6776317358017, val_accuracy=36.6776317358017, test_score=35.72368621826172, test_accuracy=35.72368621826172, val_acc_sage_actor=36.6776317358017, test_acc_sage_actor=35.72368621826172
+2026-10-19T03:09:23 BAŞLADI 20261019-030921_baseline-resnet_s0 pid=17420 varyant=baseline-resnet seed=0
+2026-10-19T03:10:42 BİTTİ 20261019-030921_baseline-resnet_s0 rc=0 sure=78.5s val_score=90.91503620147705, val_accuracy=90.91503620147705, test_score=91.49770736694336, test_accuracy=91.49770736694336, val_acc_resnet_amazon_photo=90.91503620147705, test_acc_resnet_amazon_photo=91.49770736694336
+2026-10-19T03:10:44 BAŞLADI 20261019-031042_baseline-gcn_s0 pid=7836 varyant=baseline-gcn seed=0
+2026-10-19T03:11:32 BİTTİ 20261019-031042_baseline-gcn_s0 rc=0 sure=48.3s val_score=94.96732354164124, val_accuracy=94.96732354164124, test_score=94.17920112609863, test_accuracy=94.17920112609863, val_acc_gcn_amazon_photo=94.96732354164124, test_acc_gcn_amazon_photo=94.17920112609863
+2026-10-19T03:11:35 BAŞLADI 20261019-031133_baseline-sage_s0 pid=19028 varyant=baseline-sage seed=0
+2026-10-19T03:14:58 BİTTİ 20261019-031133_baseline-sage_s0 rc=0 sure=203.4s val_score=95.29411792755127, val_accuracy=95.29411792755127, test_score=94.89862322807312, test_accuracy=94.89862322807312, val_acc_sage_amazon_photo=95.29411792755127, test_acc_sage_amazon_photo=94.89862322807312
+2026-10-19T03:15:01 BAŞLADI 20261019-031459_baseline-resnet_s1 pid=9760 varyant=baseline-resnet seed=1
+2026-10-19T03:16:19 BİTTİ 20261019-031459_baseline-resnet_s1 rc=0 sure=78.6s val_score=90.0653600692749, val_accuracy=90.0653600692749, test_score=90.5166745185852, test_accuracy=90.5166745185852, val_acc_resnet_amazon_photo=90.0653600692749, test_acc_resnet_amazon_photo=90.5166745185852
+2026-10-19T03:16:22 BAŞLADI 20261019-031620_baseline-gcn_s1 pid=12580 varyant=baseline-gcn seed=1
+2026-10-19T03:17:11 BİTTİ 20261019-031620_baseline-gcn_s1 rc=0 sure=48.8s val_score=95.03268003463745, val_accuracy=95.03268003463745, test_score=94.44080591201782, test_accuracy=94.44080591201782, val_acc_gcn_amazon_photo=95.03268003463745, test_acc_gcn_amazon_photo=94.44080591201782
+2026-10-19T03:17:13 BAŞLADI 20261019-031711_baseline-sage_s1 pid=6448 varyant=baseline-sage seed=1
+2026-10-19T03:20:37 BİTTİ 20261019-031711_baseline-sage_s1 rc=0 sure=203.7s val_score=95.35948038101196, val_accuracy=95.35948038101196, test_score=95.16023397445679, test_accuracy=95.16023397445679, val_acc_sage_amazon_photo=95.35948038101196, test_acc_sage_amazon_photo=95.16023397445679
+2026-10-19T03:20:39 BAŞLADI 20261019-032037_baseline-resnet_s2 pid=11988 varyant=baseline-resnet seed=2
+2026-10-19T03:21:58 BİTTİ 20261019-032037_baseline-resnet_s2 rc=0 sure=78.4s val_score=92.67973899841309, val_accuracy=92.67973899841309, test_score=91.03989005088806, test_accuracy=91.03989005088806, val_acc_resnet_amazon_photo=92.67973899841309, test_acc_resnet_amazon_photo=91.03989005088806
+2026-10-19T03:22:00 BAŞLADI 20261019-032158_baseline-gcn_s2 pid=11808 varyant=baseline-gcn seed=2
+2026-10-19T03:22:49 BİTTİ 20261019-032158_baseline-gcn_s2 rc=0 sure=48.4s val_score=96.01307511329651, val_accuracy=96.01307511329651, test_score=95.02942562103271, test_accuracy=95.02942562103271, val_acc_gcn_amazon_photo=96.01307511329651, test_acc_gcn_amazon_photo=95.02942562103271
+2026-10-19T03:22:51 BAŞLADI 20261019-032249_baseline-sage_s2 pid=6720 varyant=baseline-sage seed=2
+2026-10-19T03:26:14 BİTTİ 20261019-032249_baseline-sage_s2 rc=0 sure=203.5s val_score=96.01307511329651, val_accuracy=96.01307511329651, test_score=95.61804533004761, test_accuracy=95.61804533004761, val_acc_sage_amazon_photo=96.01307511329651, test_acc_sage_amazon_photo=95.61804533004761
+2026-10-19T03:26:17 BAŞLADI 20261019-032615_baseline-resnet_s3 pid=12668 varyant=baseline-resnet seed=3
+2026-10-19T03:27:35 BİTTİ 20261019-032615_baseline-resnet_s3 rc=0 sure=78.4s val_score=91.83006882667542, val_accuracy=91.83006882667542, test_score=91.23609662055969, test_accuracy=91.23609662055969, val_acc_resnet_amazon_photo=91.83006882667542, test_acc_resnet_amazon_photo=91.23609662055969
+2026-10-19T03:27:38 BAŞLADI 20261019-032736_baseline-gcn_s3 pid=21920 varyant=baseline-gcn seed=3
+2026-10-19T03:28:26 BİTTİ 20261019-032736_baseline-gcn_s3 rc=0 sure=48.2s val_score=95.55555582046509, val_accuracy=95.55555582046509, test_score=94.37540769577026, test_accuracy=94.37540769577026, val_acc_gcn_amazon_photo=95.55555582046509, test_acc_gcn_amazon_photo=94.37540769577026
+2026-10-19T03:28:28 BAŞLADI 20261019-032826_baseline-sage_s3 pid=2116 varyant=baseline-sage seed=3
+2026-10-19T03:31:52 BİTTİ 20261019-032826_baseline-sage_s3 rc=0 sure=203.6s val_score=96.53595089912415, val_accuracy=96.53595089912415, test_score=94.89862322807312, test_accuracy=94.89862322807312, val_acc_sage_amazon_photo=96.53595089912415, test_acc_sage_amazon_photo=94.89862322807312
+2026-10-19T03:31:54 BAŞLADI 20261019-033152_baseline-resnet_s4 pid=9096 varyant=baseline-resnet seed=4
+2026-10-19T03:33:13 BİTTİ 20261019-033152_baseline-resnet_s4 rc=0 sure=78.7s val_score=92.67973899841309, val_accuracy=92.67973899841309, test_score=91.1052942276001, test_accuracy=91.1052942276001, val_acc_resnet_amazon_photo=92.67973899841309, test_acc_resnet_amazon_photo=91.1052942276001
+2026-10-19T03:33:15 BAŞLADI 20261019-033313_baseline-gcn_s4 pid=7572 varyant=baseline-gcn seed=4
+2026-10-19T03:34:04 BİTTİ 20261019-033313_baseline-gcn_s4 rc=0 sure=48.2s val_score=95.35948038101196, val_accuracy=95.35948038101196, test_score=94.24459934234619, test_accuracy=94.24459934234619, val_acc_gcn_amazon_photo=95.35948038101196, test_acc_gcn_amazon_photo=94.24459934234619
+2026-10-19T03:34:06 BAŞLADI 20261019-033404_baseline-sage_s4 pid=18964 varyant=baseline-sage seed=4
+2026-10-19T03:37:30 BİTTİ 20261019-033404_baseline-sage_s4 rc=0 sure=203.7s val_score=95.49019932746887, val_accuracy=95.49019932746887, test_score=95.35644054412842, test_accuracy=95.35644054412842, val_acc_sage_amazon_photo=95.49019932746887, test_acc_sage_amazon_photo=95.35644054412842
+2026-10-19T03:37:32 BAŞLADI 20261019-033730_baseline-resnet_s0 pid=12392 varyant=baseline-resnet seed=0
+2026-10-19T03:39:15 BİTTİ 20261019-033730_baseline-resnet_s0 rc=0 sure=103.2s val_score=74.61842894554138, val_accuracy=74.61842894554138, test_score=72.46450781822205, test_accuracy=72.46450781822205, val_acc_resnet_wikics=74.61842894554138, test_acc_resnet_wikics=72.46450781822205
+2026-10-19T03:39:18 BAŞLADI 20261019-033916_baseline-gcn_s0 pid=6816 varyant=baseline-gcn seed=0
+2026-10-19T03:40:18 BİTTİ 20261019-033916_baseline-gcn_s0 rc=0 sure=59.6s val_score=81.34539723396301, val_accuracy=81.34539723396301, test_score=78.8609504699707, test_accuracy=78.8609504699707, val_acc_gcn_wikics=81.34539723396301, test_acc_gcn_wikics=78.8609504699707
+2026-10-19T03:40:20 BAŞLADI 20261019-034018_baseline-sage_s0 pid=1656 varyant=baseline-sage seed=0
+2026-10-19T03:45:28 BİTTİ 20261019-034018_baseline-sage_s0 rc=0 sure=308.0s val_score=82.36292004585266, val_accuracy=82.36292004585266, test_score=78.75833511352539, test_accuracy=78.75833511352539, val_acc_sage_wikics=82.36292004585266, test_acc_sage_wikics=78.75833511352539
+2026-10-19T03:45:30 BAŞLADI 20261019-034528_baseline-resnet_s1 pid=6604 varyant=baseline-resnet seed=1
+2026-10-19T03:47:14 BİTTİ 20261019-034528_baseline-resnet_s1 rc=0 sure=103.3s val_score=75.12719631195068, val_accuracy=75.12719631195068, test_score=73.78142476081848, test_accuracy=73.78142476081848, val_acc_resnet_wikics=75.12719631195068, test_acc_resnet_wikics=73.78142476081848
+2026-10-19T03:47:16 BAŞLADI 20261019-034714_baseline-gcn_s1 pid=9032 varyant=baseline-gcn seed=1
+2026-10-19T03:48:16 BİTTİ 20261019-034714_baseline-gcn_s1 rc=0 sure=59.7s val_score=80.94969391822815, val_accuracy=80.94969391822815, test_score=78.05712223052979, test_accuracy=78.05712223052979, val_acc_gcn_wikics=80.94969391822815, test_acc_gcn_wikics=78.05712223052979
+2026-10-19T03:48:18 BAŞLADI 20261019-034816_baseline-sage_s1 pid=18492 varyant=baseline-sage seed=1
+2026-10-19T03:53:26 BİTTİ 20261019-034816_baseline-sage_s1 rc=0 sure=308.0s val_score=81.06275200843811, val_accuracy=81.06275200843811, test_score=78.80964279174805, test_accuracy=78.80964279174805, val_acc_sage_wikics=81.06275200843811, test_acc_sage_wikics=78.80964279174805
+2026-10-19T03:53:29 BAŞLADI 20261019-035327_baseline-resnet_s2 pid=17704 varyant=baseline-resnet seed=2
+2026-10-19T03:55:12 BİTTİ 20261019-035327_baseline-resnet_s2 rc=0 sure=103.3s val_score=74.10966753959656, val_accuracy=74.10966753959656, test_score=73.54198694229126, test_accuracy=73.54198694229126, val_acc_resnet_wikics=74.10966753959656, test_acc_resnet_wikics=73.54198694229126
+2026-10-19T03:55:14 BAŞLADI 20261019-035512_baseline-gcn_s2 pid=18484 varyant=baseline-gcn seed=2
+2026-10-19T03:56:14 BİTTİ 20261019-035512_baseline-gcn_s2 rc=0 sure=59.6s val_score=80.15828728675842, val_accuracy=80.15828728675842, test_score=78.8609504699707, test_accuracy=78.8609504699707, val_acc_gcn_wikics=80.15828728675842, test_acc_gcn_wikics=78.8609504699707
+2026-10-19T03:56:16 BAŞLADI 20261019-035614_baseline-sage_s2 pid=18060 varyant=baseline-sage seed=2
+2026-10-19T04:01:25 BİTTİ 20261019-035614_baseline-sage_s2 rc=0 sure=308.1s val_score=81.51498436927795, val_accuracy=81.51498436927795, test_score=79.44244742393494, test_accuracy=79.44244742393494, val_acc_sage_wikics=81.51498436927795, test_acc_sage_wikics=79.44244742393494
+2026-10-19T04:01:27 BAŞLADI 20261019-040125_baseline-resnet_s3 pid=10124 varyant=baseline-resnet seed=3
+2026-10-19T04:03:10 BİTTİ 20261019-040125_baseline-resnet_s3 rc=0 sure=103.4s val_score=74.39231276512146, val_accuracy=74.39231276512146, test_score=72.03693985939026, test_accuracy=72.03693985939026, val_acc_resnet_wikics=74.39231276512146, test_acc_resnet_wikics=72.03693985939026
+2026-10-19T04:03:13 BAŞLADI 20261019-040311_baseline-gcn_s3 pid=7256 varyant=baseline-gcn seed=3
+2026-10-19T04:04:12 BİTTİ 20261019-040311_baseline-gcn_s3 rc=0 sure=59.7s val_score=78.80158424377441, val_accuracy=78.80158424377441, test_score=77.80057787895203, test_accuracy=77.80057787895203, val_acc_gcn_wikics=78.80158424377441, test_acc_gcn_wikics=77.80057787895203
+2026-10-19T04:04:15 BAŞLADI 20261019-040413_baseline-sage_s3 pid=14116 varyant=baseline-sage seed=3
+2026-10-19T04:09:23 BİTTİ 20261019-040413_baseline-sage_s3 rc=0 sure=307.7s val_score=80.78010678291321, val_accuracy=80.78010678291321, test_score=77.44142413139343, test_accuracy=77.44142413139343, val_acc_sage_wikics=80.78010678291321, test_acc_sage_wikics=77.44142413139343
+2026-10-19T04:09:25 BAŞLADI 20261019-040923_baseline-resnet_s4 pid=19416 varyant=baseline-resnet seed=4
+2026-10-19T04:11:08 BİTTİ 20261019-040923_baseline-resnet_s4 rc=0 sure=103.1s val_score=74.7880220413208, val_accuracy=74.7880220413208, test_score=72.97759652137756, test_accuracy=72.97759652137756, val_acc_resnet_wikics=74.7880220413208, test_acc_resnet_wikics=72.97759652137756
+2026-10-19T04:11:11 BAŞLADI 20261019-041108_baseline-gcn_s4 pid=11488 varyant=baseline-gcn seed=4
+2026-10-19T04:12:10 BİTTİ 20261019-041108_baseline-gcn_s4 rc=0 sure=59.7s val_score=80.89316487312317, val_accuracy=80.89316487312317, test_score=78.57020497322083, test_accuracy=78.57020497322083, val_acc_gcn_wikics=80.89316487312317, test_acc_gcn_wikics=78.57020497322083
+2026-10-19T04:12:13 BAŞLADI 20261019-041211_baseline-sage_s4 pid=13256 varyant=baseline-sage seed=4
+2026-10-19T04:17:20 BİTTİ 20261019-041211_baseline-sage_s4 rc=0 sure=307.8s val_score=80.72357773780823, val_accuracy=80.72357773780823, test_score=78.82674932479858, test_accuracy=78.82674932479858, val_acc_sage_wikics=80.72357773780823, test_acc_sage_wikics=78.82674932479858
+2026-10-19T04:17:23 BAŞLADI 20261019-041721_baseline-resnet_s0 pid=13500 varyant=baseline-resnet seed=0
+2026-10-19T04:20:16 BİTTİ 20261019-041721_baseline-resnet_s0 rc=0 sure=173.4s val_score=73.4000027179718, val_accuracy=73.4000027179718, test_score=66.80000424385071, test_accuracy=66.80000424385071, val_acc_resnet_pubmed=73.4000027179718, test_acc_resnet_pubmed=66.80000424385071
+2026-10-19T04:20:19 BAŞLADI 20261019-042017_baseline-gcn_s0 pid=16952 varyant=baseline-gcn seed=0
+2026-10-19T04:21:43 BİTTİ 20261019-042017_baseline-gcn_s0 rc=0 sure=84.6s val_score=72.40000367164612, val_accuracy=72.40000367164612, test_score=67.00000166893005, test_accuracy=67.00000166893005, val_acc_gcn_pubmed=72.40000367164612, test_acc_gcn_pubmed=67.00000166893005
+2026-10-19T04:21:46 BAŞLADI 20261019-042144_baseline-sage_s0 pid=1660 varyant=baseline-sage seed=0
+2026-10-19T04:29:01 BİTTİ 20261019-042144_baseline-sage_s0 rc=0 sure=435.6s val_score=77.00000405311584, val_accuracy=77.00000405311584, test_score=74.30000305175781, test_accuracy=74.30000305175781, val_acc_sage_pubmed=77.00000405311584, test_acc_sage_pubmed=74.30000305175781
+2026-10-19T04:29:04 BAŞLADI 20261019-042902_baseline-resnet_s1 pid=14644 varyant=baseline-resnet seed=1
+2026-10-19T04:31:57 BİTTİ 20261019-042902_baseline-resnet_s1 rc=0 sure=173.3s val_score=67.20000505447388, val_accuracy=67.20000505447388, test_score=65.6000018119812, test_accuracy=65.6000018119812, val_acc_resnet_pubmed=67.20000505447388, test_acc_resnet_pubmed=65.6000018119812
+2026-10-19T04:31:59 BAŞLADI 20261019-043157_baseline-gcn_s1 pid=260 varyant=baseline-gcn seed=1
+2026-10-19T04:33:24 BİTTİ 20261019-043157_baseline-gcn_s1 rc=0 sure=84.7s val_score=76.00000500679016, val_accuracy=76.00000500679016, test_score=70.90000510215759, test_accuracy=70.90000510215759, val_acc_gcn_pubmed=76.00000500679016, test_acc_gcn_pubmed=70.90000510215759
+2026-10-19T04:33:26 BAŞLADI 20261019-043324_baseline-sage_s1 pid=20912 varyant=baseline-sage seed=1
+2026-10-19T04:40:41 BİTTİ 20261019-043324_baseline-sage_s1 rc=0 sure=434.9s val_score=76.80000066757202, val_accuracy=76.80000066757202, test_score=71.90000414848328, test_accuracy=71.90000414848328, val_acc_sage_pubmed=76.80000066757202, test_acc_sage_pubmed=71.90000414848328
+2026-10-19T04:40:44 BAŞLADI 20261019-044042_baseline-resnet_s2 pid=21768 varyant=baseline-resnet seed=2
+2026-10-19T04:43:37 BİTTİ 20261019-044042_baseline-resnet_s2 rc=0 sure=173.4s val_score=67.60000586509705, val_accuracy=67.60000586509705, test_score=66.60000085830688, test_accuracy=66.60000085830688, val_acc_resnet_pubmed=67.60000586509705, test_acc_resnet_pubmed=66.60000085830688
+2026-10-19T04:43:40 BAŞLADI 20261019-044338_baseline-gcn_s2 pid=16068 varyant=baseline-gcn seed=2
+2026-10-19T04:45:04 BİTTİ 20261019-044338_baseline-gcn_s2 rc=0 sure=84.6s val_score=73.60000610351562, val_accuracy=73.60000610351562, test_score=75.20000338554382, test_accuracy=75.20000338554382, val_acc_gcn_pubmed=73.60000610351562, test_acc_gcn_pubmed=75.20000338554382
+2026-10-19T04:45:07 BAŞLADI 20261019-044505_baseline-sage_s2 pid=13324 varyant=baseline-sage seed=2
+2026-10-19T04:52:22 BİTTİ 20261019-044505_baseline-sage_s2 rc=0 sure=434.9s val_score=77.80000567436218, val_accuracy=77.80000567436218, test_score=78.50000262260437, test_accuracy=78.50000262260437, val_acc_sage_pubmed=77.80000567436218, test_acc_sage_pubmed=78.50000262260437
+2026-10-19T04:52:24 BAŞLADI 20261019-045222_baseline-resnet_s3 pid=8472 varyant=baseline-resnet seed=3
+2026-10-19T04:55:17 BİTTİ 20261019-045222_baseline-resnet_s3 rc=0 sure=173.5s val_score=69.40000057220459, val_accuracy=69.40000057220459, test_score=65.40000438690186, test_accuracy=65.40000438690186, val_acc_resnet_pubmed=69.40000057220459, test_acc_resnet_pubmed=65.40000438690186
+2026-10-19T04:55:20 BAŞLADI 20261019-045518_baseline-gcn_s3 pid=17392 varyant=baseline-gcn seed=3
+2026-10-19T04:56:44 BİTTİ 20261019-045518_baseline-gcn_s3 rc=0 sure=84.4s val_score=73.00000190734863, val_accuracy=73.00000190734863, test_score=71.70000076293945, test_accuracy=71.70000076293945, val_acc_gcn_pubmed=73.00000190734863, test_acc_gcn_pubmed=71.70000076293945
+2026-10-19T04:56:47 BAŞLADI 20261019-045645_baseline-sage_s3 pid=13144 varyant=baseline-sage seed=3
+2026-10-19T05:04:02 BİTTİ 20261019-045645_baseline-sage_s3 rc=0 sure=435.1s val_score=74.40000176429749, val_accuracy=74.40000176429749, test_score=71.00000381469727, test_accuracy=71.00000381469727, val_acc_sage_pubmed=74.40000176429749, test_acc_sage_pubmed=71.00000381469727
+2026-10-19T05:04:04 BAŞLADI 20261019-050402_baseline-resnet_s4 pid=21236 varyant=baseline-resnet seed=4
+2026-10-19T05:06:58 BİTTİ 20261019-050402_baseline-resnet_s4 rc=0 sure=173.5s val_score=72.80000448226929, val_accuracy=72.80000448226929, test_score=73.90000224113464, test_accuracy=73.90000224113464, val_acc_resnet_pubmed=72.80000448226929, test_acc_resnet_pubmed=73.90000224113464
+2026-10-19T05:07:00 BAŞLADI 20261019-050658_baseline-gcn_s4 pid=10564 varyant=baseline-gcn seed=4
+2026-10-19T05:08:25 BİTTİ 20261019-050658_baseline-gcn_s4 rc=0 sure=84.5s val_score=75.80000162124634, val_accuracy=75.80000162124634, test_score=77.50000357627869, test_accuracy=77.50000357627869, val_acc_gcn_pubmed=75.80000162124634, test_acc_gcn_pubmed=77.50000357627869
+2026-10-19T05:08:27 BAŞLADI 20261019-050825_baseline-sage_s4 pid=16624 varyant=baseline-sage seed=4
+2026-10-19T05:15:43 BİTTİ 20261019-050825_baseline-sage_s4 rc=0 sure=435.4s val_score=76.80000066757202, val_accuracy=76.80000066757202, test_score=76.500004529953, test_accuracy=76.500004529953, val_acc_sage_pubmed=76.80000066757202, test_acc_sage_pubmed=76.500004529953
+2026-10-19T05:15:45 BAŞLADI 20261019-051543_baseline-resnet_s0 pid=16260 varyant=baseline-resnet seed=0
+2026-10-19T05:17:59 BİTTİ 20261019-051543_baseline-resnet_s0 rc=0 sure=134.4s val_score=85.70908904075623, val_accuracy=85.70908904075623, test_score=85.70908904075623, test_accuracy=85.70908904075623, val_acc_resnet_amazon_computers=85.70908904075623, test_acc_resnet_amazon_computers=85.70908904075623
+2026-10-19T05:18:02 BAŞLADI 20261019-051800_baseline-gcn_s0 pid=856 varyant=baseline-gcn seed=0
+2026-10-19T05:19:26 BİTTİ 20261019-051800_baseline-gcn_s0 rc=0 sure=83.9s val_score=92.14545488357544, val_accuracy=92.14545488357544, test_score=91.56363606452942, test_accuracy=91.56363606452942, val_acc_gcn_amazon_computers=92.14545488357544, test_acc_gcn_amazon_computers=91.56363606452942
+2026-10-19T05:19:28 BAŞLADI 20261019-051926_baseline-sage_s0 pid=11220 varyant=baseline-sage seed=0
+2026-10-19T05:25:50 BİTTİ 20261019-051926_baseline-sage_s0 rc=0 sure=382.0s val_score=92.25454330444336, val_accuracy=92.25454330444336, test_score=92.54544973373413, test_accuracy=92.54544973373413, val_acc_sage_amazon_computers=92.25454330444336, test_acc_sage_amazon_computers=92.54544973373413
+2026-10-19T05:25:53 BAŞLADI 20261019-052551_baseline-resnet_s1 pid=21176 varyant=baseline-resnet seed=1
+2026-10-19T05:28:07 BİTTİ 20261019-052551_baseline-resnet_s1 rc=0 sure=134.6s val_score=85.49090623855591, val_accuracy=85.49090623855591, test_score=84.79999899864197, test_accuracy=84.79999899864197, val_acc_resnet_amazon_computers=85.49090623855591, test_acc_resnet_amazon_computers=84.79999899864197
+2026-10-19T05:28:10 BAŞLADI 20261019-052808_baseline-gcn_s1 pid=15724 varyant=baseline-gcn seed=1
+2026-10-19T05:29:34 BİTTİ 20261019-052808_baseline-gcn_s1 rc=0 sure=83.8s val_score=91.92727208137512, val_accuracy=91.92727208137512, test_score=91.99999570846558, test_accuracy=91.99999570846558, val_acc_gcn_amazon_computers=91.92727208137512, test_acc_gcn_amazon_computers=91.99999570846558
+2026-10-19T05:29:36 BAŞLADI 20261019-052934_baseline-sage_s1 pid=2580 varyant=baseline-sage seed=1
+2026-10-19T05:35:58 BİTTİ 20261019-052934_baseline-sage_s1 rc=0 sure=382.4s val_score=92.47272610664368, val_accuracy=92.47272610664368, test_score=91.20000004768372, test_accuracy=91.20000004768372, val_acc_sage_amazon_computers=92.47272610664368, test_acc_sage_amazon_computers=91.20000004768372
+2026-10-19T05:36:01 BAŞLADI 20261019-053559_baseline-resnet_s2 pid=22164 varyant=baseline-resnet seed=2
+2026-10-19T05:38:15 BİTTİ 20261019-053559_baseline-resnet_s2 rc=0 sure=134.3s val_score=84.94545221328735, val_accuracy=84.94545221328735, test_score=84.94545221328735, test_accuracy=84.94545221328735, val_acc_resnet_amazon_computers=84.94545221328735, test_acc_resnet_amazon_computers=84.94545221328735
+2026-10-19T05:38:18 BAŞLADI 20261019-053816_baseline-gcn_s2 pid=21880 varyant=baseline-gcn seed=2
+2026-10-19T05:39:41 BİTTİ 20261019-053816_baseline-gcn_s2 rc=0 sure=83.7s val_score=91.30908846855164, val_accuracy=91.30908846855164, test_score=91.56363606452942, test_accuracy=91.56363606452942, val_acc_gcn_amazon_computers=91.30908846855164, test_acc_gcn_amazon_computers=91.56363606452942
+2026-10-19T05:39:44 BAŞLADI 20261019-053942_baseline-sage_s2 pid=20380 varyant=baseline-sage seed=2
+2026-10-19T05:46:06 BİTTİ 20261019-053942_baseline-sage_s2 rc=0 sure=382.0s val_score=91.2363588809967, val_accuracy=91.2363588809967, test_score=92.36363172531128, test_accuracy=92.36363172531128, val_acc_sage_amazon_computers=91.2363588809967, test_acc_sage_amazon_computers=92.36363172531128
+2026-10-19T05:46:08 BAŞLADI 20261019-054606_baseline-resnet_s3 pid=11608 varyant=baseline-resnet seed=3
+2026-10-19T05:48:22 BİTTİ 20261019-054606_baseline-resnet_s3 rc=0 sure=134.2s val_score=85.01818180084229, val_accuracy=85.01818180084229, test_score=85.45454144477844, test_accuracy=85.45454144477844, val_acc_resnet_amazon_computers=85.01818180084229, test_acc_resnet_amazon_computers=85.45454144477844
+2026-10-19T05:48:25 BAŞLADI 20261019-054823_baseline-gcn_s3 pid=18836 varyant=baseline-gcn seed=3
+2026-10-19T05:49:49 BİTTİ 20261019-054823_baseline-gcn_s3 rc=0 sure=83.8s val_score=92.18181371688843, val_accuracy=92.18181371688843, test_score=91.7090892791748, test_accuracy=91.7090892791748, val_acc_gcn_amazon_computers=92.18181371688843, test_acc_gcn_amazon_computers=91.7090892791748
+2026-10-19T05:49:51 BAŞLADI 20261019-054949_baseline-sage_s3 pid=15964 varyant=baseline-sage seed=3
+2026-10-19T05:56:13 BİTTİ 20261019-054949_baseline-sage_s3 rc=0 sure=382.3s val_score=91.3454532623291, val_accuracy=91.3454532623291, test_score=91.27272367477417, test_accuracy=91.27272367477417, val_acc_sage_amazon_computers=91.3454532623291, test_acc_sage_amazon_computers=91.27272367477417
+2026-10-19T05:56:16 BAŞLADI 20261019-055614_baseline-resnet_s4 pid=14384 varyant=baseline-resnet seed=4
+2026-10-19T05:58:30 BİTTİ 20261019-055614_baseline-resnet_s4 rc=0 sure=134.0s val_score=84.14545059204102, val_accuracy=84.14545059204102, test_score=85.6363594532013, test_accuracy=85.6363594532013, val_acc_resnet_amazon_computers=84.14545059204102, test_acc_resnet_amazon_computers=85.6363594532013
+2026-10-19T05:58:32 BAŞLADI 20261019-055830_baseline-gcn_s4 pid=2912 varyant=baseline-gcn seed=4
+2026-10-19T05:59:56 BİTTİ 20261019-055830_baseline-gcn_s4 rc=0 sure=83.9s val_score=91.2363588809967, val_accuracy=91.2363588809967, test_score=91.63635969161987, test_accuracy=91.63635969161987, val_acc_gcn_amazon_computers=91.2363588809967, test_acc_gcn_amazon_computers=91.63635969161987
+2026-10-19T05:59:59 BAŞLADI 20261019-055957_baseline-sage_s4 pid=2240 varyant=baseline-sage seed=4
+2026-10-19T06:06:21 BİTTİ 20261019-055957_baseline-sage_s4 rc=0 sure=382.5s val_score=91.30908846855164, val_accuracy=91.30908846855164, test_score=91.49090647697449, test_accuracy=91.49090647697449, val_acc_sage_amazon_computers=91.30908846855164, test_acc_sage_amazon_computers=91.49090647697449
+2026-10-19T06:06:24 BAŞLADI 20261019-060621_baseline-resnet_s0 pid=20804 varyant=baseline-resnet seed=0
+2026-10-19T06:08:07 BİTTİ 20261019-060621_baseline-resnet_s0 rc=0 sure=103.2s val_score=73.42917737597232, val_roc_auc=73.42917737597232, test_score=71.81566525408792, test_roc_auc=71.81566525408792, val_auc_resnet_tolokers=73.42917737597232, test_auc_resnet_tolokers=71.81566525408792
+2026-10-19T06:08:09 BAŞLADI 20261019-060807_baseline-gcn_s0 pid=2972 varyant=baseline-gcn seed=0
+2026-10-19T06:09:22 BİTTİ 20261019-060807_baseline-gcn_s0 rc=0 sure=72.6s val_score=80.02644909973945, val_roc_auc=80.02644909973945, test_score=78.49447169284412, test_roc_auc=78.49447169284412, val_auc_gcn_tolokers=80.02644909973945, test_auc_gcn_tolokers=78.49447169284412
+2026-10-19T06:09:24 BAŞLADI 20261019-060922_baseline-sage_s0 pid=6092 varyant=baseline-sage seed=0
+2026-10-19T06:15:33 BİTTİ 20261019-060922_baseline-sage_s0 rc=0 sure=368.4s val_score=82.62865762672283, val_roc_auc=82.62865762672283, test_score=82.58112160377846, test_roc_auc=82.58112160377846, val_auc_sage_tolokers=82.62865762672283, test_auc_sage_tolokers=82.58112160377846
+2026-10-19T06:15:35 BAŞLADI 20261019-061533_baseline-resnet_s1 pid=12012 varyant=baseline-resnet seed=1
+2026-10-19T06:17:18 BİTTİ 20261019-061533_baseline-resnet_s1 rc=0 sure=103.1s val_score=75.0118803707762, val_roc_auc=75.0118803707762, test_score=73.03628510773285, test_roc_auc=73.03628510773285, val_auc_resnet_tolokers=75.0118803707762, test_auc_resnet_tolokers=73.03628510773285
+2026-10-19T06:17:21 BAŞLADI 20261019-061719_baseline-gcn_s1 pid=14384 varyant=baseline-gcn seed=1
+2026-10-19T06:18:33 BİTTİ 20261019-061719_baseline-gcn_s1 rc=0 sure=72.6s val_score=79.12299781808504, val_roc_auc=79.12299781808504, test_score=77.75852766458169, test_roc_auc=77.75852766458169, val_auc_gcn_tolokers=79.12299781808504, test_auc_gcn_tolokers=77.75852766458169
+2026-10-19T06:18:36 BAŞLADI 20261019-061834_baseline-sage_s1 pid=18728 varyant=baseline-sage seed=1
+2026-10-19T06:24:44 BİTTİ 20261019-061834_baseline-sage_s1 rc=0 sure=368.4s val_score=82.96962426799944, val_roc_auc=82.96962426799944, test_score=82.81154681437741, test_roc_auc=82.81154681437741, val_auc_sage_tolokers=82.96962426799944, test_auc_sage_tolokers=82.81154681437741
+2026-10-19T06:24:46 BAŞLADI 20261019-062444_baseline-resnet_s2 pid=3424 varyant=baseline-resnet seed=2
+2026-10-19T06:26:30 BİTTİ 20261019-062444_baseline-resnet_s2 rc=0 sure=103.9s val_score=73.26628052067252, val_roc_auc=73.26628052067252, test_score=74.54402988918984, test_roc_auc=74.54402988918984, val_auc_resnet_tolokers=73.26628052067252, test_auc_resnet_tolokers=74.54402988918984
+2026-10-19T06:26:33 BAŞLADI 20261019-062631_baseline-gcn_s2 pid=9000 varyant=baseline-gcn seed=2
+2026-10-19T06:27:45 BİTTİ 20261019-062631_baseline-gcn_s2 rc=0 sure=72.8s val_score=77.49158530309882, val_roc_auc=77.49158530309882, test_score=79.21096226164428, test_roc_auc=79.21096226164428, val_auc_gcn_tolokers=77.49158530309882, test_auc_gcn_tolokers=79.21096226164428
+2026-10-19T06:27:48 BAŞLADI 20261019-062746_baseline-sage_s2 pid=9884 varyant=baseline-sage seed=2
+2026-10-19T06:33:56 BİTTİ 20261019-062746_baseline-sage_s2 rc=0 sure=368.5s val_score=80.66500205700135, val_roc_auc=80.66500205700135, test_score=82.64148155378237, test_roc_auc=82.64148155378237, val_auc_sage_tolokers=80.66500205700135, test_auc_sage_tolokers=82.64148155378237
+2026-10-19T06:33:59 BAŞLADI 20261019-063357_baseline-resnet_s3 pid=20332 varyant=baseline-resnet seed=3
+2026-10-19T06:35:42 BİTTİ 20261019-063357_baseline-resnet_s3 rc=0 sure=103.4s val_score=73.0580685368407, val_roc_auc=73.0580685368407, test_score=73.40224060472468, test_roc_auc=73.40224060472468, val_auc_resnet_tolokers=73.0580685368407, test_auc_resnet_tolokers=73.40224060472468
+2026-10-19T06:35:45 BAŞLADI 20261019-063543_baseline-gcn_s3 pid=21824 varyant=baseline-gcn seed=3
+2026-10-19T06:36:57 BİTTİ 20261019-063543_baseline-gcn_s3 rc=0 sure=72.5s val_score=79.21389962648114, val_roc_auc=79.21389962648114, test_score=80.1487274590664, test_roc_auc=80.1487274590664, val_auc_gcn_tolokers=79.21389962648114, test_auc_gcn_tolokers=80.1487274590664
+2026-10-19T06:37:00 BAŞLADI 20261019-063657_baseline-sage_s3 pid=11916 varyant=baseline-sage seed=3
+2026-10-19T06:43:08 BİTTİ 20261019-063657_baseline-sage_s3 rc=0 sure=368.9s val_score=81.90327613104525, val_roc_auc=81.90327613104525, test_score=82.3067058176011, test_roc_auc=82.3067058176011, val_auc_sage_tolokers=81.90327613104525, test_auc_sage_tolokers=82.3067058176011
+2026-10-19T06:43:11 BAŞLADI 20261019-064309_baseline-resnet_s4 pid=1692 varyant=baseline-resnet seed=4
+2026-10-19T06:44:54 BİTTİ 20261019-064309_baseline-resnet_s4 rc=0 sure=103.2s val_score=73.49149840667256, val_roc_auc=73.49149840667256, test_score=73.32222384899235, test_roc_auc=73.32222384899235, val_auc_resnet_tolokers=73.49149840667256, test_auc_resnet_tolokers=73.32222384899235
+2026-10-19T06:44:57 BAŞLADI 20261019-064454_baseline-gcn_s4 pid=6932 varyant=baseline-gcn seed=4
+2026-10-19T06:46:09 BİTTİ 20261019-064454_baseline-gcn_s4 rc=0 sure=73.0s val_score=78.6707290745938, val_roc_auc=78.6707290745938, test_score=81.49596425443771, test_roc_auc=81.49596425443771, val_auc_gcn_tolokers=78.6707290745938, test_auc_gcn_tolokers=81.49596425443771
+2026-10-19T06:46:12 BAŞLADI 20261019-064610_baseline-sage_s4 pid=7416 varyant=baseline-sage seed=4
+2026-10-19T06:52:20 BİTTİ 20261019-064610_baseline-sage_s4 rc=0 sure=368.5s val_score=82.29919797314086, val_roc_auc=82.29919797314086, test_score=82.59410187376808, test_roc_auc=82.59410187376808, val_auc_sage_tolokers=82.29919797314086, test_auc_sage_tolokers=82.59410187376808
+2026-10-19T06:52:23 BAŞLADI 20261019-065221_baseline-resnet_s0 pid=2992 varyant=baseline-resnet seed=0
+2026-10-19T06:56:10 BİTTİ 20261019-065221_baseline-resnet_s0 rc=0 sure=226.8s val_score=45.157602429389954, val_accuracy=45.157602429389954, test_score=46.072185039520264, test_accuracy=46.072185039520264, val_acc_resnet_amazon_ratings=45.157602429389954, test_acc_resnet_amazon_ratings=46.072185039520264
+2026-10-19T06:56:12 BAŞLADI 20261019-065610_baseline-gcn_s0 pid=21460 varyant=baseline-gcn seed=0
+2026-10-19T06:57:59 BİTTİ 20261019-065610_baseline-gcn_s0 rc=0 sure=106.5s val_score=46.284499764442444, val_accuracy=46.284499764442444, test_score=45.17393410205841, test_accuracy=45.17393410205841, val_acc_gcn_amazon_ratings=46.284499764442444, test_acc_gcn_amazon_ratings=45.17393410205841
+2026-10-19T06:58:01 BAŞLADI 20261019-065759_baseline-sage_s0 pid=18928 varyant=baseline-sage seed=0
+2026-10-19T07:07:19 BİTTİ 20261019-065759_baseline-sage_s0 rc=0 sure=558.0s val_score=52.19663381576538, val_accuracy=52.19663381576538, test_score=53.32353115081787, test_accuracy=53.32353115081787, val_acc_sage_amazon_ratings=52.19663381576538, test_acc_sage_amazon_ratings=53.32353115081787
+2026-10-19T07:07:22 BAŞLADI 20261019-070720_baseline-resnet_s1 pid=14348 varyant=baseline-resnet seed=1
+2026-10-19T07:11:08 BİTTİ 20261019-070720_baseline-resnet_s1 rc=0 sure=226.8s val_score=46.05585336685181, val_accuracy=46.05585336685181, test_score=45.680221915245056, test_accuracy=45.680221915245056, val_acc_resnet_amazon_ratings=46.05585336685181, test_acc_resnet_amazon_ratings=45.680221915245056
+2026-10-19T07:11:11 BAŞLADI 20261019-071109_baseline-gcn_s1 pid=19016 varyant=baseline-gcn seed=1
+2026-10-19T07:12:57 BİTTİ 20261019-071109_baseline-gcn_s1 rc=0 sure=106.4s val_score=46.284499764442444, val_accuracy=46.284499764442444, test_score=46.3008314371109, test_accuracy=46.3008314371109, val_acc_gcn_amazon_ratings=46.284499764442444, test_acc_gcn_amazon_ratings=46.3008314371109
+2026-10-19T07:13:00 BAŞLADI 20261019-071258_baseline-sage_s1 pid=21468 varyant=baseline-sage seed=1
+2026-10-19T07:22:18 BİTTİ 20261019-071258_baseline-sage_s1 rc=0 sure=557.9s val_score=53.454190492630005, val_accuracy=53.454190492630005, test_score=52.441614866256714, test_accuracy=52.441614866256714, val_acc_sage_amazon_ratings=53.454190492630005, test_acc_sage_amazon_ratings=52.441614866256714
+2026-10-19T07:22:20 BAŞLADI 20261019-072218_baseline-resnet_s2 pid=13612 varyant=baseline-resnet seed=2
+2026-10-19T07:26:07 BİTTİ 20261019-072218_baseline-resnet_s2 rc=0 sure=226.8s val_score=47.084760665893555, val_accuracy=47.084760665893555, test_score=46.643802523612976, test_accuracy=46.643802523612976, val_acc_resnet_amazon_ratings=47.084760665893555, test_acc_resnet_amazon_ratings=46.643802523612976
+2026-10-19T07:26:09 BAŞLADI 20261019-072607_baseline-gcn_s2 pid=17024 varyant=baseline-gcn seed=2
+2026-10-19T07:27:56 BİTTİ 20261019-072607_baseline-gcn_s2 rc=0 sure=106.5s val_score=45.90886831283569, val_accuracy=45.90886831283569, test_score=45.1412707567215, test_accuracy=45.1412707567215, val_acc_gcn_amazon_ratings=45.90886831283569, test_acc_gcn_amazon_ratings=45.1412707567215
+2026-10-19T07:27:58 BAŞLADI 20261019-072756_baseline-sage_s2 pid=14780 varyant=baseline-sage seed=2
+2026-10-19T07:37:16 BİTTİ 20261019-072756_baseline-sage_s2 rc=0 sure=558.2s val_score=52.88257598876953, val_accuracy=52.88257598876953, test_score=51.951658725738525, test_accuracy=51.951658725738525, val_acc_sage_amazon_ratings=52.88257598876953, test_acc_sage_amazon_ratings=51.951658725738525
+2026-10-19T07:37:19 BAŞLADI 20261019-073717_baseline-resnet_s3 pid=11984 varyant=baseline-resnet seed=3
+2026-10-19T07:41:06 BİTTİ 20261019-073717_baseline-resnet_s3 rc=0 sure=226.9s val_score=44.73297297954559, val_accuracy=44.73297297954559, test_score=45.61489522457123, test_accuracy=45.61489522457123, val_acc_resnet_amazon_ratings=44.73297297954559, test_acc_resnet_amazon_ratings=45.61489522457123
+2026-10-19T07:41:08 BAŞLADI 20261019-074106_baseline-gcn_s3 pid=21960 varyant=baseline-gcn seed=3
+2026-10-19T07:42:54 BİTTİ 20261019-074106_baseline-gcn_s3 rc=0 sure=106.5s val_score=44.91262435913086, val_accuracy=44.91262435913086, test_score=44.8962926864624, test_accuracy=44.8962926864624, val_acc_gcn_amazon_ratings=44.91262435913086, test_acc_gcn_amazon_ratings=44.8962926864624
+2026-10-19T07:42:57 BAŞLADI 20261019-074255_baseline-sage_s3 pid=22156 varyant=baseline-sage seed=3
+2026-10-19T07:52:15 BİTTİ 20261019-074255_baseline-sage_s3 rc=0 sure=557.9s val_score=52.26196050643921, val_accuracy=52.26196050643921, test_score=51.85366868972778, test_accuracy=51.85366868972778, val_acc_sage_amazon_ratings=52.26196050643921, test_acc_sage_amazon_ratings=51.85366868972778
+2026-10-19T07:52:17 BAŞLADI 20261019-075215_baseline-resnet_s4 pid=18464 varyant=baseline-resnet seed=4
+2026-10-19T07:56:05 BİTTİ 20261019-075215_baseline-resnet_s4 rc=0 sure=227.5s val_score=47.035765647888184, val_accuracy=47.035765647888184, test_score=46.41515612602234, test_accuracy=46.41515612602234, val_acc_resnet_amazon_ratings=47.035765647888184, test_acc_resnet_amazon_ratings=46.41515612602234
+2026-10-19T07:56:07 BAŞLADI 20261019-075605_baseline-gcn_s4 pid=14416 varyant=baseline-gcn seed=4
+2026-10-19T07:57:54 BİTTİ 20261019-075605_baseline-gcn_s4 rc=0 sure=106.7s val_score=46.3008314371109, val_accuracy=46.3008314371109, test_score=45.92519998550415, test_accuracy=45.92519998550415, val_acc_gcn_amazon_ratings=46.3008314371109, test_acc_gcn_amazon_ratings=45.92519998550415
+2026-10-19T07:57:56 BAŞLADI 20261019-075754_baseline-sage_s4 pid=4804 varyant=baseline-sage seed=4
+2026-10-19T08:07:15 BİTTİ 20261019-075754_baseline-sage_s4 rc=0 sure=558.3s val_score=54.25444841384888, val_accuracy=54.25444841384888, test_score=53.568512201309204, test_accuracy=53.568512201309204, val_acc_sage_amazon_ratings=54.25444841384888, test_acc_sage_amazon_ratings=53.568512201309204
+2026-10-19T08:07:17 BAŞLADI 20261019-080715_baseline-resnet_s0 pid=19512 varyant=baseline-resnet seed=0
+2026-10-19T08:12:35 BİTTİ 20261019-080715_baseline-resnet_s0 rc=0 sure=318.1s val_score=94.60195899009705, val_accuracy=94.60195899009705, test_score=94.51568722724915, test_accuracy=94.51568722724915, val_acc_resnet_coauthor_cs=94.60195899009705, test_acc_resnet_coauthor_cs=94.51568722724915
+2026-10-19T08:12:38 BAŞLADI 20261019-081236_baseline-gcn_s0 pid=11728 varyant=baseline-gcn seed=0
+2026-10-19T08:16:25 BİTTİ 20261019-081236_baseline-gcn_s0 rc=0 sure=227.4s val_score=94.27480697631836, val_accuracy=94.27480697631836, test_score=94.65211033821106, test_accuracy=94.65211033821106, val_acc_gcn_coauthor_cs=94.27480697631836, test_acc_gcn_coauthor_cs=94.65211033821106
+2026-10-19T08:16:27 BAŞLADI 20261019-081625_baseline-sage_s0 pid=17264 varyant=baseline-sage seed=0
+2026-10-19T08:26:06 BİTTİ 20261019-081625_baseline-sage_s0 rc=0 sure=578.9s val_score=94.98363733291626, val_accuracy=94.98363733291626, test_score=95.22510170936584, test_accuracy=95.22510170936584, val_acc_sage_coauthor_cs=94.98363733291626, test_acc_sage_coauthor_cs=95.22510170936584
+2026-10-19T08:26:09 BAŞLADI 20261019-082607_baseline-resnet_s1 pid=20080 varyant=baseline-resnet seed=1
+2026-10-19T08:31:26 BİTTİ 20261019-082607_baseline-resnet_s1 rc=0 sure=317.6s val_score=94.62922215461731, val_accuracy=94.62922215461731, test_score=94.24283504486084, test_accuracy=94.24283504486084, val_acc_resnet_coauthor_cs=94.62922215461731, test_acc_resnet_coauthor_cs=94.24283504486084
+2026-10-19T08:31:29 BAŞLADI 20261019-083127_baseline-gcn_s1 pid=21884 varyant=baseline-gcn seed=1
+2026-10-19T08:35:16 BİTTİ 20261019-083127_baseline-gcn_s1 rc=0 sure=227.2s val_score=94.65648531913757, val_accuracy=94.65648531913757, test_score=94.4338321685791, test_accuracy=94.4338321685791, val_acc_gcn_coauthor_cs=94.65648531913757, test_acc_gcn_coauthor_cs=94.4338321685791
+2026-10-19T08:35:18 BAŞLADI 20261019-083516_baseline-sage_s1 pid=17156 varyant=baseline-sage seed=1
+2026-10-19T08:44:57 BİTTİ 20261019-083516_baseline-sage_s1 rc=0 sure=578.6s val_score=94.98363733291626, val_accuracy=94.98363733291626, test_score=94.02455687522888, test_accuracy=94.02455687522888, val_acc_sage_coauthor_cs=94.98363733291626, test_acc_sage_coauthor_cs=94.02455687522888
+2026-10-19T08:44:59 BAŞLADI 20261019-084457_baseline-resnet_s2 pid=6624 varyant=baseline-resnet seed=2
+2026-10-19T08:50:17 BİTTİ 20261019-084457_baseline-resnet_s2 rc=0 sure=318.1s val_score=94.8745846748352, val_accuracy=94.8745846748352, test_score=94.76125240325928, test_accuracy=94.76125240325928, val_acc_resnet_coauthor_cs=94.8745846748352, test_acc_resnet_coauthor_cs=94.76125240325928
+2026-10-19T08:50:20 BAŞLADI 20261019-085018_baseline-gcn_s2 pid=18284 varyant=baseline-gcn seed=2
+2026-10-19T08:54:07 BİTTİ 20261019-085018_baseline-gcn_s2 rc=0 sure=227.3s val_score=94.65648531913757, val_accuracy=94.65648531913757, test_score=94.54297423362732, test_accuracy=94.54297423362732, val_acc_gcn_coauthor_cs=94.65648531913757, test_acc_gcn_coauthor_cs=94.54297423362732
+2026-10-19T08:54:10 BAŞLADI 20261019-085408_baseline-sage_s2 pid=20928 varyant=baseline-sage seed=2
+2026-10-19T09:03:49 BİTTİ 20261019-085408_baseline-sage_s2 rc=0 sure=578.8s val_score=95.22900581359863, val_accuracy=95.22900581359863, test_score=94.27012205123901, test_accuracy=94.27012205123901, val_acc_sage_coauthor_cs=95.22900581359863, test_acc_sage_coauthor_cs=94.27012205123901
+2026-10-19T09:03:51 BAŞLADI 20261019-090349_baseline-resnet_s3 pid=19424 varyant=baseline-resnet seed=3
+2026-10-19T09:09:09 BİTTİ 20261019-090349_baseline-resnet_s3 rc=0 sure=317.9s val_score=94.956374168396, val_accuracy=94.956374168396, test_score=94.24283504486084, test_accuracy=94.24283504486084, val_acc_resnet_coauthor_cs=94.956374168396, test_acc_resnet_coauthor_cs=94.24283504486084
+2026-10-19T09:09:11 BAŞLADI 20261019-090909_baseline-gcn_s3 pid=9036 varyant=baseline-gcn seed=3
+2026-10-19T09:12:59 BİTTİ 20261019-090909_baseline-gcn_s3 rc=0 sure=227.5s val_score=94.90184783935547, val_accuracy=94.90184783935547, test_score=94.70668435096741, test_accuracy=94.70668435096741, val_acc_gcn_coauthor_cs=94.90184783935547, test_acc_gcn_coauthor_cs=94.70668435096741
+2026-10-19T09:13:02 BAŞLADI 20261019-091259_baseline-sage_s3 pid=18540 varyant=baseline-sage seed=3
+2026-10-19T09:22:41 BİTTİ 20261019-091259_baseline-sage_s3 rc=0 sure=579.3s val_score=94.68374848365784, val_accuracy=94.68374848365784, test_score=95.1432466506958, test_accuracy=95.1432466506958, val_acc_sage_coauthor_cs=94.68374848365784, test_acc_sage_coauthor_cs=95.1432466506958
+2026-10-19T09:22:43 BAŞLADI 20261019-092241_baseline-resnet_s4 pid=2568 varyant=baseline-resnet seed=4
+2026-10-19T09:28:01 BİTTİ 20261019-092241_baseline-resnet_s4 rc=0 sure=318.0s val_score=95.06542682647705, val_accuracy=95.06542682647705, test_score=94.57025527954102, test_accuracy=94.57025527954102, val_acc_resnet_coauthor_cs=95.06542682647705, test_acc_resnet_coauthor_cs=94.57025527954102
+2026-10-19T09:28:04 BAŞLADI 20261019-092802_baseline-gcn_s4 pid=14440 varyant=baseline-gcn seed=4
+2026-10-19T09:31:51 BİTTİ 20261019-092802_baseline-gcn_s4 rc=0 sure=227.4s val_score=94.90184783935547, val_accuracy=94.90184783935547, test_score=94.4338321685791, test_accuracy=94.4338321685791, val_acc_gcn_coauthor_cs=94.90184783935547, test_acc_gcn_coauthor_cs=94.4338321685791
+2026-10-19T09:31:54 BAŞLADI 20261019-093152_baseline-sage_s4 pid=172 varyant=baseline-sage seed=4
+2026-10-19T09:41:33 BİTTİ 20261019-093152_baseline-sage_s4 rc=0 sure=579.4s val_score=94.82006430625916, val_accuracy=94.82006430625916, test_score=94.62482929229736, test_accuracy=94.62482929229736, val_acc_sage_coauthor_cs=94.82006430625916, test_acc_sage_coauthor_cs=94.62482929229736
+2026-10-19T09:41:36 BAŞLADI 20261019-094133_baseline-resnet_s0 pid=12552 varyant=baseline-resnet seed=0
+2026-10-19T09:49:47 BİTTİ 20261019-094133_baseline-resnet_s0 rc=0 sure=491.2s val_score=96.08638882637024, val_accuracy=96.08638882637024, test_score=95.88286280632019, test_accuracy=95.88286280632019, val_acc_resnet_coauthor_physics=96.08638882637024, test_acc_resnet_coauthor_physics=95.88286280632019
+2026-10-19T09:49:49 BAŞLADI 20261019-094947_baseline-gcn_s0 pid=13052 varyant=baseline-gcn seed=0
+2026-10-19T09:55:19 BİTTİ 20261019-094947_baseline-gcn_s0 rc=0 sure=329.8s val_score=97.2024917602539, val_accuracy=97.2024917602539, test_score=96.44824266433716, test_accuracy=96.44824266433716, val_acc_gcn_coauthor_physics=97.2024917602539, test_acc_gcn_coauthor_physics=96.44824266433716
+2026-10-19T09:55:21 BAŞLADI 20261019-095519_baseline-sage_s0 pid=12232 varyant=baseline-sage seed=0
+2026-10-19T10:11:40 BİTTİ 20261019-095519_baseline-sage_s0 rc=0 sure=979.0s val_score=97.37643003463745, val_accuracy=97.37643003463745, test_score=96.63670659065247, test_accuracy=96.63670659065247, val_acc_sage_coauthor_physics=97.37643003463745, test_acc_sage_coauthor_physics=96.63670659065247
+2026-10-19T10:11:43 BAŞLADI 20261019-101141_baseline-resnet_s1 pid=11596 varyant=baseline-resnet seed=1
+2026-10-19T10:19:53 BİTTİ 20261019-101141_baseline-resnet_s1 rc=0 sure=490.1s val_score=95.79648971557617, val_accuracy=95.79648971557617, test_score=96.52072787284851, test_accuracy=96.52072787284851, val_acc_resnet_coauthor_physics=95.79648971557617, test_acc_resnet_coauthor_physics=96.52072787284851
+2026-10-19T10:19:55 BAŞLADI 20261019-101953_baseline-gcn_s1 pid=19772 varyant=baseline-gcn seed=1
+2026-10-19T10:25:25 BİTTİ 20261019-101953_baseline-gcn_s1 rc=0 sure=329.6s val_score=96.75315022468567, val_accuracy=96.75315022468567, test_score=97.0716118812561, test_accuracy=97.0716118812561, val_acc_gcn_coauthor_physics=96.75315022468567, test_acc_gcn_coauthor_physics=97.0716118812561
+2026-10-19T10:25:28 BAŞLADI 20261019-102526_baseline-sage_s1 pid=6628 varyant=baseline-sage seed=1
+2026-10-19T10:41:47 BİTTİ 20261019-102526_baseline-sage_s1 rc=0 sure=979.6s val_score=96.70966863632202, val_accuracy=96.70966863632202, test_score=97.15859889984131, test_accuracy=97.15859889984131, val_acc_sage_coauthor_physics=96.70966863632202, test_acc_sage_coauthor_physics=97.15859889984131
+2026-10-19T10:41:50 BAŞLADI 20261019-104148_baseline-resnet_s2 pid=19284 varyant=baseline-resnet seed=2
+2026-10-19T10:50:00 BİTTİ 20261019-104148_baseline-resnet_s2 rc=0 sure=490.8s val_score=96.17335796356201, val_accuracy=96.17335796356201, test_score=96.129310131073, test_accuracy=96.129310131073, val_acc_resnet_coauthor_physics=96.17335796356201, test_acc_resnet_coauthor_physics=96.129310131073
+2026-10-19T10:50:03 BAŞLADI 20261019-105001_baseline-gcn_s2 pid=9288 varyant=baseline-gcn seed=2
+2026-10-19T10:55:33 BİTTİ 20261019-105001_baseline-gcn_s2 rc=0 sure=329.7s val_score=96.53573036193848, val_accuracy=96.53573036193848, test_score=96.94114327430725, test_accuracy=96.94114327430725, val_acc_gcn_coauthor_physics=96.53573036193848, test_acc_gcn_coauthor_physics=96.94114327430725
+2026-10-19T10:55:35 BAŞLADI 20261019-105533_baseline-sage_s2 pid=21840 varyant=baseline-sage seed=2
+2026-10-19T11:11:56 BİTTİ 20261019-105533_baseline-sage_s2 rc=0 sure=980.8s val_score=96.81113362312317, val_accuracy=96.81113362312317, test_score=96.98463082313538, test_accuracy=96.98463082313538, val_acc_sage_coauthor_physics=96.81113362312317, test_acc_sage_coauthor_physics=96.98463082313538
+2026-10-19T11:11:58 BAŞLADI 20261019-111156_baseline-resnet_s3 pid=6996 varyant=baseline-resnet seed=3
+2026-10-19T11:20:09 BİTTİ 20261019-111156_baseline-resnet_s3 rc=0 sure=490.8s val_score=96.34729623794556, val_accuracy=96.34729623794556, test_score=96.25978469848633, test_accuracy=96.25978469848633, val_acc_resnet_coauthor_physics=96.34729623794556, test_acc_resnet_coauthor_physics=96.25978469848633
+2026-10-19T11:20:12 BAŞLADI 20261019-112009_baseline-gcn_s3 pid=13072 varyant=baseline-gcn seed=3
+2026-10-19T11:25:41 BİTTİ 20261019-112009_baseline-gcn_s3 rc=0 sure=329.9s val_score=96.95608019828796, val_accuracy=96.95608019828796, test_score=96.70919179916382, test_accuracy=96.70919179916382, val_acc_gcn_coauthor_physics=96.95608019828796, test_acc_gcn_coauthor_physics=96.70919179916382
+2026-10-19T11:25:44 BAŞLADI 20261019-112542_baseline-sage_s3 pid=16040 varyant=baseline-sage seed=3
+2026-10-19T11:42:05 BİTTİ 20261019-112542_baseline-sage_s3 rc=0 sure=980.9s val_score=97.11552262306213, val_accuracy=97.11552262306213, test_score=96.99912667274475, test_accuracy=96.99912667274475, val_acc_sage_coauthor_physics=97.11552262306213, test_acc_sage_coauthor_physics=96.99912667274475
+2026-10-19T11:42:07 BAŞLADI 20261019-114205_baseline-resnet_s4 pid=21492 varyant=baseline-resnet seed=4
+2026-10-19T11:50:18 BİTTİ 20261019-114205_baseline-resnet_s4 rc=0 sure=490.4s val_score=96.40527367591858, val_accuracy=96.40527367591858, test_score=95.95534801483154, test_accuracy=95.95534801483154, val_acc_resnet_coauthor_physics=96.40527367591858, test_acc_resnet_coauthor_physics=95.95534801483154
+2026-10-19T11:50:20 BAŞLADI 20261019-115018_baseline-gcn_s4 pid=9048 varyant=baseline-gcn seed=4
+2026-10-19T11:55:50 BİTTİ 20261019-115018_baseline-gcn_s4 rc=0 sure=329.9s val_score=97.07204103469849, val_accuracy=97.07204103469849, test_score=96.69469594955444, test_accuracy=96.69469594955444, val_acc_gcn_coauthor_physics=97.07204103469849, test_acc_gcn_coauthor_physics=96.69469594955444
+2026-10-19T11:55:52 BAŞLADI 20261019-115550_baseline-sage_s4 pid=7176 varyant=baseline-sage seed=4
+2026-10-19T12:12:11 BİTTİ 20261019-115550_baseline-sage_s4 rc=0 sure=978.4s val_score=97.24597930908203, val_accuracy=97.24597930908203, test_score=96.83966040611267, test_accuracy=96.83966040611267, val_acc_sage_coauthor_physics=97.24597930908203, test_acc_sage_coauthor_physics=96.83966040611267
+2026-10-19T12:12:13 BAŞLADI 20261019-121211_baseline-resnet_s0 pid=2220 varyant=baseline-resnet seed=0
+2026-10-19T12:19:39 BİTTİ 20261019-121211_baseline-resnet_s0 rc=0 sure=446.2s val_score=71.28023598820059, val_roc_auc=71.28023598820059, test_score=71.1018588854076, test_roc_auc=71.1018588854076, val_auc_resnet_questions=71.28023598820059, test_auc_resnet_questions=71.1018588854076
+2026-10-19T12:19:42 BAŞLADI 20261019-121940_baseline-gcn_s0 pid=17220 varyant=baseline-gcn seed=0
+2026-10-19T12:23:05 BİTTİ 20261019-121940_baseline-gcn_s0 rc=0 sure=202.7s val_score=72.59294921750976, val_roc_auc=72.59294921750976, test_score=73.29450554017579, test_roc_auc=73.29450554017579, val_auc_gcn_questions=72.59294921750976, test_auc_gcn_questions=73.29450554017579
+2026-10-19T12:23:07 BAŞLADI 20261019-122305_baseline-sage_s0 pid=11984 varyant=baseline-sage seed=0
+2026-10-19T12:41:11 BİTTİ 20261019-122305_baseline-sage_s0 rc=0 sure=1084.3s val_score=76.22518169590542, val_roc_auc=76.22518169590542, test_score=75.76976003731163, test_roc_auc=75.76976003731163, val_auc_sage_questions=76.22518169590542, test_auc_sage_questions=75.76976003731163
+2026-10-19T12:41:14 BAŞLADI 20261019-124112_baseline-resnet_s1 pid=4448 varyant=baseline-resnet seed=1
+2026-10-19T12:48:42 BİTTİ 20261019-124112_baseline-resnet_s1 rc=0 sure=447.7s val_score=72.32504950094962, val_roc_auc=72.32504950094962, test_score=70.96472250634366, test_roc_auc=70.96472250634366, val_auc_resnet_questions=72.32504950094962, test_auc_resnet_questions=70.96472250634366
+2026-10-19T12:48:44 BAŞLADI 20261019-124842_baseline-gcn_s1 pid=11636 varyant=baseline-gcn seed=1
+2026-10-19T12:52:07 BİTTİ 20261019-124842_baseline-gcn_s1 rc=0 sure=203.0s val_score=73.73915452955337, val_roc_auc=73.73915452955337, test_score=73.47591483898974, test_roc_auc=73.47591483898974, val_auc_gcn_questions=73.73915452955337, test_auc_gcn_questions=73.47591483898974
+2026-10-19T12:52:09 BAŞLADI 20261019-125207_baseline-sage_s1 pid=21968 varyant=baseline-sage seed=1
+2026-10-19T13:10:13 BİTTİ 20261019-125207_baseline-sage_s1 rc=0 sure=1083.8s val_score=77.72844038815671, val_roc_auc=77.72844038815671, test_score=77.44902553398798, test_roc_auc=77.44902553398798, val_auc_sage_questions=77.72844038815671, test_auc_sage_questions=77.44902553398798
+2026-10-19T13:10:16 BAŞLADI 20261019-131014_baseline-resnet_s2 pid=9248 varyant=baseline-resnet seed=2
+2026-10-19T13:17:43 BİTTİ 20261019-131014_baseline-resnet_s2 rc=0 sure=447.7s val_score=71.11034526551559, val_roc_auc=71.11034526551559, test_score=70.42304593070105, test_roc_auc=70.42304593070105, val_auc_resnet_questions=71.11034526551559, test_auc_resnet_questions=70.42304593070105
+2026-10-19T13:17:46 BAŞLADI 20261019-131744_baseline-gcn_s2 pid=15800 varyant=baseline-gcn seed=2
+2026-10-19T13:21:09 BİTTİ 20261019-131744_baseline-gcn_s2 rc=0 sure=203.1s val_score=72.90188132472046, val_roc_auc=72.90188132472046, test_score=72.39577104146993, test_roc_auc=72.39577104146993, val_auc_gcn_questions=72.90188132472046, test_auc_gcn_questions=72.39577104146993
+2026-10-19T13:21:11 BAŞLADI 20261019-132109_baseline-sage_s2 pid=18420 varyant=baseline-sage seed=2
+2026-10-19T13:39:15 BİTTİ 20261019-132109_baseline-sage_s2 rc=0 sure=1083.8s val_score=75.16352342852524, val_roc_auc=75.16352342852524, test_score=76.48145155145703, test_roc_auc=76.48145155145703, val_auc_sage_questions=75.16352342852524, test_auc_sage_questions=76.48145155145703
+2026-10-19T13:39:18 BAŞLADI 20261019-133916_baseline-resnet_s3 pid=18588 varyant=baseline-resnet seed=3
+2026-10-19T13:46:45 BİTTİ 20261019-133916_baseline-resnet_s3 rc=0 sure=447.6s val_score=70.8867337455045, val_roc_auc=70.8867337455045, test_score=70.06157803231982, test_roc_auc=70.06157803231982, val_auc_resnet_questions=70.8867337455045, test_auc_resnet_questions=70.06157803231982
+2026-10-19T13:46:48 BAŞLADI 20261019-134646_baseline-gcn_s3 pid=18676 varyant=baseline-gcn seed=3
+2026-10-19T13:50:11 BİTTİ 20261019-134646_baseline-gcn_s3 rc=0 sure=203.2s val_score=72.09575763873255, val_roc_auc=72.09575763873255, test_score=72.91023737673427, test_roc_auc=72.91023737673427, val_auc_gcn_questions=72.09575763873255, test_auc_gcn_questions=72.91023737673427
+2026-10-19T13:50:13 BAŞLADI 20261019-135011_baseline-sage_s3 pid=22284 varyant=baseline-sage seed=3
+2026-10-19T14:08:17 BİTTİ 20261019-135011_baseline-sage_s3 rc=0 sure=1083.6s val_score=75.91805067280883, val_roc_auc=75.91805067280883, test_score=75.96113218612403, test_roc_auc=75.96113218612403, val_auc_sage_questions=75.91805067280883, test_auc_sage_questions=75.96113218612403
+2026-10-19T14:08:19 BAŞLADI 20261019-140817_baseline-resnet_s4 pid=19352 varyant=baseline-resnet seed=4
+2026-10-19T14:15:47 BİTTİ 20261019-140817_baseline-resnet_s4 rc=0 sure=447.7s val_score=70.59710556546538, val_roc_auc=70.59710556546538, test_score=71.03127619144371, test_roc_auc=71.03127619144371, val_auc_resnet_questions=70.59710556546538, test_auc_resnet_questions=71.03127619144371
+2026-10-19T14:15:54 BAŞLADI 20261019-141548_baseline-gcn_s4 pid=16472 varyant=baseline-gcn seed=4
+2026-10-19T14:19:27 BİTTİ 20261019-141548_baseline-gcn_s4 rc=0 sure=212.7s val_score=74.03852703646618, val_roc_auc=74.03852703646618, test_score=73.50595346667927, test_roc_auc=73.50595346667927, val_auc_gcn_questions=74.03852703646618, test_auc_gcn_questions=73.50595346667927
+2026-10-19T14:19:29 BAŞLADI 20261019-141927_baseline-sage_s4 pid=15064 varyant=baseline-sage seed=4
+2026-10-19T14:37:33 BİTTİ 20261019-141927_baseline-sage_s4 rc=0 sure=1083.5s val_score=75.637566458272, val_roc_auc=75.637566458272, test_score=76.50290111727071, test_roc_auc=76.50290111727071, val_auc_sage_questions=75.637566458272, test_auc_sage_questions=76.50290111727071
+2026-10-19T14:37:36 KUYRUK-BİTTİ k3-baseline-v4 basarili=315/315 sure=58135.0s
+2026-10-19T15:28:33 BAŞLADI 20261019-152833_H02-ego-ayrik-cpm_s0 pid=14016 varyant=H02-ego-ayrik-cpm seed=0
+2026-10-19T15:28:41 BAŞLADI 20261019-152841_H01-cpm-surekli_s0 pid=11560 varyant=H01-cpm-surekli seed=0
+2026-10-19T15:28:42 BİTTİ 20261019-152841_H01-cpm-surekli_s0 rc=0 sure=1.0s n_graf=19, n_sonlu=19, egitim_sure_sn=0.0, param_sayisi=0, cihaz=cpu, alt_grup=H01
+2026-10-19T15:28:42 BAŞLADI 20261019-152842_H03-kalan-pay_s0 pid=6920 varyant=H03-kalan-pay seed=0
+2026-10-19T15:28:55 BİTTİ 20261019-152842_H03-kalan-pay_s0 rc=0 sure=13.4s n_graf=19, n_sonlu=19, egitim_sure_sn=11.0, param_sayisi=0, cihaz=cpu, alt_grup=H03
+2026-10-19T15:29:58 BAŞLADI 20261019-152958_H01-permutasyon_s20261019 pid=156 varyant=H01-permutasyon seed=20261019
+2026-10-19T15:32:06 BİTTİ 20261019-152958_H01-permutasyon_s20261019 rc=0 sure=127.9s permutasyon_ok=True, kod_denetimi_ok=True, egitim_sure_sn=124.7, param_sayisi=0, cihaz=cpu, alt_grup=H01
+2026-10-19T15:32:07 BAŞLADI 20261019-153206_H03-permutasyon_s20261019 pid=1160 varyant=H03-permutasyon seed=20261019
+2026-10-19T15:34:11 BİTTİ 20261019-153206_H03-permutasyon_s20261019 rc=0 sure=124.7s permutasyon_ok=True, kod_denetimi_ok=True, egitim_sure_sn=120.4, param_sayisi=0, cihaz=cpu, alt_grup=H03
+2026-10-19T15:40:25 BİTTİ 20261019-152833_H02-ego-ayrik-cpm_s0 rc=0 sure=712.0s n_gorev=190, n_graf=19, n_sonlu=19, gorev_sure_maks_sn=44.8, gorev_sure_toplam_sn=2769.7, gorev_10dk_asan=0
+2026-10-19T15:40:58 BAŞLADI 20261019-154058_H02-permutasyon_s20261019 pid=8904 varyant=H02-permutasyon seed=20261019
+2026-10-19T15:41:41 BİTTİ 20261019-154058_H02-permutasyon_s20261019 rc=0 sure=42.4s permutasyon_ok=True, kod_denetimi_ok=True, egitim_sure_sn=33.7, param_sayisi=0, cihaz=cpu, alt_grup=H02
+2026-10-19T15:41:55 BAŞLADI 20261019-154155_H02-tekrar_s0 pid=15444 varyant=H02-tekrar seed=0
+2026-10-19T15:48:07 BİTTİ 20261019-154155_H02-tekrar_s0 rc=0 sure=371.2s n_gorev=105, n_graf=19, n_sonlu=19, gorev_sure_maks_sn=43.3, gorev_sure_toplam_sn=1387.6, gorev_10dk_asan=0
+2026-10-19T15:56:59 KUYRUK-BAŞLADI h05-planetoid toplam=51 paralel=1 pid=1752 kademeli=1,2,3
+2026-10-19T15:56:59 AŞAMA-BAŞLADI h05-planetoid asama=1 kosum=3
+2026-10-19T15:57:02 BAŞLADI 20261019-155659_H05-602020-cora-resnet_s0 pid=16104 varyant=H05-602020-cora-resnet seed=0
+2026-10-19T15:57:13 BİTTİ 20261019-155659_H05-602020-cora-resnet_s0 rc=0 sure=11.3s val_score=66.60516858100891, val_accuracy=66.60516858100891, onucus_val_acc_resnet_cora=66.60516858100891, egitim_sure_sn=2.4, en_iyi_adim=50, katman=3
+2026-10-19T15:57:16 BAŞLADI 20261019-155713_H05-602020-cora-gcn_s0 pid=17952 varyant=H05-602020-cora-gcn seed=0
+2026-10-19T15:57:25 BİTTİ 20261019-155713_H05-602020-cora-gcn_s0 rc=0 sure=9.2s val_score=83.21033120155334, val_accuracy=83.21033120155334, onucus_val_acc_gcn_cora=83.21033120155334, egitim_sure_sn=1.56, en_iyi_adim=50, katman=1
+2026-10-19T15:57:27 BAŞLADI 20261019-155725_H05-602020-cora-sage_s0 pid=12564 varyant=H05-602020-cora-sage seed=0
+2026-10-19T15:57:39 BİTTİ 20261019-155725_H05-602020-cora-sage_s0 rc=0 sure=11.5s val_score=84.68635082244873, val_accuracy=84.68635082244873, onucus_val_acc_sage_cora=84.68635082244873, egitim_sure_sn=4.09, en_iyi_adim=48, katman=5
+2026-10-19T15:57:40 AŞAMA-GEÇTİ h05-planetoid asama=1 rc=0 rapor=C:\Users\Necati Berkay ÇİÇEK\Desktop\yzmakaleuretimskill (1)\yzmakaleuretimskill\deney_workspace\7-6-homofili\sonuclar\beklenti-h05-planetoid-asama1.md
+2026-10-19T15:57:40 AŞAMA-BAŞLADI h05-planetoid asama=2 kosum=3
+2026-10-19T15:57:42 BAŞLADI 20261019-155740_H05-602020-cora-resnet_s0 pid=16148 varyant=H05-602020-cora-resnet seed=0
+2026-10-19T15:57:53 BAŞLADI 20261019-155753_H04-cogunluk-homofili_s0 pid=7352 varyant=H04-cogunluk-homofili seed=0
+2026-10-19T15:58:02 BİTTİ 20261019-155753_H04-cogunluk-homofili_s0 rc=0 sure=9.1s n_graf=19, n_sonlu=19, az_dugum_30=['citeseer', 'pubmed'], sadakat_ebeveyn={'n': 105, 'n_ikisi_nan': 3, 'maks_fark': 4.987528307576206e-07, 'nan_uyumsuz': 0, 'ok': True}, egitim_sure_sn=2.7, param_sayisi=0
+2026-10-19T15:58:19 BAŞLADI 20261019-155819_H04-tekrar_s0 pid=20364 varyant=H04-tekrar seed=0
+2026-10-19T15:58:22 BİTTİ 20261019-155740_H05-602020-cora-resnet_s0 rc=0 sure=40.0s val_score=73.06272983551025, val_accuracy=73.06272983551025, onucus_val_acc_resnet_cora=73.06272983551025, egitim_sure_sn=32.52, en_iyi_adim=631, katman=3
+2026-10-19T15:58:24 BAŞLADI 20261019-155822_H05-602020-cora-gcn_s0 pid=14236 varyant=H05-602020-cora-gcn seed=0
+2026-10-19T15:58:27 BİTTİ 20261019-155819_H04-tekrar_s0 rc=0 sure=8.6s n_graf=19, n_sonlu=19, az_dugum_30=['citeseer', 'pubmed'], sadakat_ebeveyn={'n': 105, 'n_ikisi_nan': 3, 'maks_fark': 4.987528307576206e-07, 'nan_uyumsuz': 0, 'ok': True}, egitim_sure_sn=2.1, param_sayisi=0
+2026-10-19T15:58:28 BAŞLADI 20261019-155828_H04-permutasyon_s20261019 pid=4592 varyant=H04-permutasyon seed=20261019
+2026-10-19T15:58:34 BİTTİ 20261019-155828_H04-permutasyon_s20261019 rc=0 sure=6.8s permutasyon_ok=True, kod_denetimi_ok=True, egitim_sure_sn=0.1, param_sayisi=0, cihaz=cpu, alt_grup=H04
+2026-10-19T15:58:51 BİTTİ 20261019-155822_H05-602020-cora-gcn_s0 rc=0 sure=26.7s val_score=85.97785830497742, val_accuracy=85.97785830497742, onucus_val_acc_gcn_cora=85.97785830497742, egitim_sure_sn=17.98, en_iyi_adim=72, katman=1
+2026-10-19T15:58:53 BAŞLADI 20261019-155851_H05-602020-cora-sage_s0 pid=16016 varyant=H05-602020-cora-sage seed=0
+2026-10-19T16:00:11 BİTTİ 20261019-155851_H05-602020-cora-sage_s0 rc=0 sure=77.6s val_score=86.90037131309509, val_accuracy=86.90037131309509, onucus_val_acc_sage_cora=86.90037131309509, egitim_sure_sn=69.84, en_iyi_adim=136, katman=5
+2026-10-19T16:00:11 AŞAMA-GEÇTİ h05-planetoid asama=2 rc=0 rapor=C:\Users\Necati Berkay ÇİÇEK\Desktop\yzmakaleuretimskill (1)\yzmakaleuretimskill\deney_workspace\7-6-homofili\sonuclar\beklenti-h05-planetoid-asama2.md
+2026-10-19T16:00:11 AŞAMA-BAŞLADI h05-planetoid asama=3 kosum=45
+2026-10-19T16:00:14 BAŞLADI 20261019-160012_H05-602020-cora-resnet_s0 pid=10188 varyant=H05-602020-cora-resnet seed=0
+2026-10-19T16:00:15 BAŞLADI 20261019-160015_H05-olcu-train_s0 pid=21652 varyant=H05-olcu-train seed=0
+2026-10-19T16:00:58 BİTTİ 20261019-160012_H05-602020-cora-resnet_s0 rc=0 sure=44.9s val_score=73.06272983551025, val_accuracy=73.06272983551025, val_acc_resnet_cora=73.06272983551025, egitim_sure_sn=34.19, en_iyi_adim=631, katman=3
+2026-10-19T16:01:03 BAŞLADI 20261019-160059_H05-602020-cora-gcn_s0 pid=8676 varyant=H05-602020-cora-gcn seed=0
+2026-10-19T16:01:38 BİTTİ 20261019-160059_H05-602020-cora-gcn_s0 rc=0 sure=34.9s val_score=85.97785830497742, val_accuracy=85.97785830497742, val_acc_gcn_cora=85.97785830497742, egitim_sure_sn=20.47, en_iyi_adim=72, katman=1
+2026-10-19T16:01:43 BAŞLADI 20261019-160139_H05-602020-cora-sage_s0 pid=19232 varyant=H05-602020-cora-sage seed=0
+2026-10-19T16:03:13 BİTTİ 20261019-160139_H05-602020-cora-sage_s0 rc=0 sure=89.9s val_score=86.90037131309509, val_accuracy=86.90037131309509, val_acc_sage_cora=86.90037131309509, egitim_sure_sn=74.64, en_iyi_adim=136, katman=5
+2026-10-19T16:03:18 BAŞLADI 20261019-160314_H05-602020-cora-resnet_s1 pid=13260 varyant=H05-602020-cora-resnet seed=1
+2026-10-19T16:04:08 BİTTİ 20261019-160314_H05-602020-cora-resnet_s1 rc=0 sure=50.5s val_score=75.09225010871887, val_accuracy=75.09225010871887, val_acc_resnet_cora=75.09225010871887, egitim_sure_sn=34.94, en_iyi_adim=159, katman=3
+2026-10-19T16:04:12 BAŞLADI 20261019-160409_H05-602020-cora-gcn_s1 pid=9312 varyant=H05-602020-cora-gcn seed=1
+2026-10-19T16:04:30 BİTTİ 20261019-160015_H05-olcu-train_s0 rc=0 sure=254.7s n_gorev=15, gorev_sure_maks_sn=67.4, nan_hucre=0, egitim_sure_sn=254.1, param_sayisi=0, cihaz=cpu
+2026-10-19T16:04:43 BİTTİ 20261019-160409_H05-602020-cora-gcn_s1 rc=0 sure=30.2s val_score=88.19188475608826, val_accuracy=88.19188475608826, val_acc_gcn_cora=88.19188475608826, egitim_sure_sn=18.69, en_iyi_adim=88, katman=1
+2026-10-19T16:04:45 BAŞLADI 20261019-160443_H05-602020-cora-sage_s1 pid=11908 varyant=H05-602020-cora-sage seed=1
+2026-10-19T16:06:03 BİTTİ 20261019-160443_H05-602020-cora-sage_s1 rc=0 sure=77.7s val_score=88.92989158630371, val_accuracy=88.92989158630371, val_acc_sage_cora=88.92989158630371, egitim_sure_sn=70.18, en_iyi_adim=47, katman=5
+2026-10-19T16:06:06 BAŞLADI 20261019-160603_H05-602020-cora-resnet_s2 pid=20076 varyant=H05-602020-cora-resnet seed=2
+2026-10-19T16:06:47 BİTTİ 20261019-160603_H05-602020-cora-resnet_s2 rc=0 sure=41.2s val_score=74.16974306106567, val_accuracy=74.16974306106567, val_acc_resnet_cora=74.16974306106567, egitim_sure_sn=32.84, en_iyi_adim=89, katman=3
+2026-10-19T16:06:49 BAŞLADI 20261019-160647_H05-602020-cora-gcn_s2 pid=1920 varyant=H05-602020-cora-gcn seed=2
+2026-10-19T16:07:15 BİTTİ 20261019-160647_H05-602020-cora-gcn_s2 rc=0 sure=25.5s val_score=87.26937174797058, val_accuracy=87.26937174797058, val_acc_gcn_cora=87.26937174797058, egitim_sure_sn=18.0, en_iyi_adim=84, katman=1
+2026-10-19T16:07:17 BAŞLADI 20261019-160715_H05-602020-cora-sage_s2 pid=16448 varyant=H05-602020-cora-sage seed=2
+2026-10-19T16:08:35 BİTTİ 20261019-160715_H05-602020-cora-sage_s2 rc=0 sure=77.7s val_score=88.92989158630371, val_accuracy=88.92989158630371, val_acc_sage_cora=88.92989158630371, egitim_sure_sn=70.15, en_iyi_adim=81, katman=5
+2026-10-19T16:08:37 BAŞLADI 20261019-160835_H05-602020-cora-resnet_s3 pid=12192 varyant=H05-602020-cora-resnet seed=3
+2026-10-19T16:09:14 BAŞLADI 20261019-160914_H02-ablasyon_s0 pid=3744 varyant=H02-ablasyon seed=0
+2026-10-19T16:09:17 BİTTİ 20261019-160835_H05-602020-cora-resnet_s3 rc=0 sure=40.4s val_score=75.64575672149658, val_accuracy=75.64575672149658, val_acc_resnet_cora=75.64575672149658, egitim_sure_sn=32.78, en_iyi_adim=130, katman=3
+2026-10-19T16:09:20 BAŞLADI 20261019-160918_H05-602020-cora-gcn_s3 pid=16428 varyant=H05-602020-cora-gcn seed=3
+2026-10-19T16:09:52 BİTTİ 20261019-160918_H05-602020-cora-gcn_s3 rc=0 sure=31.8s val_score=87.82287836074829, val_accuracy=87.82287836074829, val_acc_gcn_cora=87.82287836074829, egitim_sure_sn=20.03, en_iyi_adim=147, katman=1
+2026-10-19T16:09:56 BAŞLADI 20261019-160953_H05-602020-cora-sage_s3 pid=14412 varyant=H05-602020-cora-sage seed=3
+2026-10-19T16:11:25 BİTTİ 20261019-160953_H05-602020-cora-sage_s3 rc=0 sure=89.1s val_score=88.19188475608826, val_accuracy=88.19188475608826, val_acc_sage_cora=88.19188475608826, egitim_sure_sn=73.84, en_iyi_adim=72, katman=5
+2026-10-19T16:11:30 BAŞLADI 20261019-161126_H05-602020-cora-resnet_s4 pid=4804 varyant=H05-602020-cora-resnet seed=4
+2026-10-19T16:12:19 BİTTİ 20261019-161126_H05-602020-cora-resnet_s4 rc=0 sure=49.0s val_score=73.06272983551025, val_accuracy=73.06272983551025, val_acc_resnet_cora=73.06272983551025, egitim_sure_sn=34.54, en_iyi_adim=104, katman=3
+2026-10-19T16:12:23 BAŞLADI 20261019-161220_H05-602020-cora-gcn_s4 pid=1412 varyant=H05-602020-cora-gcn seed=4
+2026-10-19T16:12:57 BİTTİ 20261019-161220_H05-602020-cora-gcn_s4 rc=0 sure=33.6s val_score=85.23985147476196, val_accuracy=85.23985147476196, val_acc_gcn_cora=85.23985147476196, egitim_sure_sn=19.82, en_iyi_adim=192, katman=1
+2026-10-19T16:13:02 BAŞLADI 20261019-161258_H05-602020-cora-sage_s4 pid=8948 varyant=H05-602020-cora-sage seed=4
+2026-10-19T16:14:29 BİTTİ 20261019-161258_H05-602020-cora-sage_s4 rc=0 sure=87.4s val_score=87.4538779258728, val_accuracy=87.4538779258728, val_acc_sage_cora=87.4538779258728, egitim_sure_sn=73.89, en_iyi_adim=75, katman=5
+2026-10-19T16:14:34 BAŞLADI 20261019-161430_H05-602020-citeseer-resnet_s0 pid=6676 varyant=H05-602020-citeseer-resnet seed=0
+2026-10-19T16:15:33 BİTTİ 20261019-161430_H05-602020-citeseer-resnet_s0 rc=0 sure=59.3s val_score=72.82282710075378, val_accuracy=72.82282710075378, val_acc_resnet_citeseer=72.82282710075378, egitim_sure_sn=45.05, en_iyi_adim=67, katman=3
+2026-10-19T16:15:38 BAŞLADI 20261019-161534_H05-602020-citeseer-gcn_s0 pid=19960 varyant=H05-602020-citeseer-gcn seed=0
+2026-10-19T16:16:21 BİTTİ 20261019-161534_H05-602020-citeseer-gcn_s0 rc=0 sure=43.9s val_score=76.72672867774963, val_accuracy=76.72672867774963, val_acc_gcn_citeseer=76.72672867774963, egitim_sure_sn=29.68, en_iyi_adim=28, katman=1
+2026-10-19T16:16:26 BAŞLADI 20261019-161622_H05-602020-citeseer-sage_s0 pid=7300 varyant=H05-602020-citeseer-sage seed=0
+2026-10-19T16:18:10 BİTTİ 20261019-161622_H05-602020-citeseer-sage_s0 rc=0 sure=103.6s val_score=76.72672867774963, val_accuracy=76.72672867774963, val_acc_sage_citeseer=76.72672867774963, egitim_sure_sn=89.21, en_iyi_adim=42, katman=5
+2026-10-19T16:18:14 BAŞLADI 20261019-161811_H05-602020-citeseer-resnet_s1 pid=2784 varyant=H05-602020-citeseer-resnet seed=1
+2026-10-19T16:19:14 BİTTİ 20261019-161811_H05-602020-citeseer-resnet_s1 rc=0 sure=59.5s val_score=72.82282710075378, val_accuracy=72.82282710075378, val_acc_resnet_citeseer=72.82282710075378, egitim_sure_sn=45.21, en_iyi_adim=58, katman=3
+2026-10-19T16:19:19 BAŞLADI 20261019-161915_H05-602020-citeseer-gcn_s1 pid=21816 varyant=H05-602020-citeseer-gcn seed=1
+2026-10-19T16:20:03 BİTTİ 20261019-161915_H05-602020-citeseer-gcn_s1 rc=0 sure=44.7s val_score=76.12612843513489, val_accuracy=76.12612843513489, val_acc_gcn_citeseer=76.12612843513489, egitim_sure_sn=29.9, en_iyi_adim=41, katman=1
+2026-10-19T16:20:08 BAŞLADI 20261019-162004_H05-602020-citeseer-sage_s1 pid=5596 varyant=H05-602020-citeseer-sage seed=1
+2026-10-19T16:21:52 BİTTİ 20261019-162004_H05-602020-citeseer-sage_s1 rc=0 sure=103.9s val_score=75.82582831382751, val_accuracy=75.82582831382751, val_acc_sage_citeseer=75.82582831382751, egitim_sure_sn=89.39, en_iyi_adim=71, katman=5
+2026-10-19T16:21:57 BAŞLADI 20261019-162153_H05-602020-citeseer-resnet_s2 pid=16024 varyant=H05-602020-citeseer-resnet seed=2
+2026-10-19T16:22:58 BİTTİ 20261019-162153_H05-602020-citeseer-resnet_s2 rc=0 sure=60.9s val_score=71.17117047309875, val_accuracy=71.17117047309875, val_acc_resnet_citeseer=71.17117047309875, egitim_sure_sn=45.1, en_iyi_adim=73, katman=3
+2026-10-19T16:22:59 BİTTİ 20261019-160914_H02-ablasyon_s0 rc=0 sure=824.6s n_gorev=105, gorev_sure_maks_sn=66.0, egitim_sure_sn=817.9, param_sayisi=0, cihaz=cpu, alt_grup=H02abl
+2026-10-19T16:23:01 BAŞLADI 20261019-162258_H05-602020-citeseer-gcn_s2 pid=1768 varyant=H05-602020-citeseer-gcn seed=2
+2026-10-19T16:23:36 BİTTİ 20261019-162258_H05-602020-citeseer-gcn_s2 rc=0 sure=35.3s val_score=75.37537813186646, val_accuracy=75.37537813186646, val_acc_gcn_citeseer=75.37537813186646, egitim_sure_sn=27.67, en_iyi_adim=56, katman=1
+2026-10-19T16:23:38 BAŞLADI 20261019-162336_H05-602020-citeseer-sage_s2 pid=7592 varyant=H05-602020-citeseer-sage seed=2
+2026-10-19T16:23:51 BAŞLADI 20261019-162351_H02abl-permutasyon_s20261019 pid=10280 varyant=H02abl-permutasyon seed=20261019
+2026-10-19T16:25:11 BİTTİ 20261019-162351_H02abl-permutasyon_s20261019 rc=99 sure=79.8s METRİK YOK
+2026-10-19T16:25:12 BİTTİ 20261019-162336_H05-602020-citeseer-sage_s2 rc=0 sure=93.7s val_score=75.37537813186646, val_accuracy=75.37537813186646, val_acc_sage_citeseer=75.37537813186646, egitim_sure_sn=86.0, en_iyi_adim=57, katman=5
+2026-10-19T16:25:14 BAŞLADI 20261019-162512_H05-602020-citeseer-resnet_s3 pid=9260 varyant=H05-602020-citeseer-resnet seed=3
+2026-10-19T16:26:05 BİTTİ 20261019-162512_H05-602020-citeseer-resnet_s3 rc=0 sure=51.1s val_score=73.27327728271484, val_accuracy=73.27327728271484, val_acc_resnet_citeseer=73.27327728271484, egitim_sure_sn=43.41, en_iyi_adim=64, katman=3
+2026-10-19T16:26:08 BAŞLADI 20261019-162606_H05-602020-citeseer-gcn_s3 pid=19728 varyant=H05-602020-citeseer-gcn seed=3
+2026-10-19T16:26:43 BİTTİ 20261019-162606_H05-602020-citeseer-gcn_s3 rc=0 sure=35.1s val_score=75.67567825317383, val_accuracy=75.67567825317383, val_acc_gcn_citeseer=75.67567825317383, egitim_sure_sn=27.56, en_iyi_adim=38, katman=1
+2026-10-19T16:26:45 BAŞLADI 20261019-162643_H05-602020-citeseer-sage_s3 pid=17292 varyant=H05-602020-citeseer-sage seed=3
+2026-10-19T16:28:17 BİTTİ 20261019-162643_H05-602020-citeseer-sage_s3 rc=0 sure=92.3s val_score=75.82582831382751, val_accuracy=75.82582831382751, val_acc_sage_citeseer=75.82582831382751, egitim_sure_sn=84.78, en_iyi_adim=51, katman=5
+2026-10-19T16:28:20 BAŞLADI 20261019-162818_H05-602020-citeseer-resnet_s4 pid=17412 varyant=H05-602020-citeseer-resnet seed=4
+2026-10-19T16:29:11 BİTTİ 20261019-162818_H05-602020-citeseer-resnet_s4 rc=0 sure=50.8s val_score=72.82282710075378, val_accuracy=72.82282710075378, val_acc_resnet_citeseer=72.82282710075378, egitim_sure_sn=43.3, en_iyi_adim=70, katman=3
+2026-10-19T16:29:13 BAŞLADI 20261019-162911_H05-602020-citeseer-gcn_s4 pid=6304 varyant=H05-602020-citeseer-gcn seed=4
+2026-10-19T16:29:48 BİTTİ 20261019-162911_H05-602020-citeseer-gcn_s4 rc=0 sure=35.0s val_score=74.47447776794434, val_accuracy=74.47447776794434, val_acc_gcn_citeseer=74.47447776794434, egitim_sure_sn=27.63, en_iyi_adim=56, katman=1
+2026-10-19T16:29:50 BAŞLADI 20261019-162948_H05-602020-citeseer-sage_s4 pid=11272 varyant=H05-602020-citeseer-sage seed=4
+2026-10-19T16:31:23 BİTTİ 20261019-162948_H05-602020-citeseer-sage_s4 rc=0 sure=92.1s val_score=75.52552819252014, val_accuracy=75.52552819252014, val_acc_sage_citeseer=75.52552819252014, egitim_sure_sn=84.71, en_iyi_adim=56, katman=5
+2026-10-19T16:31:25 BAŞLADI 20261019-163123_H05-602020-pubmed-resnet_s0 pid=4208 varyant=H05-602020-pubmed-resnet seed=0
+2026-10-19T16:34:21 BİTTİ 20261019-163123_H05-602020-pubmed-resnet_s0 rc=0 sure=176.0s val_score=88.26064467430115, val_accuracy=88.26064467430115, val_acc_resnet_pubmed=88.26064467430115, egitim_sure_sn=168.39, en_iyi_adim=896, katman=3
+2026-10-19T16:34:23 BAŞLADI 20261019-163421_H05-602020-pubmed-gcn_s0 pid=19244 varyant=H05-602020-pubmed-gcn seed=0
+2026-10-19T16:35:48 BİTTİ 20261019-163421_H05-602020-pubmed-gcn_s0 rc=0 sure=85.2s val_score=88.51419687271118, val_accuracy=88.51419687271118, val_acc_gcn_pubmed=88.51419687271118, egitim_sure_sn=77.63, en_iyi_adim=874, katman=1
+2026-10-19T16:35:51 BAŞLADI 20261019-163549_H05-602020-pubmed-sage_s0 pid=19436 varyant=H05-602020-pubmed-sage seed=0
+2026-10-19T16:43:12 BİTTİ 20261019-163549_H05-602020-pubmed-sage_s0 rc=0 sure=441.5s val_score=90.03549218177795, val_accuracy=90.03549218177795, val_acc_sage_pubmed=90.03549218177795, egitim_sure_sn=433.94, en_iyi_adim=449, katman=5
+2026-10-19T16:43:15 BAŞLADI 20261019-164313_H05-602020-pubmed-resnet_s1 pid=7892 varyant=H05-602020-pubmed-resnet seed=1
+2026-10-19T16:46:11 BİTTİ 20261019-164313_H05-602020-pubmed-resnet_s1 rc=0 sure=176.1s val_score=88.43812942504883, val_accuracy=88.43812942504883, val_acc_resnet_pubmed=88.43812942504883, egitim_sure_sn=168.6, en_iyi_adim=988, katman=3
+2026-10-19T16:46:13 BAŞLADI 20261019-164611_H05-602020-pubmed-gcn_s1 pid=1912 varyant=H05-602020-pubmed-gcn seed=1
+2026-10-19T16:47:38 BİTTİ 20261019-164611_H05-602020-pubmed-gcn_s1 rc=0 sure=85.3s val_score=89.07200694084167, val_accuracy=89.07200694084167, val_acc_gcn_pubmed=89.07200694084167, egitim_sure_sn=77.65, en_iyi_adim=953, katman=1
+2026-10-19T16:47:41 BAŞLADI 20261019-164739_H05-602020-pubmed-sage_s1 pid=1400 varyant=H05-602020-pubmed-sage seed=1
+2026-10-19T16:55:02 BİTTİ 20261019-164739_H05-602020-pubmed-sage_s1 rc=0 sure=441.2s val_score=90.03549218177795, val_accuracy=90.03549218177795, val_acc_sage_pubmed=90.03549218177795, egitim_sure_sn=433.59, en_iyi_adim=618, katman=5
+2026-10-19T16:55:04 BAŞLADI 20261019-165502_H05-602020-pubmed-resnet_s2 pid=10912 varyant=H05-602020-pubmed-resnet seed=2
+2026-10-19T16:58:01 BİTTİ 20261019-165502_H05-602020-pubmed-resnet_s2 rc=0 sure=176.2s val_score=87.29715943336487, val_accuracy=87.29715943336487, val_acc_resnet_pubmed=87.29715943336487, egitim_sure_sn=168.39, en_iyi_adim=887, katman=3
+2026-10-19T16:58:03 BAŞLADI 20261019-165801_H05-602020-pubmed-gcn_s2 pid=14380 varyant=H05-602020-pubmed-gcn seed=2
+2026-10-19T16:59:28 BİTTİ 20261019-165801_H05-602020-pubmed-gcn_s2 rc=0 sure=85.3s val_score=87.52535581588745, val_accuracy=87.52535581588745, val_acc_gcn_pubmed=87.52535581588745, egitim_sure_sn=77.73, en_iyi_adim=978, katman=1
+2026-10-19T16:59:31 BAŞLADI 20261019-165929_H05-602020-pubmed-sage_s2 pid=12520 varyant=H05-602020-pubmed-sage seed=2
+2026-10-19T17:06:53 BİTTİ 20261019-165929_H05-602020-pubmed-sage_s2 rc=0 sure=441.8s val_score=89.12271857261658, val_accuracy=89.12271857261658, val_acc_sage_pubmed=89.12271857261658, egitim_sure_sn=434.3, en_iyi_adim=532, katman=5
+2026-10-19T17:06:55 BAŞLADI 20261019-170653_H05-602020-pubmed-resnet_s3 pid=19556 varyant=H05-602020-pubmed-resnet seed=3
+2026-10-19T17:09:51 BİTTİ 20261019-170653_H05-602020-pubmed-resnet_s3 rc=0 sure=176.2s val_score=88.76774907112122, val_accuracy=88.76774907112122, val_acc_resnet_pubmed=88.76774907112122, egitim_sure_sn=168.41, en_iyi_adim=916, katman=3
+2026-10-19T17:09:54 BAŞLADI 20261019-170952_H05-602020-pubmed-gcn_s3 pid=17468 varyant=H05-602020-pubmed-gcn seed=3
+2026-10-19T17:11:19 BİTTİ 20261019-170952_H05-602020-pubmed-gcn_s3 rc=0 sure=85.6s val_score=88.66632580757141, val_accuracy=88.66632580757141, val_acc_gcn_pubmed=88.66632580757141, egitim_sure_sn=77.76, en_iyi_adim=928, katman=1
+2026-10-19T17:11:22 BAŞLADI 20261019-171120_H05-602020-pubmed-sage_s3 pid=11248 varyant=H05-602020-pubmed-sage seed=3
+2026-10-19T17:18:43 BİTTİ 20261019-171120_H05-602020-pubmed-sage_s3 rc=0 sure=441.4s val_score=89.50303792953491, val_accuracy=89.50303792953491, val_acc_sage_pubmed=89.50303792953491, egitim_sure_sn=433.81, en_iyi_adim=400, katman=5
+2026-10-19T17:18:50 BAŞLADI 20261019-171843_H05-602020-pubmed-resnet_s4 pid=12252 varyant=H05-602020-pubmed-resnet seed=4
+2026-10-19T17:21:56 BİTTİ 20261019-171843_H05-602020-pubmed-resnet_s4 rc=0 sure=186.7s val_score=86.81541085243225, val_accuracy=86.81541085243225, val_acc_resnet_pubmed=86.81541085243225, egitim_sure_sn=168.07, en_iyi_adim=827, katman=3
+2026-10-19T17:21:59 BAŞLADI 20261019-172157_H05-602020-pubmed-gcn_s4 pid=6356 varyant=H05-602020-pubmed-gcn seed=4
+2026-10-19T17:23:25 BİTTİ 20261019-172157_H05-602020-pubmed-gcn_s4 rc=0 sure=86.2s val_score=87.34787106513977, val_accuracy=87.34787106513977, val_acc_gcn_pubmed=87.34787106513977, egitim_sure_sn=77.65, en_iyi_adim=935, katman=1
+2026-10-19T17:23:27 BAŞLADI 20261019-172325_H05-602020-pubmed-sage_s4 pid=8512 varyant=H05-602020-pubmed-sage seed=4
+2026-10-19T17:30:49 BİTTİ 20261019-172325_H05-602020-pubmed-sage_s4 rc=0 sure=442.0s val_score=88.91987800598145, val_accuracy=88.91987800598145, val_acc_sage_pubmed=88.91987800598145, egitim_sure_sn=433.77, en_iyi_adim=683, katman=5
+2026-10-19T17:30:55 KUYRUK-BİTTİ h05-planetoid basarili=51/51 sure=5630.5s

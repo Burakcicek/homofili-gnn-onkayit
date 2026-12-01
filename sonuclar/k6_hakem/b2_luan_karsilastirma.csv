@@ -1,0 +1,8 @@
+graf,n_luan,n_bizim,luan_simetrik,luan_oz_dongu,luan_kosegen_disi_girdi,bizim_girdi,kosegen_disi_ayni,kosegen_disi_fark_girdi,luan_maks_agirlik,degisen_satir_ozdongu
+cornell,183,183,True,3,554,554,True,0,1.0,3
+wisconsin,251,251,True,16,900,900,True,0,1.0,16
+texas,183,183,True,16,558,558,True,0,1.0,16
+actor,7600,7600,True,93,53318,53318,True,0,1.0,93
+cora,2708,2708,True,0,10556,10556,True,0,1.0,0
+citeseer,3327,3327,True,124,9104,9104,True,0,1.0,124
+pubmed,19717,19717,True,3,88648,88648,True,0,1.0,3

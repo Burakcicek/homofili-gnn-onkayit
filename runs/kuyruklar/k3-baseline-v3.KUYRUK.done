@@ -1,0 +1,118 @@
+{
+  "kuyruk": "k3-baseline-v3",
+  "toplam": 329,
+  "koşulan": 14,
+  "basarili": 14,
+  "basarisiz": 0,
+  "sure_sn": 1911.0,
+  "bitis": "2026-10-18T22:24:10",
+  "kademeli": true,
+  "durduruldu_asama": 2,
+  "kapi_raporlari": [
+    {
+      "asama": 2,
+      "rc": 2,
+      "rapor": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\sonuclar\\beklenti-k3-baseline-v3-asama2.md"
+    }
+  ],
+  "sonuclar": [
+    {
+      "sira": 0,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 1,
+      "varyant": "baseline-gat",
+      "seed": "1",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 2,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 3,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 4,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 5,
+      "varyant": "baseline-gat",
+      "seed": "1",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 6,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 7,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 8,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 9,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 10,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 11,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 12,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 13,
+      "varyant": "baseline-gat",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    }
+  ]
+}

@@ -1,0 +1,751 @@
+{
+ "seed": 20261019,
+ "B": 5000,
+ "kosum_toplam": 404,
+ "kosum_ana": 315,
+ "kosum_dagilim": {
+  "k3-baseline|a1|tarama=False|rc=0": 9,
+  "k3-baseline|a2|tarama=True|rc=0": 15,
+  "k3-baseline-v2|a1|tarama=False|rc=0": 9,
+  "k3-baseline-v2|a2|tarama=False|rc=0": 2,
+  "k3-baseline-v2|a2|tarama=True|rc=0": 40,
+  "k3-baseline-v3|a2|tarama=False|rc=0": 14,
+  "k3-baseline-v4|a3|tarama=False|rc=0": 315
+ },
+ "gat_asama3": 0,
+ "gat_diger": [
+  [
+   "k3-baseline",
+   "1",
+   "roman-empire",
+   "0",
+   "5",
+   "50"
+  ],
+  [
+   "k3-baseline",
+   "1",
+   "minesweeper",
+   "0",
+   "5",
+   "50"
+  ],
+  [
+   "k3-baseline",
+   "1",
+   "questions",
+   "0",
+   "5",
+   "50"
+  ],
+  [
+   "k3-baseline",
+   "2",
+   "roman-empire",
+   "0",
+   "1",
+   "1000"
+  ],
+  [
+   "k3-baseline-v2",
+   "1",
+   "roman-empire",
+   "0",
+   "5",
+   "50"
+  ],
+  [
+   "k3-baseline-v2",
+   "1",
+   "minesweeper",
+   "0",
+   "5",
+   "50"
+  ],
+  [
+   "k3-baseline-v2",
+   "1",
+   "questions",
+   "0",
+   "5",
+   "50"
+  ],
+  [
+   "k3-baseline-v2",
+   "2",
+   "roman-empire",
+   "0",
+   "1",
+   "1000"
+  ],
+  [
+   "k3-baseline-v2",
+   "2",
+   "roman-empire",
+   "0",
+   "2",
+   "1000"
+  ],
+  [
+   "k3-baseline-v2",
+   "2",
+   "roman-empire",
+   "0",
+   "3",
+   "1000"
+  ],
+  [
+   "k3-baseline-v2",
+   "2",
+   "roman-empire",
+   "0",
+   "4",
+   "1000"
+  ],
+  [
+   "k3-baseline-v2",
+   "2",
+   "roman-empire",
+   "0",
+   "5",
+   "1000"
+  ],
+  [
+   "k3-baseline-v2",
+   "2",
+   "minesweeper",
+   "0",
+   "1",
+   "1000"
+  ],
+  [
+   "k3-baseline-v2",
+   "2",
+   "minesweeper",
+   "0",
+   "2",
+   "1000"
+  ],
+  [
+   "k3-baseline-v2",
+   "2",
+   "minesweeper",
+   "0",
+   "3",
+   "1000"
+  ],
+  [
+   "k3-baseline-v2",
+   "2",
+   "minesweeper",
+   "0",
+   "4",
+   "1000"
+  ],
+  [
+   "k3-baseline-v2",
+   "2",
+   "minesweeper",
+   "0",
+   "5",
+   "1000"
+  ],
+  [
+   "k3-baseline-v3",
+   "2",
+   "roman-empire",
+   "1",
+   "3",
+   "1000"
+  ],
+  [
+   "k3-baseline-v3",
+   "2",
+   "minesweeper",
+   "1",
+   "4",
+   "1000"
+  ],
+  [
+   "k3-baseline-v3",
+   "2",
+   "cora",
+   "0",
+   "4",
+   "1000"
+  ],
+  [
+   "k3-baseline-v3",
+   "2",
+   "texas",
+   "0",
+   "4",
+   "1000"
+  ]
+ ],
+ "katman": {
+  "actor|gcn": [
+   1
+  ],
+  "actor|resnet": [
+   3
+  ],
+  "actor|sage": [
+   5
+  ],
+  "amazon-computers|gcn": [
+   1
+  ],
+  "amazon-computers|resnet": [
+   3
+  ],
+  "amazon-computers|sage": [
+   5
+  ],
+  "amazon-photo|gcn": [
+   1
+  ],
+  "amazon-photo|resnet": [
+   3
+  ],
+  "amazon-photo|sage": [
+   5
+  ],
+  "amazon-ratings|gcn": [
+   1
+  ],
+  "amazon-ratings|resnet": [
+   3
+  ],
+  "amazon-ratings|sage": [
+   5
+  ],
+  "chameleon-filtered|gcn": [
+   1
+  ],
+  "chameleon-filtered|resnet": [
+   3
+  ],
+  "chameleon-filtered|sage": [
+   5
+  ],
+  "citeseer|gcn": [
+   1
+  ],
+  "citeseer|resnet": [
+   3
+  ],
+  "citeseer|sage": [
+   5
+  ],
+  "coauthor-cs|gcn": [
+   1
+  ],
+  "coauthor-cs|resnet": [
+   3
+  ],
+  "coauthor-cs|sage": [
+   5
+  ],
+  "coauthor-physics|gcn": [
+   1
+  ],
+  "coauthor-physics|resnet": [
+   3
+  ],
+  "coauthor-physics|sage": [
+   5
+  ],
+  "cora|gcn": [
+   1
+  ],
+  "cora|resnet": [
+   3
+  ],
+  "cora|sage": [
+   5
+  ],
+  "cornell|gcn": [
+   1
+  ],
+  "cornell|resnet": [
+   3
+  ],
+  "cornell|sage": [
+   5
+  ],
+  "minesweeper|gcn": [
+   2
+  ],
+  "minesweeper|resnet": [
+   3
+  ],
+  "minesweeper|sage": [
+   5
+  ],
+  "pubmed|gcn": [
+   1
+  ],
+  "pubmed|resnet": [
+   3
+  ],
+  "pubmed|sage": [
+   5
+  ],
+  "questions|gcn": [
+   1
+  ],
+  "questions|resnet": [
+   3
+  ],
+  "questions|sage": [
+   5
+  ],
+  "roman-empire|gcn": [
+   1
+  ],
+  "roman-empire|resnet": [
+   3
+  ],
+  "roman-empire|sage": [
+   5
+  ],
+  "squirrel-filtered|gcn": [
+   1
+  ],
+  "squirrel-filtered|resnet": [
+   3
+  ],
+  "squirrel-filtered|sage": [
+   5
+  ],
+  "texas|gcn": [
+   1
+  ],
+  "texas|resnet": [
+   3
+  ],
+  "texas|sage": [
+   5
+  ],
+  "tolokers|gcn": [
+   1
+  ],
+  "tolokers|resnet": [
+   3
+  ],
+  "tolokers|sage": [
+   5
+  ],
+  "wikics|gcn": [
+   1
+  ],
+  "wikics|resnet": [
+   3
+  ],
+  "wikics|sage": [
+   5
+  ],
+  "wisconsin|gcn": [
+   1
+  ],
+  "wisconsin|resnet": [
+   3
+  ],
+  "wisconsin|sage": [
+   5
+  ]
+ },
+ "metrik": {
+  "actor": "accuracy",
+  "amazon-computers": "accuracy",
+  "amazon-photo": "accuracy",
+  "amazon-ratings": "accuracy",
+  "chameleon-filtered": "accuracy",
+  "citeseer": "accuracy",
+  "coauthor-cs": "accuracy",
+  "coauthor-physics": "accuracy",
+  "cora": "accuracy",
+  "cornell": "accuracy",
+  "minesweeper": "roc_auc",
+  "pubmed": "accuracy",
+  "questions": "roc_auc",
+  "roman-empire": "accuracy",
+  "squirrel-filtered": "accuracy",
+  "texas": "accuracy",
+  "tolokers": "roc_auc",
+  "wikics": "accuracy",
+  "wisconsin": "accuracy"
+ },
+ "train_olcu_nan": {
+  "pubmed|h_adj": 3,
+  "pubmed|h_class": 3,
+  "pubmed|h_edge": 3,
+  "pubmed|h_node": 3,
+  "pubmed|h_unb": 3,
+  "pubmed|li_edge": 3,
+  "pubmed|li_node": 3
+ },
+ "alt_kumeler": {
+  "tum": [
+   "actor",
+   "amazon-computers",
+   "amazon-photo",
+   "amazon-ratings",
+   "chameleon-filtered",
+   "citeseer",
+   "coauthor-cs",
+   "coauthor-physics",
+   "cora",
+   "cornell",
+   "minesweeper",
+   "pubmed",
+   "questions",
+   "roman-empire",
+   "squirrel-filtered",
+   "texas",
+   "tolokers",
+   "wikics",
+   "wisconsin"
+  ],
+  "webkb_haric": [
+   "actor",
+   "amazon-computers",
+   "amazon-photo",
+   "amazon-ratings",
+   "chameleon-filtered",
+   "citeseer",
+   "coauthor-cs",
+   "coauthor-physics",
+   "cora",
+   "minesweeper",
+   "pubmed",
+   "questions",
+   "roman-empire",
+   "squirrel-filtered",
+   "tolokers",
+   "wikics"
+  ],
+  "planetoid_haric": [
+   "actor",
+   "amazon-computers",
+   "amazon-photo",
+   "amazon-ratings",
+   "chameleon-filtered",
+   "coauthor-cs",
+   "coauthor-physics",
+   "cornell",
+   "minesweeper",
+   "questions",
+   "roman-empire",
+   "squirrel-filtered",
+   "texas",
+   "tolokers",
+   "wikics",
+   "wisconsin"
+  ],
+  "webkb+planetoid_haric": [
+   "actor",
+   "amazon-computers",
+   "amazon-photo",
+   "amazon-ratings",
+   "chameleon-filtered",
+   "coauthor-cs",
+   "coauthor-physics",
+   "minesweeper",
+   "questions",
+   "roman-empire",
+   "squirrel-filtered",
+   "tolokers",
+   "wikics"
+  ],
+  "yalniz_accuracy": [
+   "actor",
+   "amazon-computers",
+   "amazon-photo",
+   "amazon-ratings",
+   "chameleon-filtered",
+   "citeseer",
+   "coauthor-cs",
+   "coauthor-physics",
+   "cora",
+   "cornell",
+   "pubmed",
+   "roman-empire",
+   "squirrel-filtered",
+   "texas",
+   "wikics",
+   "wisconsin"
+  ],
+  "etiket_orani>=0.3": [
+   "actor",
+   "amazon-computers",
+   "amazon-photo",
+   "amazon-ratings",
+   "chameleon-filtered",
+   "coauthor-cs",
+   "coauthor-physics",
+   "cornell",
+   "minesweeper",
+   "questions",
+   "roman-empire",
+   "squirrel-filtered",
+   "texas",
+   "tolokers",
+   "wisconsin"
+  ],
+  "platonov_7": [
+   "amazon-ratings",
+   "chameleon-filtered",
+   "minesweeper",
+   "questions",
+   "roman-empire",
+   "squirrel-filtered",
+   "tolokers"
+  ],
+  "platonov_disi_12": [
+   "actor",
+   "amazon-computers",
+   "amazon-photo",
+   "citeseer",
+   "coauthor-cs",
+   "coauthor-physics",
+   "cora",
+   "cornell",
+   "pubmed",
+   "texas",
+   "wikics",
+   "wisconsin"
+  ],
+  "h_adj>=0.5(homofilik)": [
+   "amazon-computers",
+   "amazon-photo",
+   "citeseer",
+   "coauthor-cs",
+   "coauthor-physics",
+   "cora",
+   "pubmed",
+   "wikics"
+  ],
+  "h_adj<0.5(heterofilik)": [
+   "actor",
+   "amazon-ratings",
+   "chameleon-filtered",
+   "cornell",
+   "minesweeper",
+   "questions",
+   "roman-empire",
+   "squirrel-filtered",
+   "texas",
+   "tolokers",
+   "wisconsin"
+  ]
+ },
+ "split04_duyarlilik": {
+  "tam|h_edge|d_best_test": [
+   0.28070175438596495,
+   0.28070175438596495
+  ],
+  "tam|h_edge|d_best_val": [
+   0.15263157894736842,
+   0.15263157894736842
+  ],
+  "tam|h_node|d_best_test": [
+   0.25263157894736843,
+   0.25263157894736843
+  ],
+  "tam|h_node|d_best_val": [
+   0.12982456140350876,
+   0.12982456140350876
+  ],
+  "tam|h_class|d_best_test": [
+   0.14912280701754385,
+   0.14912280701754385
+  ],
+  "tam|h_class|d_best_val": [
+   0.057894736842105256,
+   0.057894736842105256
+  ],
+  "tam|h_adj|d_best_test": [
+   0.28596491228070176,
+   0.28596491228070176
+  ],
+  "tam|h_adj|d_best_val": [
+   0.1754385964912281,
+   0.1754385964912281
+  ],
+  "tam|li_edge|d_best_test": [
+   -0.11929824561403508,
+   -0.11929824561403508
+  ],
+  "tam|li_edge|d_best_val": [
+   -0.12105263157894736,
+   -0.12105263157894736
+  ],
+  "tam|li_node|d_best_test": [
+   -0.1649122807017544,
+   -0.1649122807017544
+  ],
+  "tam|li_node|d_best_val": [
+   -0.15263157894736842,
+   -0.15263157894736842
+  ],
+  "tam|h_unb|d_best_test": [
+   0.17719298245614035,
+   0.17719298245614035
+  ],
+  "tam|h_unb|d_best_val": [
+   0.0912280701754386,
+   0.0912280701754386
+  ],
+  "tam|h_agg|d_best_test": [
+   0.010526315789473684,
+   0.010526315789473684
+  ],
+  "tam|h_agg|d_best_val": [
+   -0.0017543859649122807,
+   -0.0017543859649122807
+  ],
+  "tam|h_kr|d_best_test": [
+   0.2564945880212885,
+   0.2564945880212885
+  ],
+  "tam|h_kr|d_best_val": [
+   0.2735942272227077,
+   0.2735942272227077
+  ],
+  "tam|h_gnb|d_best_test": [
+   0.3825369411420259,
+   0.3825369411420259
+  ],
+  "tam|h_gnb|d_best_val": [
+   0.3845880775556561,
+   0.3845880775556561
+  ],
+  "train|h_edge|d_best_test": [
+   0.21403508771929824,
+   0.21403508771929824
+  ],
+  "train|h_edge|d_best_val": [
+   0.16842105263157894,
+   0.16842105263157894
+  ],
+  "train|h_node|d_best_test": [
+   0.20175438596491227,
+   0.20175438596491227
+  ],
+  "train|h_node|d_best_val": [
+   0.15438596491228068,
+   0.15438596491228068
+  ],
+  "train|h_class|d_best_test": [
+   0.028070175438596492,
+   0.028070175438596492
+  ],
+  "train|h_class|d_best_val": [
+   0.014035087719298246,
+   0.014035087719298246
+  ],
+  "train|h_adj|d_best_test": [
+   0.2070175438596491,
+   0.2070175438596491
+  ],
+  "train|h_adj|d_best_val": [
+   0.1842105263157895,
+   0.1842105263157895
+  ],
+  "train|li_edge|d_best_test": [
+   0.015789473684210527,
+   0.015789473684210527
+  ],
+  "train|li_edge|d_best_val": [
+   -0.008771929824561405,
+   -0.008771929824561405
+  ],
+  "train|li_node|d_best_test": [
+   -0.02456140350877193,
+   -0.02456140350877193
+  ],
+  "train|li_node|d_best_val": [
+   -0.05087719298245614,
+   -0.05087719298245614
+  ],
+  "train|h_unb|d_best_test": [
+   0.12631578947368421,
+   0.12631578947368421
+  ],
+  "train|h_unb|d_best_val": [
+   0.10526315789473684,
+   0.10526315789473684
+  ],
+  "train|h_agg|d_best_test": [
+   -0.2771929824561403,
+   -0.2771929824561403
+  ],
+  "train|h_agg|d_best_val": [
+   -0.2508771929824561,
+   -0.2508771929824561
+  ],
+  "train|h_kr|d_best_test": [
+   0.44998933505871064,
+   0.44998933505871064
+  ],
+  "train|h_kr|d_best_val": [
+   0.49081310978568643,
+   0.49081310978568643
+  ],
+  "train|h_gnb|d_best_test": [
+   0.31779076059225575,
+   0.31779076059225575
+  ],
+  "train|h_gnb|d_best_val": [
+   0.31965463602094935,
+   0.31965463602094935
+  ]
+ },
+ "d_best_test_kesin": {
+  "actor": 3.4473681449890137,
+  "amazon-computers": 6.385455131530762,
+  "amazon-photo": 4.107260704040527,
+  "amazon-ratings": 6.542544960975647,
+  "chameleon-filtered": 2.5484222173690796,
+  "citeseer": 13.540000915527344,
+  "coauthor-cs": 0.19099831581115723,
+  "coauthor-physics": 0.7741379737854004,
+  "cora": 24.46000099182129,
+  "cornell": -1.081080436706543,
+  "minesweeper": 42.81799,
+  "pubmed": 6.780000925064087,
+  "questions": 5.716357775987109,
+  "roman-empire": 19.917049407958984,
+  "squirrel-filtered": 0.6629979610443115,
+  "texas": 0.0,
+  "tolokers": 9.362902591715955,
+  "wikics": 5.695228576660156,
+  "wisconsin": -3.529411554336548
+ },
+ "val_test_delta_spearman": 0.9543859649122807,
+ "val_test_delta_pearson": 0.9900036190481009,
+ "gnn_secim": {
+  "actor": "sage",
+  "amazon-computers": "gcn",
+  "amazon-photo": "sage",
+  "amazon-ratings": "sage",
+  "chameleon-filtered": "gcn",
+  "citeseer": "sage",
+  "coauthor-cs": "sage",
+  "coauthor-physics": "sage",
+  "cora": "sage",
+  "cornell": "sage",
+  "minesweeper": "sage",
+  "pubmed": "sage",
+  "questions": "sage",
+  "roman-empire": "sage",
+  "squirrel-filtered": "gcn",
+  "texas": "sage",
+  "tolokers": "sage",
+  "wikics": "sage",
+  "wisconsin": "sage"
+ },
+ "n_graf": 19
+}

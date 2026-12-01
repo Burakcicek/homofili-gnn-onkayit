@@ -1,0 +1,377 @@
+{
+ "not_": "Aile-K betimsel; karar yok. Gözlenen güç (post-hoc) yerine MDE (Hoenig & Heisey 2001 eleştirisi).",
+ "rho_zy": 0.49081310978568643,
+ "N": 19,
+ "R": 4000,
+ "izgara": [
+  0.0,
+  0.025,
+  0.05,
+  0.075,
+  0.1,
+  0.125,
+  0.15,
+  0.175,
+  0.2,
+  0.225,
+  0.25,
+  0.275,
+  0.3,
+  0.325,
+  0.35,
+  0.375,
+  0.4,
+  0.425,
+  0.45,
+  0.475,
+  0.5
+ ],
+ "mde_benzetim": {
+  "r_xz=0.155 (H02 gözlenen)|bag0": {
+   "r_xz": 0.15494478135011275,
+   "bag_rakip": 0,
+   "mde80_alpha05": null,
+   "mde80_holm_m4": null,
+   "guc_d0": 0.02575,
+   "maks_delta_pd": 0.425
+  },
+  "r_xz=0.155 (H02 gözlenen)|bag9": {
+   "r_xz": 0.15494478135011275,
+   "bag_rakip": 9,
+   "mde80_alpha05": null,
+   "mde80_holm_m4": null,
+   "guc_d0": 0.0355,
+   "maks_delta_pd": 0.425
+  },
+  "r_xz=0.5|bag0": {
+   "r_xz": 0.5,
+   "bag_rakip": 0,
+   "mde80_alpha05": 0.40257812500000006,
+   "mde80_holm_m4": 0.44073455759599334,
+   "guc_d0": 0.024,
+   "maks_delta_pd": 0.5
+  },
+  "r_xz=0.5|bag9": {
+   "r_xz": 0.5,
+   "bag_rakip": 9,
+   "mde80_alpha05": 0.39896825396825397,
+   "mde80_holm_m4": 0.43569979716024343,
+   "guc_d0": 0.04175,
+   "maks_delta_pd": 0.5
+  },
+  "r_xz=0.548 ((i) gözlenen)|bag0": {
+   "r_xz": 0.5483375196282432,
+   "bag_rakip": 0,
+   "mde80_alpha05": 0.39566395663956644,
+   "mde80_holm_m4": 0.4304301075268817,
+   "guc_d0": 0.0265,
+   "maks_delta_pd": 0.5
+  },
+  "r_xz=0.548 ((i) gözlenen)|bag9": {
+   "r_xz": 0.5483375196282432,
+   "bag_rakip": 9,
+   "mde80_alpha05": 0.38819930069930075,
+   "mde80_holm_m4": 0.4252079002079002,
+   "guc_d0": 0.0415,
+   "maks_delta_pd": 0.5
+  },
+  "r_xz=0.8|bag0": {
+   "r_xz": 0.8,
+   "bag_rakip": 0,
+   "mde80_alpha05": 0.3057142857142857,
+   "mde80_holm_m4": 0.34104545454545454,
+   "guc_d0": 0.03575,
+   "maks_delta_pd": 0.4
+  },
+  "r_xz=0.8|bag9": {
+   "r_xz": 0.8,
+   "bag_rakip": 9,
+   "mde80_alpha05": 0.31174142480211087,
+   "mde80_holm_m4": 0.3466981132075472,
+   "guc_d0": 0.04625,
+   "maks_delta_pd": 0.4
+  },
+  "r_xz=0.834 (H01 gözlenen)|bag0": {
+   "r_xz": 0.834103942717074,
+   "bag_rakip": 0,
+   "mde80_alpha05": 0.2883177570093458,
+   "mde80_holm_m4": 0.3200735294117647,
+   "guc_d0": 0.029,
+   "maks_delta_pd": 0.375
+  },
+  "r_xz=0.834 (H01 gözlenen)|bag9": {
+   "r_xz": 0.834103942717074,
+   "bag_rakip": 9,
+   "mde80_alpha05": 0.29395,
+   "mde80_holm_m4": 0.3317124735729387,
+   "guc_d0": 0.051,
+   "maks_delta_pd": 0.375
+  }
+ },
+ "tost_bootstrap": {
+  "d_best_val": {
+   "H01": {
+    "delta_rho": -0.003093811540072433,
+    "ga95": [
+     -0.26089705810656055,
+     0.26321513486532283
+    ],
+    "ga90": [
+     -0.21638147997038965,
+     0.2078200505062087
+    ],
+    "se_boot": 0.12976922853623274,
+    "mde80_se_alpha05": 0.36355955243303323,
+    "mde80_se_holm_m4": 0.4333418507256886,
+    "ustun_olmama_d0.1": false,
+    "esdegerlik_d0.1": false,
+    "ustun_olmama_d0.2": false,
+    "esdegerlik_d0.2": false,
+    "ustun_olmama_icin_gereken_marj": 0.21638147997038965,
+    "esdegerlik_icin_gereken_marj": 0.21638147997038965,
+    "dogrulama_karar_json_ga95": [
+     -0.26089705810656055,
+     0.26321513486532283
+    ]
+   },
+   "H02": {
+    "delta_rho": 0.13023952179326087,
+    "ga95": [
+     -0.323750698705577,
+     0.649729436327013
+    ],
+    "ga90": [
+     -0.24616885277284267,
+     0.5544798186681876
+    ],
+    "se_boot": 0.24402904315839993,
+    "mde80_se_alpha05": 0.6836681601028248,
+    "mde80_se_holm_m4": 0.8148927013429396,
+    "ustun_olmama_d0.1": false,
+    "esdegerlik_d0.1": false,
+    "ustun_olmama_d0.2": false,
+    "esdegerlik_d0.2": false,
+    "ustun_olmama_icin_gereken_marj": 0.24616885277284267,
+    "esdegerlik_icin_gereken_marj": 0.5544798186681876,
+    "dogrulama_karar_json_ga95": [
+     -0.323750698705577,
+     0.649729436327013
+    ]
+   },
+   "H03": {
+    "delta_rho": -0.0732692501365636,
+    "ga95": [
+     -0.6025371205045357,
+     0.4542313742139994
+    ],
+    "ga90": [
+     -0.5062118750044095,
+     0.3535474206430125
+    ],
+    "se_boot": 0.2622532567423803,
+    "mde80_se_alpha05": 0.7347248474914378,
+    "mde80_se_holm_m4": 0.8757493044959535,
+    "ustun_olmama_d0.1": false,
+    "esdegerlik_d0.1": false,
+    "ustun_olmama_d0.2": false,
+    "esdegerlik_d0.2": false,
+    "ustun_olmama_icin_gereken_marj": 0.5062118750044095,
+    "esdegerlik_icin_gereken_marj": 0.5062118750044095,
+    "dogrulama_karar_json_ga95": [
+     -0.6025371205045357,
+     0.4542313742139994
+    ]
+   },
+   "H04": {
+    "delta_rho": -0.3434446887330549,
+    "ga95": [
+     -0.8550148448013939,
+     0.25468084819565057
+    ],
+    "ga90": [
+     -0.7767884548471167,
+     0.1469751009723292
+    ],
+    "se_boot": 0.2832237130160241,
+    "mde80_se_alpha05": 0.7934753678047627,
+    "mde80_se_holm_m4": 0.9457765092091699,
+    "ustun_olmama_d0.1": false,
+    "esdegerlik_d0.1": false,
+    "ustun_olmama_d0.2": false,
+    "esdegerlik_d0.2": false,
+    "ustun_olmama_icin_gereken_marj": 0.7767884548471167,
+    "esdegerlik_icin_gereken_marj": 0.7767884548471167,
+    "dogrulama_karar_json_ga95": [
+     -0.8550148448013939,
+     0.25468084819565057
+    ]
+   },
+   "(i)": {
+    "delta_rho": 0.3723447849511556,
+    "ga95": [
+     0.028889212470979315,
+     0.7999794565501829
+    ],
+    "ga90": [
+     0.07528816877681227,
+     0.7256307181322023
+    ],
+    "se_boot": 0.19866439170369785,
+    "mde80_se_alpha05": 0.5565752231624845,
+    "mde80_se_holm_m4": 0.6634053091418092,
+    "ustun_olmama_d0.1": true,
+    "esdegerlik_d0.1": false,
+    "ustun_olmama_d0.2": true,
+    "esdegerlik_d0.2": false,
+    "ustun_olmama_icin_gereken_marj": 0.0,
+    "esdegerlik_icin_gereken_marj": 0.7256307181322023
+   },
+   "(ii)": {
+    "delta_rho": 0.007432504249401284,
+    "ga95": [
+     -0.3854571973633662,
+     0.41277825725649875
+    ],
+    "ga90": [
+     -0.3065192157065448,
+     0.33589809707476004
+    ],
+    "se_boot": 0.19882384177832238,
+    "mde80_se_alpha05": 0.5570219361345796,
+    "mde80_se_holm_m4": 0.6639377650345931,
+    "ustun_olmama_d0.1": false,
+    "esdegerlik_d0.1": false,
+    "ustun_olmama_d0.2": false,
+    "esdegerlik_d0.2": false,
+    "ustun_olmama_icin_gereken_marj": 0.3065192157065448,
+    "esdegerlik_icin_gereken_marj": 0.33589809707476004
+   }
+  },
+  "d_best_test": {
+   "H01": {
+    "delta_rho": 0.09036154213427183,
+    "ga95": [
+     -0.19169107404553556,
+     0.40625207200907115
+    ],
+    "ga90": [
+     -0.13820588100625747,
+     0.34296909933970626
+    ],
+    "se_boot": 0.14675516054268023,
+    "mde80_se_alpha05": 0.4111470884581685,
+    "mde80_se_holm_m4": 0.49006342713484086,
+    "ustun_olmama_d0.1": false,
+    "esdegerlik_d0.1": false,
+    "ustun_olmama_d0.2": true,
+    "esdegerlik_d0.2": false,
+    "ustun_olmama_icin_gereken_marj": 0.13820588100625747,
+    "esdegerlik_icin_gereken_marj": 0.34296909933970626
+   },
+   "H02": {
+    "delta_rho": 0.12018610353778059,
+    "ga95": [
+     -0.3094214163821032,
+     0.5871409813046705
+    ],
+    "ga90": [
+     -0.24073876640409436,
+     0.5029430826495744
+    ],
+    "se_boot": 0.22684105388427564,
+    "mde80_se_alpha05": 0.635514543423354,
+    "mde80_se_holm_m4": 0.7574963897032916,
+    "ustun_olmama_d0.1": false,
+    "esdegerlik_d0.1": false,
+    "ustun_olmama_d0.2": false,
+    "esdegerlik_d0.2": false,
+    "ustun_olmama_icin_gereken_marj": 0.24073876640409436,
+    "esdegerlik_icin_gereken_marj": 0.5029430826495744
+   },
+   "H03": {
+    "delta_rho": -0.06753319470783348,
+    "ga95": [
+     -0.6480355443938601,
+     0.5103830655626987
+    ],
+    "ga90": [
+     -0.5511896513831522,
+     0.41554101818856803
+    ],
+    "se_boot": 0.29685023051580367,
+    "mde80_se_alpha05": 0.8316512178065028,
+    "mde80_se_holm_m4": 0.9912799030330127,
+    "ustun_olmama_d0.1": false,
+    "esdegerlik_d0.1": false,
+    "ustun_olmama_d0.2": false,
+    "esdegerlik_d0.2": false,
+    "ustun_olmama_icin_gereken_marj": 0.5511896513831522,
+    "esdegerlik_icin_gereken_marj": 0.5511896513831522
+   },
+   "H04": {
+    "delta_rho": -0.26402442277800886,
+    "ga95": [
+     -0.8300708080487204,
+     0.3383271056633884
+    ],
+    "ga90": [
+     -0.7321221704711444,
+     0.2425266956529316
+    ],
+    "se_boot": 0.29523730348171506,
+    "mde80_se_alpha05": 0.8271324652699054,
+    "mde80_se_holm_m4": 0.9858938127100491,
+    "ustun_olmama_d0.1": false,
+    "esdegerlik_d0.1": false,
+    "ustun_olmama_d0.2": false,
+    "esdegerlik_d0.2": false,
+    "ustun_olmama_icin_gereken_marj": 0.7321221704711444,
+    "esdegerlik_icin_gereken_marj": 0.7321221704711444
+   },
+   "(i)": {
+    "delta_rho": 0.34474750704655255,
+    "ga95": [
+     -0.008060309502017205,
+     0.7674275422676303
+    ],
+    "ga90": [
+     0.04075155365784874,
+     0.6902691128772382
+    ],
+    "se_boot": 0.19847348818180624,
+    "mde80_se_alpha05": 0.5560403906774672,
+    "mde80_se_holm_m4": 0.6627678199125081,
+    "ustun_olmama_d0.1": true,
+    "esdegerlik_d0.1": false,
+    "ustun_olmama_d0.2": true,
+    "esdegerlik_d0.2": false,
+    "ustun_olmama_icin_gereken_marj": 0.0,
+    "esdegerlik_icin_gereken_marj": 0.6902691128772382
+   },
+   "(ii)": {
+    "delta_rho": 0.07808084037988583,
+    "ga95": [
+     -0.36170987733574184,
+     0.4853585261494675
+    ],
+    "ga90": [
+     -0.2706187260550648,
+     0.4098564885764095
+    ],
+    "se_boot": 0.20663073421521053,
+    "mde80_se_alpha05": 0.5788936105851634,
+    "mde80_se_holm_m4": 0.6900075294554621,
+    "ustun_olmama_d0.1": false,
+    "esdegerlik_d0.1": false,
+    "ustun_olmama_d0.2": false,
+    "esdegerlik_d0.2": false,
+    "ustun_olmama_icin_gereken_marj": 0.2706187260550648,
+    "esdegerlik_icin_gereken_marj": 0.4098564885764095
+   }
+  }
+ },
+ "z_carpan": {
+  "alpha05": 2.8015852181129683,
+  "holm_m4": 3.3393267079852884
+ }
+}

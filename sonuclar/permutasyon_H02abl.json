@@ -1,0 +1,74 @@
+{
+ "ablasyonlar": {
+  "i": {
+   "graflar": {
+    "roman-empire": {
+     "ref": "6.227272727272731",
+     "valtest": "6.227272727272731",
+     "train_disi": "6.227272727272731",
+     "train": "-0.4545454545454561",
+     "valtest_bitbit_ayni": true,
+     "train_disi_bitbit_ayni": true,
+     "train_degisti": true
+    },
+    "cora": {
+     "ref": "17.5892857142857",
+     "valtest": "17.5892857142857",
+     "train_disi": "17.5892857142857",
+     "train": "0.6607142857142811",
+     "valtest_bitbit_ayni": true,
+     "train_disi_bitbit_ayni": true,
+     "train_degisti": true
+    }
+   },
+   "permutasyon_ok": true
+  },
+  "ii": {
+   "graflar": {
+    "roman-empire": {
+     "ref": "-24.065656565656564",
+     "valtest": "-24.065656565656564",
+     "train_disi": "-24.065656565656564",
+     "train": "-0.0909090909090908",
+     "valtest_bitbit_ayni": true,
+     "train_disi_bitbit_ayni": true,
+     "train_degisti": true
+    },
+    "cora": {
+     "ref": "20.51785714285714",
+     "valtest": "20.51785714285714",
+     "train_disi": "20.51785714285714",
+     "train": "1.8035714285714266",
+     "valtest_bitbit_ayni": true,
+     "train_disi_bitbit_ayni": true,
+     "train_degisti": true
+    }
+   },
+   "permutasyon_ok": true
+  }
+ },
+ "permutasyon_ok": true,
+ "kod_denetimi": {
+  "dosyalar": [
+   "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\varyantlar\\H02-ablasyon\\ablasyon.py",
+   "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\varyantlar\\H02-ablasyon\\permutasyon_testi.py"
+  ],
+  "desenler": [
+   "runs[/\\\\]",
+   "metrics\\.json",
+   "preds\\.npz",
+   "delta_\\w*\\.csv",
+   "test_mask",
+   "val_mask",
+   "hata-analizi",
+   "d_best_"
+  ],
+  "eslesme": [],
+  "kod_denetimi_ok": true
+ },
+ "kod_denetimi_ok": true,
+ "seed": 20261019,
+ "split": 0,
+ "sure_sn": 73.3,
+ "zaman": "2026-10-19 16:25:10"
+}

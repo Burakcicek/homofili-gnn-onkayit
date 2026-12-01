@@ -1,0 +1,2219 @@
+{
+  "kuyruk": "k3-baseline-v4",
+  "toplam": 315,
+  "koşulan": 315,
+  "basarili": 315,
+  "basarisiz": 0,
+  "sure_sn": 58135.0,
+  "bitis": "2026-10-19T14:37:33",
+  "kademeli": true,
+  "durduruldu_asama": null,
+  "kapi_raporlari": [],
+  "sonuclar": [
+    {
+      "sira": 0,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 1,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 2,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 3,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 4,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 5,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 6,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 7,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 8,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 9,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 10,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 11,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 12,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 13,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 14,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 15,
+      "varyant": "baseline-resnet",
+      "seed": "5",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 16,
+      "varyant": "baseline-gcn",
+      "seed": "5",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 17,
+      "varyant": "baseline-sage",
+      "seed": "5",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 18,
+      "varyant": "baseline-resnet",
+      "seed": "6",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 19,
+      "varyant": "baseline-gcn",
+      "seed": "6",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 20,
+      "varyant": "baseline-sage",
+      "seed": "6",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 21,
+      "varyant": "baseline-resnet",
+      "seed": "7",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 22,
+      "varyant": "baseline-gcn",
+      "seed": "7",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 23,
+      "varyant": "baseline-sage",
+      "seed": "7",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 24,
+      "varyant": "baseline-resnet",
+      "seed": "8",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 25,
+      "varyant": "baseline-gcn",
+      "seed": "8",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 26,
+      "varyant": "baseline-sage",
+      "seed": "8",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 27,
+      "varyant": "baseline-resnet",
+      "seed": "9",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 28,
+      "varyant": "baseline-gcn",
+      "seed": "9",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 29,
+      "varyant": "baseline-sage",
+      "seed": "9",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 30,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 31,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 32,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 33,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 34,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 35,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 36,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 37,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 38,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 39,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 40,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 41,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 42,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 43,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 44,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 45,
+      "varyant": "baseline-resnet",
+      "seed": "5",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 46,
+      "varyant": "baseline-gcn",
+      "seed": "5",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 47,
+      "varyant": "baseline-sage",
+      "seed": "5",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 48,
+      "varyant": "baseline-resnet",
+      "seed": "6",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 49,
+      "varyant": "baseline-gcn",
+      "seed": "6",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 50,
+      "varyant": "baseline-sage",
+      "seed": "6",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 51,
+      "varyant": "baseline-resnet",
+      "seed": "7",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 52,
+      "varyant": "baseline-gcn",
+      "seed": "7",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 53,
+      "varyant": "baseline-sage",
+      "seed": "7",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 54,
+      "varyant": "baseline-resnet",
+      "seed": "8",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 55,
+      "varyant": "baseline-gcn",
+      "seed": "8",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 56,
+      "varyant": "baseline-sage",
+      "seed": "8",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 57,
+      "varyant": "baseline-resnet",
+      "seed": "9",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 58,
+      "varyant": "baseline-gcn",
+      "seed": "9",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 59,
+      "varyant": "baseline-sage",
+      "seed": "9",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 60,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 61,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 62,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 63,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 64,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 65,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 66,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 67,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 68,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 69,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 70,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 71,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 72,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 73,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 74,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 75,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 76,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 77,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 78,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 79,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 80,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 81,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 82,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 83,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 84,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 85,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 86,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 87,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 88,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 89,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 90,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 91,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 92,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 93,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 94,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 95,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 96,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 97,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 98,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 99,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 100,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 101,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 102,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 103,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 104,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 105,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 106,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 107,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 108,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 109,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 110,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 111,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 112,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 113,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 114,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 115,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 116,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 117,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 118,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 119,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 120,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 121,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 122,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 123,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 124,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 125,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 126,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 127,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 128,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 129,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 130,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 131,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 132,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 133,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 134,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 135,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 136,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 137,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 138,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 139,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 140,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 141,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 142,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 143,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 144,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 145,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 146,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 147,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 148,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 149,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 150,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 151,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 152,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 153,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 154,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 155,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 156,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 157,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 158,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 159,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 160,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 161,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 162,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 163,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 164,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 165,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 166,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 167,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 168,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 169,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 170,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 171,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 172,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 173,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 174,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 175,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 176,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 177,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 178,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 179,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 180,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 181,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 182,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 183,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 184,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 185,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 186,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 187,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 188,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 189,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 190,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 191,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 192,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 193,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 194,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 195,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 196,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 197,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 198,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 199,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 200,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 201,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 202,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 203,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 204,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 205,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 206,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 207,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 208,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 209,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 210,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 211,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 212,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 213,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 214,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 215,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 216,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 217,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 218,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 219,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 220,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 221,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 222,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 223,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 224,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 225,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 226,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 227,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 228,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 229,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 230,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 231,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 232,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 233,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 234,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 235,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 236,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 237,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 238,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 239,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 240,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 241,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 242,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 243,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 244,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 245,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 246,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 247,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 248,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 249,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 250,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 251,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 252,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 253,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 254,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 255,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 256,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 257,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 258,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 259,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 260,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 261,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 262,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 263,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 264,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 265,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 266,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 267,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 268,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 269,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 270,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 271,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 272,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 273,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 274,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 275,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 276,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 277,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 278,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 279,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 280,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 281,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 282,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 283,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 284,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 285,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 286,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 287,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 288,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 289,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 290,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 291,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 292,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 293,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 294,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 295,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 296,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 297,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 298,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 299,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 300,
+      "varyant": "baseline-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 301,
+      "varyant": "baseline-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 302,
+      "varyant": "baseline-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 303,
+      "varyant": "baseline-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 304,
+      "varyant": "baseline-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 305,
+      "varyant": "baseline-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 306,
+      "varyant": "baseline-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 307,
+      "varyant": "baseline-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 308,
+      "varyant": "baseline-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 309,
+      "varyant": "baseline-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 310,
+      "varyant": "baseline-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 311,
+      "varyant": "baseline-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 312,
+      "varyant": "baseline-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 313,
+      "varyant": "baseline-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 314,
+      "varyant": "baseline-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    }
+  ]
+}

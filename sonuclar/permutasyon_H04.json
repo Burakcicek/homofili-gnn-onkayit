@@ -1,0 +1,100 @@
+{
+ "graflar": {
+  "roman-empire": {
+   "ref": "0.02654217373059169",
+   "valtest": "0.02654217373059169",
+   "train_disi": "0.02654217373059169",
+   "train": "0.04878304657994125",
+   "valtest_bitbit_ayni": true,
+   "train_disi_bitbit_ayni": true,
+   "train_degisti": true
+  },
+  "cora": {
+   "ref": "0.8888888888888888",
+   "valtest": "0.8888888888888888",
+   "train_disi": "0.8888888888888888",
+   "train": "0.16666666666666666",
+   "valtest_bitbit_ayni": true,
+   "train_disi_bitbit_ayni": true,
+   "train_degisti": true
+  }
+ },
+ "permutasyon_ok": true,
+ "kart": "H04",
+ "ayrinti": {
+  "roman-empire": {
+   "yok": {
+    "H04": "0.02654217373059169",
+    "n_dugum": 9532.0,
+    "degisen_etiket": null,
+    "karisan_kume": null
+   },
+   "valtest": {
+    "H04": "0.02654217373059169",
+    "n_dugum": 9532.0,
+    "degisen_etiket": 10317,
+    "karisan_kume": 11331
+   },
+   "train_disi": {
+    "H04": "0.02654217373059169",
+    "n_dugum": 9532.0,
+    "degisen_etiket": 10317,
+    "karisan_kume": 11331
+   },
+   "train": {
+    "H04": "0.04878304657994125",
+    "n_dugum": 9532.0,
+    "degisen_etiket": 10332,
+    "karisan_kume": 11331
+   }
+  },
+  "cora": {
+   "yok": {
+    "H04": "0.8888888888888888",
+    "n_dugum": 36.0,
+    "degisen_etiket": null,
+    "karisan_kume": null
+   },
+   "valtest": {
+    "H04": "0.8888888888888888",
+    "n_dugum": 36.0,
+    "degisen_etiket": 1231,
+    "karisan_kume": 1500
+   },
+   "train_disi": {
+    "H04": "0.8888888888888888",
+    "n_dugum": 36.0,
+    "degisen_etiket": 2092,
+    "karisan_kume": 2568
+   },
+   "train": {
+    "H04": "0.16666666666666666",
+    "n_dugum": 36.0,
+    "degisen_etiket": 126,
+    "karisan_kume": 140
+   }
+  }
+ },
+ "kod_denetimi": {
+  "dosyalar": [
+   "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\varyantlar\\H04-cogunluk-homofili\\hesapla.py",
+   "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\varyantlar\\_analiz\\permutasyon.py"
+  ],
+  "desenler": [
+   "runs[/\\\\]",
+   "metrics\\.json",
+   "preds\\.npz",
+   "delta_\\w*\\.csv",
+   "test_mask",
+   "val_mask",
+   "hata-analizi",
+   "d_best_"
+  ],
+  "eslesme": [],
+  "kod_denetimi_ok": true
+ },
+ "kod_denetimi_ok": true,
+ "split": 0,
+ "seed": 20261019,
+ "zaman": "2026-10-19 15:58:34"
+}

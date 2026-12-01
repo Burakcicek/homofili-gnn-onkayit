@@ -1,0 +1,67 @@
+{
+ "duman_ok": true,
+ "tolerans": "|yeni - K3.5 dosyası| ≤ 1e-3 ve plan metnindeki yuvarlanmış değerle son basamağın yarımı içinde",
+ "karsilastirma": {
+  "rho": {
+   "yeni": 0.49081310978568643,
+   "k35_dosya": 0.4908131097856864,
+   "fark": 5.551115123125783e-17,
+   "ok_1e3": true,
+   "plan_metni": 0.4908,
+   "plan_yuvarlama_ok": true
+  },
+  "ga_alt": {
+   "yeni": -0.010900159390768894,
+   "k35_dosya": -0.0109001593907688,
+   "fark": 9.367506770274758e-17,
+   "ok_1e3": true,
+   "plan_metni": -0.011,
+   "plan_yuvarlama_ok": true
+  },
+  "ga_ust": {
+   "yeni": 0.8245257316522232,
+   "k35_dosya": 0.8245257316522232,
+   "fark": 0.0,
+   "ok_1e3": true,
+   "plan_metni": 0.825,
+   "plan_yuvarlama_ok": true
+  },
+  "tam_h_gnb": {
+   "yeni": 0.3845880775556561,
+   "k35_dosya": 0.3845880775556561,
+   "fark": 0.0,
+   "ok_1e3": true,
+   "plan_metni": 0.3846,
+   "plan_yuvarlama_ok": true
+  },
+  "loo_mae": {
+   "yeni": 6.137032467272488,
+   "k35_dosya": 6.137032467272486,
+   "fark": 1.7763568394002505e-15,
+   "ok_1e3": true,
+   "plan_metni": 6.14,
+   "plan_yuvarlama_ok": true
+  },
+  "loo_mae_sabit": {
+   "yeni": 7.752676616008053,
+   "k35_dosya": 7.752676616008053,
+   "fark": 0.0,
+   "ok_1e3": true,
+   "plan_metni": 7.75,
+   "plan_yuvarlama_ok": true
+  },
+  "loo_karar": {
+   "yeni": 17,
+   "k35_dosya": 17,
+   "fark": 0,
+   "ok_1e3": true
+  }
+ },
+ "rakip_kendisiyle": {
+  "delta_rho": 0.0,
+  "p_boot": 1.0,
+  "boot_atlanan": 0
+ },
+ "sha256_hedef": "e2ec2fb48f28c440d77ca02a1131179521b6eb3bbb9d67c10e9cffee729c26b3",
+ "zaman": "2026-10-19 20:01:45"
+}

@@ -1,0 +1,510 @@
+{
+ "kart": "H02",
+ "hedef": "d_best_test",
+ "olcu": "H02_dkr",
+ "rakip": "train:h_kr",
+ "n_graf": 19,
+ "rho": 0.5701754385964912,
+ "rho_rakip": 0.44998933505871064,
+ "r_xz": 0.15494478135011275,
+ "rho_ga_alt": 0.17267955354254289,
+ "rho_ga_ust": 0.8207677349091518,
+ "rho_rakip_ga_alt": -0.06337121609970363,
+ "rho_rakip_ga_ust": 0.8057409012129848,
+ "delta_rho": 0.12018610353778059,
+ "delta_rho_ga_alt": -0.3094214163821032,
+ "delta_rho_ga_ust": 0.5871409813046705,
+ "p_boot": 0.6232,
+ "boot_atlanan": 0,
+ "williams_t": 0.4725417821485197,
+ "p_williams": 0.6429214335300557,
+ "graflar": [
+  "actor",
+  "amazon-computers",
+  "amazon-photo",
+  "amazon-ratings",
+  "chameleon-filtered",
+  "citeseer",
+  "coauthor-cs",
+  "coauthor-physics",
+  "cora",
+  "cornell",
+  "minesweeper",
+  "pubmed",
+  "questions",
+  "roman-empire",
+  "squirrel-filtered",
+  "texas",
+  "tolokers",
+  "wikics",
+  "wisconsin"
+ ],
+ "eksik_graflar": [],
+ "loo_mae": 6.3074022713335385,
+ "loo_mae_rakip": 6.966530143609361,
+ "loo_mae_sabit": 7.895729890159409,
+ "loo_mae_destek": true,
+ "loo_artik": {
+  "actor": {
+   "x": 2.7372548977533975,
+   "rakip": -0.8743498992334375
+  },
+  "amazon-computers": {
+   "x": -12.068730199179278,
+   "rakip": 2.3308359042666513
+  },
+  "amazon-photo": {
+   "x": -7.277172803878784,
+   "rakip": -0.1544671075408779
+  },
+  "amazon-ratings": {
+   "x": 4.456714110481801,
+   "rakip": -12.28741357837589
+  },
+  "chameleon-filtered": {
+   "x": 1.8854242563247685,
+   "rakip": -4.269136389792717
+  },
+  "citeseer": {
+   "x": 4.513752460479736,
+   "rakip": 9.474821733199779
+  },
+  "coauthor-cs": {
+   "x": -5.805861939373965,
+   "rakip": -4.426753349245645
+  },
+  "coauthor-physics": {
+   "x": -2.273094041240153,
+   "rakip": -3.790600995091925
+  },
+  "cora": {
+   "x": -13.791017522319223,
+   "rakip": -18.357989008178713
+  },
+  "cornell": {
+   "x": -3.89419271282251,
+   "rakip": -5.803831991366211
+  },
+  "minesweeper": {
+   "x": 18.357989008178713,
+   "rakip": 18.357989008178713
+  },
+  "pubmed": {
+   "x": -1.002550202305395,
+   "rakip": 2.6619479366944665
+  },
+  "questions": {
+   "x": 3.612714518907817,
+   "rakip": 1.6009115164008483
+  },
+  "roman-empire": {
+   "x": 13.679434657096863,
+   "rakip": 17.546123868464093
+  },
+  "squirrel-filtered": {
+   "x": -0.9752386808395386,
+   "rakip": -9.378274977207184
+  },
+  "texas": {
+   "x": -3.1762550106564533,
+   "rakip": -5.3575590124877595
+  },
+  "tolokers": {
+   "x": 7.747131346345495,
+   "rakip": 5.672708700190688
+  },
+  "wikics": {
+   "x": -5.292212963104248,
+   "rakip": 1.5778614807714453
+  },
+  "wisconsin": {
+   "x": -7.293901824049094,
+   "rakip": -8.440496271890833
+  }
+ },
+ "loo_karar": 15,
+ "loo_karar_rakip": 16,
+ "cogunluk_tabani": 16,
+ "n_pozitif": 16,
+ "lofo": {
+  "actor": {
+   "n": 18,
+   "rho": 0.5686274509803922,
+   "rho_rakip": 0.46244037850387665,
+   "delta_rho": 0.1061870724765156
+  },
+  "amazon-copurchase": {
+   "n": 17,
+   "rho": 0.5759803921568628,
+   "rho_rakip": 0.47000541028853154,
+   "delta_rho": 0.10597498186833126
+  },
+  "coauthor": {
+   "n": 17,
+   "rho": 0.625,
+   "rho_rakip": 0.4104275971137316,
+   "delta_rho": 0.2145724028862684
+  },
+  "planetoid": {
+   "n": 16,
+   "rho": 0.38823529411764707,
+   "rho_rakip": 0.2527994521853441,
+   "delta_rho": 0.13543584193230296
+  },
+  "platonov-filtered": {
+   "n": 17,
+   "rho": 0.5539215686274511,
+   "rho_rakip": 0.5962231838165127,
+   "delta_rho": -0.042301615189061614
+  },
+  "platonov-yeni": {
+   "n": 14,
+   "rho": 0.6747252747252748,
+   "rho_rakip": 0.47643525615380605,
+   "delta_rho": 0.19829001857146872
+  },
+  "webkb": {
+   "n": 16,
+   "rho": 0.6088235294117647,
+   "rho_rakip": 0.41943451687456895,
+   "delta_rho": 0.1893890125371957
+  },
+  "wikics": {
+   "n": 18,
+   "rho": 0.5748194014447885,
+   "rho_rakip": 0.46244037850387665,
+   "delta_rho": 0.11237902294091184
+  }
+ },
+ "lofo_min_delta_rho": -0.042301615189061614,
+ "lofo_pozitif": 7,
+ "alt_kumeler": {
+  "tum": {
+   "n": 19,
+   "rho": 0.5701754385964912,
+   "rho_rakip": 0.44998933505871064,
+   "delta_rho": 0.12018610353778059
+  },
+  "webkb_haric": {
+   "n": 16,
+   "rho": 0.6088235294117647,
+   "rho_rakip": 0.41943451687456895,
+   "delta_rho": 0.1893890125371957
+  },
+  "planetoid_haric": {
+   "n": 16,
+   "rho": 0.38823529411764707,
+   "rho_rakip": 0.2527994521853441,
+   "delta_rho": 0.13543584193230296
+  },
+  "webkb+planetoid_haric": {
+   "n": 13,
+   "rho": 0.46153846153846156,
+   "rho_rakip": 0.22697997414478177,
+   "delta_rho": 0.2345584873936798
+  },
+  "yalniz_accuracy": {
+   "n": 16,
+   "rho": 0.6029411764705882,
+   "rho_rakip": 0.4256882910313603,
+   "delta_rho": 0.1772528854392279
+  },
+  "etiket_orani>=0.3": {
+   "n": 15,
+   "rho": 0.36428571428571427,
+   "rho_rakip": 0.2730999513609868,
+   "delta_rho": 0.09118576292472746
+  },
+  "platonov_7": {
+   "n": 7,
+   "rho": 0.9642857142857145,
+   "rho_rakip": -0.01801874925391118,
+   "delta_rho": 0.9462669650318033
+  },
+  "platonov_disi_12": {
+   "n": 12,
+   "rho": 0.7762237762237763,
+   "rho_rakip": 0.6940217287138996,
+   "delta_rho": 0.0822020475098767
+  },
+  "h_adj>=0.5(homofilik)": {
+   "n": 8,
+   "rho": 0.6666666666666669,
+   "rho_rakip": 0.938590635448906,
+   "delta_rho": -0.2719239687822391
+  },
+  "h_adj<0.5(heterofilik)": {
+   "n": 11,
+   "rho": 0.4090909090909091,
+   "rho_rakip": 0.26696952498876586,
+   "delta_rho": 0.14212138410214326
+  }
+ },
+ "aile_saglam": true,
+ "aile_blok_bootstrap": {
+  "ga_alt": -0.34132920268914946,
+  "ga_ust": 0.835489282192771,
+  "gecerli": 5000,
+  "p_boot": 0.5344
+ },
+ "split_duzeyi": {
+  "splitler": {
+   "0": {
+    "n": 19,
+    "rho": 0.38947368421052625,
+    "rho_rakip": 0.36034556730344786,
+    "delta_rho": 0.029128116907078394
+   },
+   "1": {
+    "n": 19,
+    "rho": 0.6438596491228071,
+    "rho_rakip": 0.3870882167146353,
+    "delta_rho": 0.25677143240817185
+   },
+   "2": {
+    "n": 19,
+    "rho": 0.7245614035087719,
+    "rho_rakip": 0.2707526031148104,
+    "delta_rho": 0.45380880039396143
+   },
+   "3": {
+    "n": 19,
+    "rho": 0.4736842105263158,
+    "rho_rakip": 0.30482286407866477,
+    "delta_rho": 0.16886134644765105
+   },
+   "4": {
+    "n": 19,
+    "rho": 0.5228070175438596,
+    "rho_rakip": 0.3494592608957442,
+    "delta_rho": 0.17334775664811541
+   }
+  },
+  "split_rho_ort": 0.5508771929824562,
+  "split_rho_rakip_ort": 0.33449370242146054,
+  "split_delta_rho_ort": 0.21638349056099565,
+  "split_pozitif": 5,
+  "split_saglam": true
+ },
+ "split_rho_ort": 0.5508771929824562,
+ "split_saglam": true,
+ "on_split_duyarlilik": {
+  "n": 19,
+  "rho": 0.5982456140350877,
+  "delta_rho_vs_rakip_Sg": 0.14825627897637705,
+  "rho_rakip_10": 0.39690928397325553,
+  "delta_rho_vs_rakip_10": 0.20133633006183216
+ },
+ "yalniz_accuracy": {
+  "n": 16,
+  "rho": 0.6029411764705882,
+  "rho_rakip": 0.4256882910313603,
+  "delta_rho": 0.1772528854392279
+ },
+ "ikincil_hedefler": {
+  "S1:d_gcn_test": {
+   "rho": 0.6894736842105263,
+   "rho_rakip": 0.36463053335685214,
+   "delta_rho": 0.3248431508536742
+  },
+  "S2:d_sage_test": {
+   "rho": 0.6035087719298246,
+   "rho_rakip": 0.401743055835921,
+   "delta_rho": 0.20176571609390354
+  },
+  "S3:dn_best_test": {
+   "rho": 0.743859649122807,
+   "rho_rakip": 0.1818513601474377,
+   "delta_rho": 0.5620082889753693
+  }
+ },
+ "pearson_kendall": {
+  "pearson": {
+   "rho": 0.7306458251767409,
+   "rho_rakip": 0.5430181688616348,
+   "delta": 0.18762765631510614,
+   "delta_ga_alt": -0.14953468952381094,
+   "delta_ga_ust": 0.5469779494636396
+  },
+  "kendall": {
+   "rho": 0.4269005847953216,
+   "rho_rakip": 0.3567330158802381,
+   "delta": 0.07016756891508352,
+   "delta_ga_alt": -0.26816466337598144,
+   "delta_ga_ust": 0.44393139848900104
+  }
+ },
+ "vs_tam_h_gnb": {
+  "rho_rakip": 0.3825369411420259,
+  "delta_rho": 0.18763849745446531,
+  "ga_alt": -0.2866412064848041,
+  "ga_ust": 0.6741711593077866
+ },
+ "vs_R_maks": {
+  "olculer": [
+   "tam:h_edge",
+   "tam:h_node",
+   "tam:h_class",
+   "tam:h_adj",
+   "tam:li_edge",
+   "tam:li_node",
+   "tam:h_unb",
+   "tam:h_agg",
+   "tam:h_kr",
+   "tam:h_gnb",
+   "train:h_edge",
+   "train:h_node",
+   "train:h_class",
+   "train:h_adj",
+   "train:li_edge",
+   "train:li_node",
+   "train:h_unb",
+   "train:h_agg",
+   "train:h_kr",
+   "train:h_gnb"
+  ],
+  "delta_ga_alt": -0.4095414804032298,
+  "delta_ga_ust": 0.39146750792267904,
+  "p_boot": 0.9228
+ },
+ "ebeveyn": {
+  "ad": "train:h_kr",
+  "rho": 0.44998933505871064,
+  "r_x_ebeveyn": 0.15494478135011275,
+  "alt_kumeler": {
+   "tum": {
+    "n": 19,
+    "rho_ebeveyn": 0.44998933505871064,
+    "rho_x": 0.5701754385964912
+   },
+   "webkb_haric": {
+    "n": 16,
+    "rho_ebeveyn": 0.41943451687456895,
+    "rho_x": 0.6088235294117647
+   },
+   "planetoid_haric": {
+    "n": 16,
+    "rho_ebeveyn": 0.2527994521853441,
+    "rho_x": 0.38823529411764707
+   },
+   "webkb+planetoid_haric": {
+    "n": 13,
+    "rho_ebeveyn": 0.22697997414478177,
+    "rho_x": 0.46153846153846156
+   },
+   "yalniz_accuracy": {
+    "n": 16,
+    "rho_ebeveyn": 0.4256882910313603,
+    "rho_x": 0.6029411764705882
+   },
+   "etiket_orani>=0.3": {
+    "n": 15,
+    "rho_ebeveyn": 0.2730999513609868,
+    "rho_x": 0.36428571428571427
+   },
+   "platonov_7": {
+    "n": 7,
+    "rho_ebeveyn": -0.01801874925391118,
+    "rho_x": 0.9642857142857145
+   },
+   "platonov_disi_12": {
+    "n": 12,
+    "rho_ebeveyn": 0.6940217287138996,
+    "rho_x": 0.7762237762237763
+   },
+   "h_adj>=0.5(homofilik)": {
+    "n": 8,
+    "rho_ebeveyn": 0.938590635448906,
+    "rho_x": 0.6666666666666669
+   },
+   "h_adj<0.5(heterofilik)": {
+    "n": 11,
+    "rho_ebeveyn": 0.26696952498876586,
+    "rho_x": 0.4090909090909091
+   }
+  }
+ },
+ "ek_olcular": {
+  "H02_acc_phi": {
+   "rho": -0.2982456140350877,
+   "rho_negatif": 0.2982456140350877,
+   "alt_kumeler": {
+    "tum": -0.2982456140350877,
+    "webkb_haric": -0.03529411764705882,
+    "planetoid_haric": -0.31764705882352945,
+    "webkb+planetoid_haric": -0.12087912087912088,
+    "yalniz_accuracy": -0.31764705882352945,
+    "etiket_orani>=0.3": -0.3,
+    "platonov_7": 0.642857142857143,
+    "platonov_disi_12": -0.37762237762237766,
+    "h_adj>=0.5(homofilik)": -0.6904761904761906,
+    "h_adj<0.5(heterofilik)": -0.3454545454545455
+   }
+  },
+  "H02_acc_x": {
+   "rho": -0.4385964912280701,
+   "rho_negatif": 0.4385964912280701,
+   "alt_kumeler": {
+    "tum": -0.4385964912280701,
+    "webkb_haric": -0.1764705882352941,
+    "planetoid_haric": -0.45294117647058824,
+    "webkb+planetoid_haric": -0.19780219780219782,
+    "yalniz_accuracy": -0.4441176470588235,
+    "etiket_orani>=0.3": -0.4464285714285714,
+    "platonov_7": 0.42857142857142866,
+    "platonov_disi_12": -0.6013986013986015,
+    "h_adj>=0.5(homofilik)": -0.880952380952381,
+    "h_adj<0.5(heterofilik)": -0.41818181818181827
+   }
+  }
+ },
+ "x_graf": {
+  "actor": 0.4990000000000005,
+  "amazon-computers": 16.321999999999996,
+  "amazon-photo": 10.56700000000002,
+  "amazon-ratings": 0.9360000000000024,
+  "chameleon-filtered": -4.783961107199748,
+  "citeseer": 10.454166666666662,
+  "coauthor-cs": 5.477948717948722,
+  "coauthor-physics": 4.283000000000001,
+  "cora": 20.84642857142856,
+  "cornell": 0.5418004006127021,
+  "minesweeper": 21.576,
+  "pubmed": 5.725000000000005,
+  "questions": 0.8789999999999987,
+  "roman-empire": 5.829797979797982,
+  "squirrel-filtered": -1.3500000000000028,
+  "texas": 4.578112244897945,
+  "tolokers": 1.473,
+  "wikics": 8.170552147239256,
+  "wisconsin": 1.64875305250306
+ },
+ "ort_satiri_tutarsiz": {},
+ "permutasyon_ok": true,
+ "kod_denetimi_ok": true,
+ "butunluk_dosyasi": "sonuclar\\permutasyon_H02.json",
+ "sha256_ongorucu": "ed758b5355bd6bafd2e3cbea30095801ca9ee7b3a3889fa1667593065be480cc",
+ "sha256_hedef": "e2ec2fb48f28c440d77ca02a1131179521b6eb3bbb9d67c10e9cffee729c26b3",
+ "sha256_karar_py": "74648289af284cba2948d9e6c5946add9894521f1e489b9f84511e2a5a7cfa7d",
+ "zaman": "2026-10-19 19:41:52",
+ "sure_sn": 4.1,
+ "p_williams_holm_F3": 1.0,
+ "p_boot_holm_F3": 1.0,
+ "holm_F3_girdi": {
+  "p_williams": {
+   "H01": 0.4671446358588038,
+   "H02": 0.6429214335300557,
+   "H03": 0.811178785415924,
+   "H04": 0.4258208792109865
+  },
+  "p_boot": {
+   "H01": 0.5504,
+   "H02": 0.6232,
+   "H03": 0.818,
+   "H04": 0.3644
+  },
+  "kosulmamis_p1": []
+ },
+ "karar": "ÖLDÜR",
+ "karar_gerekce": "§6.3-4 p_williams_holm_F3=1.0 ≥ 0.05; p_boot_holm_F3=1.0 ≥ 0.05"
+}

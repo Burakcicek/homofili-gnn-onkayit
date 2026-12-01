@@ -1,0 +1,120 @@
+{
+ "graflar": {
+  "roman-empire": {
+   "ref": "-0.027740862087576836",
+   "valtest": "-0.027740862087576836",
+   "train_disi": "-0.027740862087576836",
+   "train": "0.003226012941646831",
+   "valtest_bitbit_ayni": true,
+   "train_disi_bitbit_ayni": true,
+   "train_degisti": true
+  },
+  "cora": {
+   "ref": "0.5252378334052002",
+   "valtest": "0.5252378334052002",
+   "train_disi": "0.5252378334052002",
+   "train": "-0.06166023489041972",
+   "valtest_bitbit_ayni": true,
+   "train_disi_bitbit_ayni": true,
+   "train_degisti": true
+  }
+ },
+ "permutasyon_ok": true,
+ "kart": "H03",
+ "ayrinti": {
+  "roman-empire": {
+   "yok": {
+    "h_adj": "-0.04747452375196183",
+    "acc_ham": "0.4481313131313131",
+    "C": 18,
+    "degisen_etiket": null,
+    "karisan_kume": null,
+    "sure_sn": 22.8
+   },
+   "valtest": {
+    "h_adj": "-0.04747452375196183",
+    "acc_ham": "0.4481313131313131",
+    "C": 18,
+    "degisen_etiket": 10317,
+    "karisan_kume": 11331,
+    "sure_sn": 23.4
+   },
+   "train_disi": {
+    "h_adj": "-0.04747452375196183",
+    "acc_ham": "0.4481313131313131",
+    "C": 18,
+    "degisen_etiket": 10317,
+    "karisan_kume": 11331,
+    "sure_sn": 22.8
+   },
+   "train": {
+    "h_adj": "0.003237091758359935",
+    "acc_ham": "0.05878787878787879",
+    "C": 18,
+    "degisen_etiket": 10332,
+    "karisan_kume": 11331,
+    "sure_sn": 22.3
+   },
+   "k3_csv_h03": -0.02774115611470588,
+   "k3_csv_fark": 2.9402712904344486e-07
+  },
+  "cora": {
+   "yok": {
+    "h_adj": "0.8839907434589624",
+    "acc_ham": "0.4907142857142857",
+    "C": 7,
+    "degisen_etiket": null,
+    "karisan_kume": null,
+    "sure_sn": 3.5
+   },
+   "valtest": {
+    "h_adj": "0.8839907434589624",
+    "acc_ham": "0.4907142857142857",
+    "C": 7,
+    "degisen_etiket": 1231,
+    "karisan_kume": 1500,
+    "sure_sn": 4.0
+   },
+   "train_disi": {
+    "h_adj": "0.8839907434589624",
+    "acc_ham": "0.4907142857142857",
+    "C": 7,
+    "degisen_etiket": 2092,
+    "karisan_kume": 2568,
+    "sure_sn": 4.6
+   },
+   "train": {
+    "h_adj": "-0.06177606501231782",
+    "acc_ham": "0.14446428571428574",
+    "C": 7,
+    "degisen_etiket": 126,
+    "karisan_kume": 140,
+    "sure_sn": 4.2
+   },
+   "k3_csv_h03": 0.525238280497,
+   "k3_csv_fark": 4.4709179980451097e-07
+  }
+ },
+ "kod_denetimi": {
+  "dosyalar": [
+   "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\varyantlar\\H03-kalan-pay\\donustur.py",
+   "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\varyantlar\\_analiz\\permutasyon.py"
+  ],
+  "desenler": [
+   "runs[/\\\\]",
+   "metrics\\.json",
+   "preds\\.npz",
+   "delta_\\w*\\.csv",
+   "test_mask",
+   "val_mask",
+   "hata-analizi",
+   "d_best_"
+  ],
+  "eslesme": [],
+  "kod_denetimi_ok": true
+ },
+ "kod_denetimi_ok": true,
+ "split": 0,
+ "seed": 20261019,
+ "zaman": "2026-10-19 15:34:08"
+}

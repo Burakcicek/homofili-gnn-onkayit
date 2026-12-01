@@ -1,0 +1,113 @@
+{
+ "graflar": {
+  "roman-empire": {
+   "ref": "5.979797979797979",
+   "valtest": "5.979797979797979",
+   "train_disi": "5.979797979797979",
+   "train": "-0.18686868686868738",
+   "valtest_bitbit_ayni": true,
+   "train_disi_bitbit_ayni": true,
+   "train_degisti": true
+  },
+  "cora": {
+   "ref": "20.678571428571395",
+   "valtest": "20.678571428571395",
+   "train_disi": "20.678571428571395",
+   "train": "-0.03571428571428614",
+   "valtest_bitbit_ayni": true,
+   "train_disi_bitbit_ayni": true,
+   "train_degisti": true
+  }
+ },
+ "permutasyon_ok": true,
+ "kart": "H02",
+ "ayrinti": {
+  "roman-empire": {
+   "yok": {
+    "acc_phi": "0.5079292929292929",
+    "acc_x": "0.4481313131313131",
+    "degisen_etiket": null,
+    "karisan_kume": null,
+    "sure_sn": 7.7
+   },
+   "valtest": {
+    "acc_phi": "0.5079292929292929",
+    "acc_x": "0.4481313131313131",
+    "degisen_etiket": 10317,
+    "karisan_kume": 11331,
+    "sure_sn": 7.6
+   },
+   "train_disi": {
+    "acc_phi": "0.5079292929292929",
+    "acc_x": "0.4481313131313131",
+    "degisen_etiket": 10317,
+    "karisan_kume": 11331,
+    "sure_sn": 7.6
+   },
+   "train": {
+    "acc_phi": "0.05691919191919192",
+    "acc_x": "0.05878787878787879",
+    "degisen_etiket": 10332,
+    "karisan_kume": 11331,
+    "sure_sn": 7.6
+   }
+  },
+  "cora": {
+   "yok": {
+    "acc_phi": "0.6974999999999997",
+    "acc_x": "0.4907142857142857",
+    "degisen_etiket": null,
+    "karisan_kume": null,
+    "sure_sn": 0.8
+   },
+   "valtest": {
+    "acc_phi": "0.6974999999999997",
+    "acc_x": "0.4907142857142857",
+    "degisen_etiket": 1231,
+    "karisan_kume": 1500,
+    "sure_sn": 0.8
+   },
+   "train_disi": {
+    "acc_phi": "0.6974999999999997",
+    "acc_x": "0.4907142857142857",
+    "degisen_etiket": 2092,
+    "karisan_kume": 2568,
+    "sure_sn": 0.8
+   },
+   "train": {
+    "acc_phi": "0.14410714285714288",
+    "acc_x": "0.14446428571428574",
+    "degisen_etiket": 126,
+    "karisan_kume": 140,
+    "sure_sn": 0.8
+   }
+  }
+ },
+ "kod_denetimi": {
+  "dosyalar": [
+   "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\varyantlar\\H02-ego-ayrik-cpm\\hesapla.py",
+   "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\varyantlar\\_analiz\\permutasyon.py"
+  ],
+  "desenler": [
+   "runs[/\\\\]",
+   "metrics\\.json",
+   "preds\\.npz",
+   "delta_\\w*\\.csv",
+   "test_mask",
+   "val_mask",
+   "hata-analizi",
+   "d_best_"
+  ],
+  "eslesme": [],
+  "kod_denetimi_ok": true
+ },
+ "kod_denetimi_ok": true,
+ "split": 0,
+ "seed": 20261019,
+ "zaman": "2026-10-19 15:41:40",
+ "blas_is_parcacigi": {
+  "OMP_NUM_THREADS": "2",
+  "MKL_NUM_THREADS": "2",
+  "OPENBLAS_NUM_THREADS": "2"
+ }
+}

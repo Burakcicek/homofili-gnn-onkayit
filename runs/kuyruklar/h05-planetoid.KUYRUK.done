@@ -1,0 +1,382 @@
+{
+  "kuyruk": "h05-planetoid",
+  "toplam": 51,
+  "koşulan": 51,
+  "basarili": 51,
+  "basarisiz": 0,
+  "sure_sn": 5630.5,
+  "bitis": "2026-10-19T17:30:50",
+  "kademeli": true,
+  "durduruldu_asama": null,
+  "kapi_raporlari": [
+    {
+      "asama": 1,
+      "rc": 0,
+      "rapor": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\sonuclar\\beklenti-h05-planetoid-asama1.md"
+    },
+    {
+      "asama": 2,
+      "rc": 0,
+      "rapor": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\sonuclar\\beklenti-h05-planetoid-asama2.md"
+    }
+  ],
+  "sonuclar": [
+    {
+      "sira": 0,
+      "varyant": "H05-602020-cora-resnet",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 1,
+      "varyant": "H05-602020-cora-gcn",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 2,
+      "varyant": "H05-602020-cora-sage",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 3,
+      "varyant": "H05-602020-cora-resnet",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 4,
+      "varyant": "H05-602020-cora-gcn",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 5,
+      "varyant": "H05-602020-cora-sage",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 6,
+      "varyant": "H05-602020-cora-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 7,
+      "varyant": "H05-602020-cora-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 8,
+      "varyant": "H05-602020-cora-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 9,
+      "varyant": "H05-602020-cora-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 10,
+      "varyant": "H05-602020-cora-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 11,
+      "varyant": "H05-602020-cora-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 12,
+      "varyant": "H05-602020-cora-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 13,
+      "varyant": "H05-602020-cora-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 14,
+      "varyant": "H05-602020-cora-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 15,
+      "varyant": "H05-602020-cora-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 16,
+      "varyant": "H05-602020-cora-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 17,
+      "varyant": "H05-602020-cora-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 18,
+      "varyant": "H05-602020-cora-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 19,
+      "varyant": "H05-602020-cora-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 20,
+      "varyant": "H05-602020-cora-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 21,
+      "varyant": "H05-602020-citeseer-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 22,
+      "varyant": "H05-602020-citeseer-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 23,
+      "varyant": "H05-602020-citeseer-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 24,
+      "varyant": "H05-602020-citeseer-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 25,
+      "varyant": "H05-602020-citeseer-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 26,
+      "varyant": "H05-602020-citeseer-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 27,
+      "varyant": "H05-602020-citeseer-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 28,
+      "varyant": "H05-602020-citeseer-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 29,
+      "varyant": "H05-602020-citeseer-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 30,
+      "varyant": "H05-602020-citeseer-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 31,
+      "varyant": "H05-602020-citeseer-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 32,
+      "varyant": "H05-602020-citeseer-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 33,
+      "varyant": "H05-602020-citeseer-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 34,
+      "varyant": "H05-602020-citeseer-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 35,
+      "varyant": "H05-602020-citeseer-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 36,
+      "varyant": "H05-602020-pubmed-resnet",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 37,
+      "varyant": "H05-602020-pubmed-gcn",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 38,
+      "varyant": "H05-602020-pubmed-sage",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 39,
+      "varyant": "H05-602020-pubmed-resnet",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 40,
+      "varyant": "H05-602020-pubmed-gcn",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 41,
+      "varyant": "H05-602020-pubmed-sage",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 42,
+      "varyant": "H05-602020-pubmed-resnet",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 43,
+      "varyant": "H05-602020-pubmed-gcn",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 44,
+      "varyant": "H05-602020-pubmed-sage",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 45,
+      "varyant": "H05-602020-pubmed-resnet",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 46,
+      "varyant": "H05-602020-pubmed-gcn",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 47,
+      "varyant": "H05-602020-pubmed-sage",
+      "seed": "3",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 48,
+      "varyant": "H05-602020-pubmed-resnet",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 49,
+      "varyant": "H05-602020-pubmed-gcn",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 50,
+      "varyant": "H05-602020-pubmed-sage",
+      "seed": "4",
+      "asama": 3,
+      "rc": 0
+    }
+  ]
+}

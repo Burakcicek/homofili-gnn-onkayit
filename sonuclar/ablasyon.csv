@@ -1,0 +1,9 @@
+satir,aile,phi,rho_val,rho_val_ga_alt,rho_val_ga_ust,delta_rho_val,delta_rho_val_ga_alt,delta_rho_val_ga_ust,p_williams_holm,p_boot_holm,p_williams_ham,p_boot_ham,loo_mae,aile_saglam,split_saglam,rho_test,delta_rho_test,rho_H05,delta_rho_H05
+rakip train h_KR,rakip,CPM-KR p-skoru (A·X vs X),0.4908,,,,,,,,,,,,,0.45,,0.4572,
+H01,F3,CPM-KR sürekli doğruluk farkı,0.4877,-0.0762,0.8622,-0.0031,-0.2609,0.2632,1.0,1.0,,,4.9862,False,False,0.5404,0.0904,0.4211,-0.0362
+H02,F3,[X ‖ D⁻¹A·X],0.6211,0.2473,0.8641,0.1302,-0.3238,0.6497,1.0,1.0,,,5.6901,True,True,0.5702,0.1202,0.5158,0.0586
+H03,F3,h_adj^train × (1 − â_norm),0.4175,-0.0484,0.7671,-0.0733,-0.6025,0.4542,1.0,1.0,,,7.8574,False,False,0.3825,-0.0675,0.2754,-0.1818
+H04,F3,P(h_v > 0.5),0.1474,-0.3215,0.6032,-0.3434,-0.855,0.2547,1.0,0.952,,,7.9563,False,False,0.186,-0.264,0.086,-0.3713
+H02-abl (i),F5,[X ‖ A·X] (plan dışı keşif),0.8632,0.6053,0.9663,0.3723,0.0289,0.8,,,0.0093,0.0296,4.5249,True,True,0.7947,0.3447,0.7965,0.3393
+H02-abl (ii),F5,D⁻¹A·X,0.4982,-0.031,0.8535,0.0074,-0.3855,0.4128,,,0.9733,0.9492,6.292,False,True,0.5281,0.0781,0.4175,-0.0397
+H03 çarpanı (1 − â_norm),F5,kalan pay tek başına,0.4947,,,,,,,,,,,,,,,,

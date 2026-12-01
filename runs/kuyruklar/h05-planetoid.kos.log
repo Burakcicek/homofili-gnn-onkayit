@@ -1,0 +1,211 @@
+﻿[kuyruk] h05-planetoid: 51 koşum, paralel=1, kademeli aşamalar [1, 2, 3]
+[kuyruk] ── AŞAMA 1 başlıyor (3 koşum) ──
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-155659_H05-602020-cora-resnet_s0 pid=16104
+[kosum] bitti run=20261019-155659_H05-602020-cora-resnet_s0 rc=0 sure=11.3s  val_score=66.60516858100891, val_accuracy=66.60516858100891, onucus_val_acc_resnet_cora=66.60516858100891, egitim_sure_sn=2.4, en_iyi_adim=50, katman=3
+[kuyruk] 1/51 a1 H05-602020-cora-resnet s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-155713_H05-602020-cora-gcn_s0 pid=17952
+[kosum] bitti run=20261019-155713_H05-602020-cora-gcn_s0 rc=0 sure=9.2s  val_score=83.21033120155334, val_accuracy=83.21033120155334, onucus_val_acc_gcn_cora=83.21033120155334, egitim_sure_sn=1.56, en_iyi_adim=50, katman=1
+[kuyruk] 2/51 a1 H05-602020-cora-gcn s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-155725_H05-602020-cora-sage_s0 pid=12564
+[kosum] bitti run=20261019-155725_H05-602020-cora-sage_s0 rc=0 sure=11.5s  val_score=84.68635082244873, val_accuracy=84.68635082244873, onucus_val_acc_sage_cora=84.68635082244873, egitim_sure_sn=4.09, en_iyi_adim=48, katman=5
+[kuyruk] 3/51 a1 H05-602020-cora-sage s0 rc=0
+[kuyruk] ✔ AŞAMA 1 beklenti kapısı geçti (rc=0); sıradaki aşama başlıyor
+[kuyruk] ── AŞAMA 2 başlıyor (3 koşum) ──
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-155740_H05-602020-cora-resnet_s0 pid=16148
+[kosum] bitti run=20261019-155740_H05-602020-cora-resnet_s0 rc=0 sure=40.0s  val_score=73.06272983551025, val_accuracy=73.06272983551025, onucus_val_acc_resnet_cora=73.06272983551025, egitim_sure_sn=32.52, en_iyi_adim=631, katman=3
+[kuyruk] 4/51 a2 H05-602020-cora-resnet s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-155822_H05-602020-cora-gcn_s0 pid=14236
+[kosum] bitti run=20261019-155822_H05-602020-cora-gcn_s0 rc=0 sure=26.7s  val_score=85.97785830497742, val_accuracy=85.97785830497742, onucus_val_acc_gcn_cora=85.97785830497742, egitim_sure_sn=17.98, en_iyi_adim=72, katman=1
+[kuyruk] 5/51 a2 H05-602020-cora-gcn s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-155851_H05-602020-cora-sage_s0 pid=16016
+[kosum] bitti run=20261019-155851_H05-602020-cora-sage_s0 rc=0 sure=77.6s  val_score=86.90037131309509, val_accuracy=86.90037131309509, onucus_val_acc_sage_cora=86.90037131309509, egitim_sure_sn=69.84, en_iyi_adim=136, katman=5
+[kuyruk] 6/51 a2 H05-602020-cora-sage s0 rc=0
+[kuyruk] ✔ AŞAMA 2 beklenti kapısı geçti (rc=0); sıradaki aşama başlıyor
+[kuyruk] ── AŞAMA 3 başlıyor (45 koşum) ──
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-160012_H05-602020-cora-resnet_s0 pid=10188
+[kosum] bitti run=20261019-160012_H05-602020-cora-resnet_s0 rc=0 sure=44.9s  val_score=73.06272983551025, val_accuracy=73.06272983551025, val_acc_resnet_cora=73.06272983551025, egitim_sure_sn=34.19, en_iyi_adim=631, katman=3
+[kuyruk] 7/51 a3 H05-602020-cora-resnet s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-160059_H05-602020-cora-gcn_s0 pid=8676
+[kosum] bitti run=20261019-160059_H05-602020-cora-gcn_s0 rc=0 sure=34.9s  val_score=85.97785830497742, val_accuracy=85.97785830497742, val_acc_gcn_cora=85.97785830497742, egitim_sure_sn=20.47, en_iyi_adim=72, katman=1
+[kuyruk] 8/51 a3 H05-602020-cora-gcn s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-160139_H05-602020-cora-sage_s0 pid=19232
+[kosum] bitti run=20261019-160139_H05-602020-cora-sage_s0 rc=0 sure=89.9s  val_score=86.90037131309509, val_accuracy=86.90037131309509, val_acc_sage_cora=86.90037131309509, egitim_sure_sn=74.64, en_iyi_adim=136, katman=5
+[kuyruk] 9/51 a3 H05-602020-cora-sage s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-160314_H05-602020-cora-resnet_s1 pid=13260
+[kosum] bitti run=20261019-160314_H05-602020-cora-resnet_s1 rc=0 sure=50.5s  val_score=75.09225010871887, val_accuracy=75.09225010871887, val_acc_resnet_cora=75.09225010871887, egitim_sure_sn=34.94, en_iyi_adim=159, katman=3
+[kuyruk] 10/51 a3 H05-602020-cora-resnet s1 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-160409_H05-602020-cora-gcn_s1 pid=9312
+[kosum] bitti run=20261019-160409_H05-602020-cora-gcn_s1 rc=0 sure=30.2s  val_score=88.19188475608826, val_accuracy=88.19188475608826, val_acc_gcn_cora=88.19188475608826, egitim_sure_sn=18.69, en_iyi_adim=88, katman=1
+[kuyruk] 11/51 a3 H05-602020-cora-gcn s1 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-160443_H05-602020-cora-sage_s1 pid=11908
+[kosum] bitti run=20261019-160443_H05-602020-cora-sage_s1 rc=0 sure=77.7s  val_score=88.92989158630371, val_accuracy=88.92989158630371, val_acc_sage_cora=88.92989158630371, egitim_sure_sn=70.18, en_iyi_adim=47, katman=5
+[kuyruk] 12/51 a3 H05-602020-cora-sage s1 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-160603_H05-602020-cora-resnet_s2 pid=20076
+[kosum] bitti run=20261019-160603_H05-602020-cora-resnet_s2 rc=0 sure=41.2s  val_score=74.16974306106567, val_accuracy=74.16974306106567, val_acc_resnet_cora=74.16974306106567, egitim_sure_sn=32.84, en_iyi_adim=89, katman=3
+[kuyruk] 13/51 a3 H05-602020-cora-resnet s2 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-160647_H05-602020-cora-gcn_s2 pid=1920
+[kosum] bitti run=20261019-160647_H05-602020-cora-gcn_s2 rc=0 sure=25.5s  val_score=87.26937174797058, val_accuracy=87.26937174797058, val_acc_gcn_cora=87.26937174797058, egitim_sure_sn=18.0, en_iyi_adim=84, katman=1
+[kuyruk] 14/51 a3 H05-602020-cora-gcn s2 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-160715_H05-602020-cora-sage_s2 pid=16448
+[kosum] bitti run=20261019-160715_H05-602020-cora-sage_s2 rc=0 sure=77.7s  val_score=88.92989158630371, val_accuracy=88.92989158630371, val_acc_sage_cora=88.92989158630371, egitim_sure_sn=70.15, en_iyi_adim=81, katman=5
+[kuyruk] 15/51 a3 H05-602020-cora-sage s2 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-160835_H05-602020-cora-resnet_s3 pid=12192
+[kosum] bitti run=20261019-160835_H05-602020-cora-resnet_s3 rc=0 sure=40.4s  val_score=75.64575672149658, val_accuracy=75.64575672149658, val_acc_resnet_cora=75.64575672149658, egitim_sure_sn=32.78, en_iyi_adim=130, katman=3
+[kuyruk] 16/51 a3 H05-602020-cora-resnet s3 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-160918_H05-602020-cora-gcn_s3 pid=16428
+[kosum] bitti run=20261019-160918_H05-602020-cora-gcn_s3 rc=0 sure=31.8s  val_score=87.82287836074829, val_accuracy=87.82287836074829, val_acc_gcn_cora=87.82287836074829, egitim_sure_sn=20.03, en_iyi_adim=147, katman=1
+[kuyruk] 17/51 a3 H05-602020-cora-gcn s3 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-160953_H05-602020-cora-sage_s3 pid=14412
+[kosum] bitti run=20261019-160953_H05-602020-cora-sage_s3 rc=0 sure=89.1s  val_score=88.19188475608826, val_accuracy=88.19188475608826, val_acc_sage_cora=88.19188475608826, egitim_sure_sn=73.84, en_iyi_adim=72, katman=5
+[kuyruk] 18/51 a3 H05-602020-cora-sage s3 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-161126_H05-602020-cora-resnet_s4 pid=4804
+[kosum] bitti run=20261019-161126_H05-602020-cora-resnet_s4 rc=0 sure=49.0s  val_score=73.06272983551025, val_accuracy=73.06272983551025, val_acc_resnet_cora=73.06272983551025, egitim_sure_sn=34.54, en_iyi_adim=104, katman=3
+[kuyruk] 19/51 a3 H05-602020-cora-resnet s4 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-161220_H05-602020-cora-gcn_s4 pid=1412
+[kosum] bitti run=20261019-161220_H05-602020-cora-gcn_s4 rc=0 sure=33.6s  val_score=85.23985147476196, val_accuracy=85.23985147476196, val_acc_gcn_cora=85.23985147476196, egitim_sure_sn=19.82, en_iyi_adim=192, katman=1
+[kuyruk] 20/51 a3 H05-602020-cora-gcn s4 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-161258_H05-602020-cora-sage_s4 pid=8948
+[kosum] bitti run=20261019-161258_H05-602020-cora-sage_s4 rc=0 sure=87.4s  val_score=87.4538779258728, val_accuracy=87.4538779258728, val_acc_sage_cora=87.4538779258728, egitim_sure_sn=73.89, en_iyi_adim=75, katman=5
+[kuyruk] 21/51 a3 H05-602020-cora-sage s4 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-161430_H05-602020-citeseer-resnet_s0 pid=6676
+[kosum] bitti run=20261019-161430_H05-602020-citeseer-resnet_s0 rc=0 sure=59.3s  val_score=72.82282710075378, val_accuracy=72.82282710075378, val_acc_resnet_citeseer=72.82282710075378, egitim_sure_sn=45.05, en_iyi_adim=67, katman=3
+[kuyruk] 22/51 a3 H05-602020-citeseer-resnet s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-161534_H05-602020-citeseer-gcn_s0 pid=19960
+[kosum] bitti run=20261019-161534_H05-602020-citeseer-gcn_s0 rc=0 sure=43.9s  val_score=76.72672867774963, val_accuracy=76.72672867774963, val_acc_gcn_citeseer=76.72672867774963, egitim_sure_sn=29.68, en_iyi_adim=28, katman=1
+[kuyruk] 23/51 a3 H05-602020-citeseer-gcn s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-161622_H05-602020-citeseer-sage_s0 pid=7300
+[kosum] bitti run=20261019-161622_H05-602020-citeseer-sage_s0 rc=0 sure=103.6s  val_score=76.72672867774963, val_accuracy=76.72672867774963, val_acc_sage_citeseer=76.72672867774963, egitim_sure_sn=89.21, en_iyi_adim=42, katman=5
+[kuyruk] 24/51 a3 H05-602020-citeseer-sage s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-161811_H05-602020-citeseer-resnet_s1 pid=2784
+[kosum] bitti run=20261019-161811_H05-602020-citeseer-resnet_s1 rc=0 sure=59.5s  val_score=72.82282710075378, val_accuracy=72.82282710075378, val_acc_resnet_citeseer=72.82282710075378, egitim_sure_sn=45.21, en_iyi_adim=58, katman=3
+[kuyruk] 25/51 a3 H05-602020-citeseer-resnet s1 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-161915_H05-602020-citeseer-gcn_s1 pid=21816
+[kosum] bitti run=20261019-161915_H05-602020-citeseer-gcn_s1 rc=0 sure=44.7s  val_score=76.12612843513489, val_accuracy=76.12612843513489, val_acc_gcn_citeseer=76.12612843513489, egitim_sure_sn=29.9, en_iyi_adim=41, katman=1
+[kuyruk] 26/51 a3 H05-602020-citeseer-gcn s1 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-162004_H05-602020-citeseer-sage_s1 pid=5596
+[kosum] bitti run=20261019-162004_H05-602020-citeseer-sage_s1 rc=0 sure=103.9s  val_score=75.82582831382751, val_accuracy=75.82582831382751, val_acc_sage_citeseer=75.82582831382751, egitim_sure_sn=89.39, en_iyi_adim=71, katman=5
+[kuyruk] 27/51 a3 H05-602020-citeseer-sage s1 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-162153_H05-602020-citeseer-resnet_s2 pid=16024
+[kosum] bitti run=20261019-162153_H05-602020-citeseer-resnet_s2 rc=0 sure=60.9s  val_score=71.17117047309875, val_accuracy=71.17117047309875, val_acc_resnet_citeseer=71.17117047309875, egitim_sure_sn=45.1, en_iyi_adim=73, katman=3
+[kuyruk] 28/51 a3 H05-602020-citeseer-resnet s2 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-162258_H05-602020-citeseer-gcn_s2 pid=1768
+[kosum] bitti run=20261019-162258_H05-602020-citeseer-gcn_s2 rc=0 sure=35.3s  val_score=75.37537813186646, val_accuracy=75.37537813186646, val_acc_gcn_citeseer=75.37537813186646, egitim_sure_sn=27.67, en_iyi_adim=56, katman=1
+[kuyruk] 29/51 a3 H05-602020-citeseer-gcn s2 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-162336_H05-602020-citeseer-sage_s2 pid=7592
+[kosum] bitti run=20261019-162336_H05-602020-citeseer-sage_s2 rc=0 sure=93.7s  val_score=75.37537813186646, val_accuracy=75.37537813186646, val_acc_sage_citeseer=75.37537813186646, egitim_sure_sn=86.0, en_iyi_adim=57, katman=5
+[kuyruk] 30/51 a3 H05-602020-citeseer-sage s2 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-162512_H05-602020-citeseer-resnet_s3 pid=9260
+[kosum] bitti run=20261019-162512_H05-602020-citeseer-resnet_s3 rc=0 sure=51.1s  val_score=73.27327728271484, val_accuracy=73.27327728271484, val_acc_resnet_citeseer=73.27327728271484, egitim_sure_sn=43.41, en_iyi_adim=64, katman=3
+[kuyruk] 31/51 a3 H05-602020-citeseer-resnet s3 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-162606_H05-602020-citeseer-gcn_s3 pid=19728
+[kosum] bitti run=20261019-162606_H05-602020-citeseer-gcn_s3 rc=0 sure=35.1s  val_score=75.67567825317383, val_accuracy=75.67567825317383, val_acc_gcn_citeseer=75.67567825317383, egitim_sure_sn=27.56, en_iyi_adim=38, katman=1
+[kuyruk] 32/51 a3 H05-602020-citeseer-gcn s3 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-162643_H05-602020-citeseer-sage_s3 pid=17292
+[kosum] bitti run=20261019-162643_H05-602020-citeseer-sage_s3 rc=0 sure=92.3s  val_score=75.82582831382751, val_accuracy=75.82582831382751, val_acc_sage_citeseer=75.82582831382751, egitim_sure_sn=84.78, en_iyi_adim=51, katman=5
+[kuyruk] 33/51 a3 H05-602020-citeseer-sage s3 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-162818_H05-602020-citeseer-resnet_s4 pid=17412
+[kosum] bitti run=20261019-162818_H05-602020-citeseer-resnet_s4 rc=0 sure=50.8s  val_score=72.82282710075378, val_accuracy=72.82282710075378, val_acc_resnet_citeseer=72.82282710075378, egitim_sure_sn=43.3, en_iyi_adim=70, katman=3
+[kuyruk] 34/51 a3 H05-602020-citeseer-resnet s4 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-162911_H05-602020-citeseer-gcn_s4 pid=6304
+[kosum] bitti run=20261019-162911_H05-602020-citeseer-gcn_s4 rc=0 sure=35.0s  val_score=74.47447776794434, val_accuracy=74.47447776794434, val_acc_gcn_citeseer=74.47447776794434, egitim_sure_sn=27.63, en_iyi_adim=56, katman=1
+[kuyruk] 35/51 a3 H05-602020-citeseer-gcn s4 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-162948_H05-602020-citeseer-sage_s4 pid=11272
+[kosum] bitti run=20261019-162948_H05-602020-citeseer-sage_s4 rc=0 sure=92.1s  val_score=75.52552819252014, val_accuracy=75.52552819252014, val_acc_sage_citeseer=75.52552819252014, egitim_sure_sn=84.71, en_iyi_adim=56, katman=5
+[kuyruk] 36/51 a3 H05-602020-citeseer-sage s4 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-163123_H05-602020-pubmed-resnet_s0 pid=4208
+[kosum] bitti run=20261019-163123_H05-602020-pubmed-resnet_s0 rc=0 sure=176.0s  val_score=88.26064467430115, val_accuracy=88.26064467430115, val_acc_resnet_pubmed=88.26064467430115, egitim_sure_sn=168.39, en_iyi_adim=896, katman=3
+[kuyruk] 37/51 a3 H05-602020-pubmed-resnet s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-163421_H05-602020-pubmed-gcn_s0 pid=19244
+[kosum] bitti run=20261019-163421_H05-602020-pubmed-gcn_s0 rc=0 sure=85.2s  val_score=88.51419687271118, val_accuracy=88.51419687271118, val_acc_gcn_pubmed=88.51419687271118, egitim_sure_sn=77.63, en_iyi_adim=874, katman=1
+[kuyruk] 38/51 a3 H05-602020-pubmed-gcn s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-163549_H05-602020-pubmed-sage_s0 pid=19436
+[kosum] bitti run=20261019-163549_H05-602020-pubmed-sage_s0 rc=0 sure=441.5s  val_score=90.03549218177795, val_accuracy=90.03549218177795, val_acc_sage_pubmed=90.03549218177795, egitim_sure_sn=433.94, en_iyi_adim=449, katman=5
+[kuyruk] 39/51 a3 H05-602020-pubmed-sage s0 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-164313_H05-602020-pubmed-resnet_s1 pid=7892
+[kosum] bitti run=20261019-164313_H05-602020-pubmed-resnet_s1 rc=0 sure=176.1s  val_score=88.43812942504883, val_accuracy=88.43812942504883, val_acc_resnet_pubmed=88.43812942504883, egitim_sure_sn=168.6, en_iyi_adim=988, katman=3
+[kuyruk] 40/51 a3 H05-602020-pubmed-resnet s1 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-164611_H05-602020-pubmed-gcn_s1 pid=1912
+[kosum] bitti run=20261019-164611_H05-602020-pubmed-gcn_s1 rc=0 sure=85.3s  val_score=89.07200694084167, val_accuracy=89.07200694084167, val_acc_gcn_pubmed=89.07200694084167, egitim_sure_sn=77.65, en_iyi_adim=953, katman=1
+[kuyruk] 41/51 a3 H05-602020-pubmed-gcn s1 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-164739_H05-602020-pubmed-sage_s1 pid=1400
+[kosum] bitti run=20261019-164739_H05-602020-pubmed-sage_s1 rc=0 sure=441.2s  val_score=90.03549218177795, val_accuracy=90.03549218177795, val_acc_sage_pubmed=90.03549218177795, egitim_sure_sn=433.59, en_iyi_adim=618, katman=5
+[kuyruk] 42/51 a3 H05-602020-pubmed-sage s1 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-165502_H05-602020-pubmed-resnet_s2 pid=10912
+[kosum] bitti run=20261019-165502_H05-602020-pubmed-resnet_s2 rc=0 sure=176.2s  val_score=87.29715943336487, val_accuracy=87.29715943336487, val_acc_resnet_pubmed=87.29715943336487, egitim_sure_sn=168.39, en_iyi_adim=887, katman=3
+[kuyruk] 43/51 a3 H05-602020-pubmed-resnet s2 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-165801_H05-602020-pubmed-gcn_s2 pid=14380
+[kosum] bitti run=20261019-165801_H05-602020-pubmed-gcn_s2 rc=0 sure=85.3s  val_score=87.52535581588745, val_accuracy=87.52535581588745, val_acc_gcn_pubmed=87.52535581588745, egitim_sure_sn=77.73, en_iyi_adim=978, katman=1
+[kuyruk] 44/51 a3 H05-602020-pubmed-gcn s2 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-165929_H05-602020-pubmed-sage_s2 pid=12520
+[kosum] bitti run=20261019-165929_H05-602020-pubmed-sage_s2 rc=0 sure=441.8s  val_score=89.12271857261658, val_accuracy=89.12271857261658, val_acc_sage_pubmed=89.12271857261658, egitim_sure_sn=434.3, en_iyi_adim=532, katman=5
+[kuyruk] 45/51 a3 H05-602020-pubmed-sage s2 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-170653_H05-602020-pubmed-resnet_s3 pid=19556
+[kosum] bitti run=20261019-170653_H05-602020-pubmed-resnet_s3 rc=0 sure=176.2s  val_score=88.76774907112122, val_accuracy=88.76774907112122, val_acc_resnet_pubmed=88.76774907112122, egitim_sure_sn=168.41, en_iyi_adim=916, katman=3
+[kuyruk] 46/51 a3 H05-602020-pubmed-resnet s3 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-170952_H05-602020-pubmed-gcn_s3 pid=17468
+[kosum] bitti run=20261019-170952_H05-602020-pubmed-gcn_s3 rc=0 sure=85.6s  val_score=88.66632580757141, val_accuracy=88.66632580757141, val_acc_gcn_pubmed=88.66632580757141, egitim_sure_sn=77.76, en_iyi_adim=928, katman=1
+[kuyruk] 47/51 a3 H05-602020-pubmed-gcn s3 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-171120_H05-602020-pubmed-sage_s3 pid=11248
+[kosum] bitti run=20261019-171120_H05-602020-pubmed-sage_s3 rc=0 sure=441.4s  val_score=89.50303792953491, val_accuracy=89.50303792953491, val_acc_sage_pubmed=89.50303792953491, egitim_sure_sn=433.81, en_iyi_adim=400, katman=5
+[kuyruk] 48/51 a3 H05-602020-pubmed-sage s3 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-171843_H05-602020-pubmed-resnet_s4 pid=12252
+[kosum] bitti run=20261019-171843_H05-602020-pubmed-resnet_s4 rc=0 sure=186.7s  val_score=86.81541085243225, val_accuracy=86.81541085243225, val_acc_resnet_pubmed=86.81541085243225, egitim_sure_sn=168.07, en_iyi_adim=827, katman=3
+[kuyruk] 49/51 a3 H05-602020-pubmed-resnet s4 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-172157_H05-602020-pubmed-gcn_s4 pid=6356
+[kosum] bitti run=20261019-172157_H05-602020-pubmed-gcn_s4 rc=0 sure=86.2s  val_score=87.34787106513977, val_accuracy=87.34787106513977, val_acc_gcn_pubmed=87.34787106513977, egitim_sure_sn=77.65, en_iyi_adim=935, katman=1
+[kuyruk] 50/51 a3 H05-602020-pubmed-gcn s4 rc=0
+[kosum] torch 2.7.1+cu118 cuda_available=True
+[kosum] başladı run=20261019-172325_H05-602020-pubmed-sage_s4 pid=8512
+[kosum] bitti run=20261019-172325_H05-602020-pubmed-sage_s4 rc=0 sure=442.0s  val_score=88.91987800598145, val_accuracy=88.91987800598145, val_acc_sage_pubmed=88.91987800598145, egitim_sure_sn=433.77, en_iyi_adim=683, katman=5
+[kuyruk] 51/51 a3 H05-602020-pubmed-sage s4 rc=0
+[kuyruk] BİTTİ h05-planetoid: 51/51 başarılı, 5630.5s → C:\Users\Necati Berkay ÇİÇEK\Desktop\yzmakaleuretimskill (1)\yzmakaleuretimskill\deney_workspace\7-6-homofili\runs\kuyruklar\h05-planetoid.KUYRUK.done

@@ -1,0 +1,27 @@
+olcu,aile,rho_val,rho_test,delta_rho_val,p_holm,karar
+H02-abl (i) [X‖A·X],"F5 (keşif, karar yok)",0.863,0.795,0.372,,keşif
+H02,F3 (ön-kayıtlı),0.621,0.57,0.13,1.0,ÖLDÜR
+H02-abl (ii) D⁻¹A·X,"F5 (keşif, karar yok)",0.498,0.528,0.007,,keşif
+train:h_kr,rakip,0.491,0.45,,,—
+H01,F3 (ön-kayıtlı),0.488,0.54,-0.003,1.0,ÖLDÜR
+H03,F3 (ön-kayıtlı),0.418,0.382,-0.073,1.0,ÖLDÜR
+tam:h_gnb,rakip,0.385,0.383,,,—
+train:h_gnb,rakip,0.32,0.318,,,—
+tam:h_kr,rakip,0.274,0.256,,,—
+train:h_adj,rakip,0.184,0.207,,,—
+tam:h_adj,rakip,0.175,0.286,,,—
+train:h_edge,rakip,0.168,0.214,,,—
+train:h_node,rakip,0.154,0.202,,,—
+tam:h_edge,rakip,0.153,0.281,,,—
+H04,F3 (ön-kayıtlı),0.147,0.186,-0.343,1.0,ÖLDÜR
+tam:h_node,rakip,0.13,0.253,,,—
+train:h_unb,rakip,0.105,0.126,,,—
+tam:h_unb,rakip,0.091,0.177,,,—
+tam:h_class,rakip,0.058,0.149,,,—
+train:h_class,rakip,0.014,0.028,,,—
+tam:h_agg,rakip,-0.002,0.011,,,—
+train:li_edge,rakip,-0.009,0.016,,,—
+train:li_node,rakip,-0.051,-0.025,,,—
+tam:li_edge,rakip,-0.121,-0.119,,,—
+tam:li_node,rakip,-0.153,-0.165,,,—
+train:h_agg,rakip,-0.251,-0.277,,,—
