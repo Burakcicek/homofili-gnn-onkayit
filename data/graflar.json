@@ -1,0 +1,631 @@
+{
+  "generated": "2026-10-14T22:10:51",
+  "producer": "scripts/veri_indir.py",
+  "usage": "sys.path.insert(0, '<WS>/scripts'); from veri_yukle import load_graph; data, tr, va, te, metric = load_graph(name, split_idx, scheme=None)",
+  "standardization": "remove_self_loops + to_undirected (coalesce); x float32; y long",
+  "graphs": [
+    {
+      "name": "roman-empire",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "platonov2023",
+      "loader": "HeterophilousGraphDataset",
+      "loader_kwargs": {
+        "name": "Roman-empire"
+      },
+      "root": "data/pyg/heterophilous",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\heterophilous",
+      "default_scheme": "official",
+      "n_splits": 10,
+      "schemes": {
+        "official": {
+          "type": "official",
+          "rule": "Platonov vd. 2023 resmî 10 split (makale: %50/%25/%25)",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 22662,
+      "num_undirected_edges": 32927,
+      "num_features": 300,
+      "num_classes": 18
+    },
+    {
+      "name": "amazon-ratings",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "platonov2023",
+      "loader": "HeterophilousGraphDataset",
+      "loader_kwargs": {
+        "name": "Amazon-ratings"
+      },
+      "root": "data/pyg/heterophilous",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\heterophilous",
+      "default_scheme": "official",
+      "n_splits": 10,
+      "schemes": {
+        "official": {
+          "type": "official",
+          "rule": "Platonov vd. 2023 resmî 10 split (makale: %50/%25/%25)",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 24492,
+      "num_undirected_edges": 93050,
+      "num_features": 300,
+      "num_classes": 5
+    },
+    {
+      "name": "minesweeper",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "platonov2023",
+      "loader": "HeterophilousGraphDataset",
+      "loader_kwargs": {
+        "name": "Minesweeper"
+      },
+      "root": "data/pyg/heterophilous",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\heterophilous",
+      "default_scheme": "official",
+      "n_splits": 10,
+      "schemes": {
+        "official": {
+          "type": "official",
+          "rule": "Platonov vd. 2023 resmî 10 split (makale: %50/%25/%25)",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "roc_auc",
+      "num_nodes": 10000,
+      "num_undirected_edges": 39402,
+      "num_features": 7,
+      "num_classes": 2
+    },
+    {
+      "name": "tolokers",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "platonov2023",
+      "loader": "HeterophilousGraphDataset",
+      "loader_kwargs": {
+        "name": "Tolokers"
+      },
+      "root": "data/pyg/heterophilous",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\heterophilous",
+      "default_scheme": "official",
+      "n_splits": 10,
+      "schemes": {
+        "official": {
+          "type": "official",
+          "rule": "Platonov vd. 2023 resmî 10 split (makale: %50/%25/%25)",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "roc_auc",
+      "num_nodes": 11758,
+      "num_undirected_edges": 519000,
+      "num_features": 10,
+      "num_classes": 2
+    },
+    {
+      "name": "questions",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "platonov2023",
+      "loader": "HeterophilousGraphDataset",
+      "loader_kwargs": {
+        "name": "Questions"
+      },
+      "root": "data/pyg/heterophilous",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\heterophilous",
+      "default_scheme": "official",
+      "n_splits": 10,
+      "schemes": {
+        "official": {
+          "type": "official",
+          "rule": "Platonov vd. 2023 resmî 10 split (makale: %50/%25/%25)",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "roc_auc",
+      "num_nodes": 48921,
+      "num_undirected_edges": 153540,
+      "num_features": 301,
+      "num_classes": 2
+    },
+    {
+      "name": "chameleon-filtered",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "platonov2023-filtered",
+      "loader": "PlatonovNPZ",
+      "loader_kwargs": {
+        "file": "chameleon_filtered"
+      },
+      "root": "data/pyg/platonov_extra",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\platonov_extra",
+      "default_scheme": "official",
+      "n_splits": 10,
+      "schemes": {
+        "official": {
+          "type": "official",
+          "rule": "Platonov vd. 2023: Geom-GCN'in 10 standart split'i, tekrarlanan düğümler çıkarılarak",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 890,
+      "num_undirected_edges": 8854,
+      "num_features": 2325,
+      "num_classes": 5
+    },
+    {
+      "name": "squirrel-filtered",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "platonov2023-filtered",
+      "loader": "PlatonovNPZ",
+      "loader_kwargs": {
+        "file": "squirrel_filtered"
+      },
+      "root": "data/pyg/platonov_extra",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\platonov_extra",
+      "default_scheme": "official",
+      "n_splits": 10,
+      "schemes": {
+        "official": {
+          "type": "official",
+          "rule": "Platonov vd. 2023: Geom-GCN'in 10 standart split'i, tekrarlanan düğümler çıkarılarak",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 2223,
+      "num_undirected_edges": 46998,
+      "num_features": 2089,
+      "num_classes": 5
+    },
+    {
+      "name": "cora",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "planetoid",
+      "loader": "Planetoid",
+      "loader_kwargs": {
+        "name": "Cora",
+        "split": "public"
+      },
+      "root": "data/pyg/planetoid",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\planetoid",
+      "default_scheme": "random20",
+      "n_splits": 10,
+      "schemes": {
+        "random20": {
+          "type": "seeded",
+          "rule": "Planetoid-tipi rastgele (20/sınıf + 500 val + 1000 test); seed k için rng=np.random.default_rng(k); sınıflar artan sırada her sınıftan rng.permutation ilk 20 düğüm train; kalan düğümler rng.permutation, ilk 500 val, sonraki 1000 test; seed'ler 0..9",
+          "n_splits": 10,
+          "file": "data/splits/cora_random20.json"
+        },
+        "public": {
+          "type": "official",
+          "rule": "Planetoid public split (Yang vd. 2016), tek split",
+          "n_splits": 1,
+          "file": null
+        },
+        "strat602020": {
+          "type": "seeded",
+          "rule": "sınıf-tabakalı %60/%20/%20; seed k için rng=np.random.default_rng(k); sınıflar artan sırada: idx=rng.permutation(sınıf c düğümleri), n_tr=floor(0.6*n_c+0.5), n_va=floor(0.2*n_c+0.5), kalan test; seed'ler 0..9",
+          "n_splits": 10,
+          "file": "data/splits/cora_strat602020.json"
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 2708,
+      "num_undirected_edges": 5278,
+      "num_features": 1433,
+      "num_classes": 7
+    },
+    {
+      "name": "citeseer",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "planetoid",
+      "loader": "Planetoid",
+      "loader_kwargs": {
+        "name": "CiteSeer",
+        "split": "public"
+      },
+      "root": "data/pyg/planetoid",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\planetoid",
+      "default_scheme": "random20",
+      "n_splits": 10,
+      "schemes": {
+        "random20": {
+          "type": "seeded",
+          "rule": "Planetoid-tipi rastgele (20/sınıf + 500 val + 1000 test); seed k için rng=np.random.default_rng(k); sınıflar artan sırada her sınıftan rng.permutation ilk 20 düğüm train; kalan düğümler rng.permutation, ilk 500 val, sonraki 1000 test; seed'ler 0..9",
+          "n_splits": 10,
+          "file": "data/splits/citeseer_random20.json"
+        },
+        "public": {
+          "type": "official",
+          "rule": "Planetoid public split (Yang vd. 2016), tek split",
+          "n_splits": 1,
+          "file": null
+        },
+        "strat602020": {
+          "type": "seeded",
+          "rule": "sınıf-tabakalı %60/%20/%20; seed k için rng=np.random.default_rng(k); sınıflar artan sırada: idx=rng.permutation(sınıf c düğümleri), n_tr=floor(0.6*n_c+0.5), n_va=floor(0.2*n_c+0.5), kalan test; seed'ler 0..9",
+          "n_splits": 10,
+          "file": "data/splits/citeseer_strat602020.json"
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 3327,
+      "num_undirected_edges": 4552,
+      "num_features": 3703,
+      "num_classes": 6
+    },
+    {
+      "name": "pubmed",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "planetoid",
+      "loader": "Planetoid",
+      "loader_kwargs": {
+        "name": "PubMed",
+        "split": "public"
+      },
+      "root": "data/pyg/planetoid",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\planetoid",
+      "default_scheme": "random20",
+      "n_splits": 10,
+      "schemes": {
+        "random20": {
+          "type": "seeded",
+          "rule": "Planetoid-tipi rastgele (20/sınıf + 500 val + 1000 test); seed k için rng=np.random.default_rng(k); sınıflar artan sırada her sınıftan rng.permutation ilk 20 düğüm train; kalan düğümler rng.permutation, ilk 500 val, sonraki 1000 test; seed'ler 0..9",
+          "n_splits": 10,
+          "file": "data/splits/pubmed_random20.json"
+        },
+        "public": {
+          "type": "official",
+          "rule": "Planetoid public split (Yang vd. 2016), tek split",
+          "n_splits": 1,
+          "file": null
+        },
+        "strat602020": {
+          "type": "seeded",
+          "rule": "sınıf-tabakalı %60/%20/%20; seed k için rng=np.random.default_rng(k); sınıflar artan sırada: idx=rng.permutation(sınıf c düğümleri), n_tr=floor(0.6*n_c+0.5), n_va=floor(0.2*n_c+0.5), kalan test; seed'ler 0..9",
+          "n_splits": 10,
+          "file": "data/splits/pubmed_strat602020.json"
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 19717,
+      "num_undirected_edges": 44324,
+      "num_features": 500,
+      "num_classes": 3
+    },
+    {
+      "name": "texas",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "geom-gcn",
+      "loader": "WebKB",
+      "loader_kwargs": {
+        "name": "Texas"
+      },
+      "root": "data/pyg/webkb",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\webkb",
+      "default_scheme": "geom-gcn",
+      "n_splits": 10,
+      "schemes": {
+        "geom-gcn": {
+          "type": "official",
+          "rule": "Geom-GCN (Pei vd. 2020) 10 split dosyası <ad>_split_0.6_0.2_<i>.npz",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 183,
+      "num_undirected_edges": 279,
+      "num_features": 1703,
+      "num_classes": 5
+    },
+    {
+      "name": "cornell",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "geom-gcn",
+      "loader": "WebKB",
+      "loader_kwargs": {
+        "name": "Cornell"
+      },
+      "root": "data/pyg/webkb",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\webkb",
+      "default_scheme": "geom-gcn",
+      "n_splits": 10,
+      "schemes": {
+        "geom-gcn": {
+          "type": "official",
+          "rule": "Geom-GCN (Pei vd. 2020) 10 split dosyası <ad>_split_0.6_0.2_<i>.npz",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 183,
+      "num_undirected_edges": 277,
+      "num_features": 1703,
+      "num_classes": 5
+    },
+    {
+      "name": "wisconsin",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "geom-gcn",
+      "loader": "WebKB",
+      "loader_kwargs": {
+        "name": "Wisconsin"
+      },
+      "root": "data/pyg/webkb",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\webkb",
+      "default_scheme": "geom-gcn",
+      "n_splits": 10,
+      "schemes": {
+        "geom-gcn": {
+          "type": "official",
+          "rule": "Geom-GCN (Pei vd. 2020) 10 split dosyası <ad>_split_0.6_0.2_<i>.npz",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 251,
+      "num_undirected_edges": 450,
+      "num_features": 1703,
+      "num_classes": 5
+    },
+    {
+      "name": "actor",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "geom-gcn",
+      "loader": "Actor",
+      "loader_kwargs": {},
+      "root": "data/pyg/actor",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\actor",
+      "default_scheme": "geom-gcn",
+      "n_splits": 10,
+      "schemes": {
+        "geom-gcn": {
+          "type": "official",
+          "rule": "Geom-GCN (Pei vd. 2020) 10 split dosyası <ad>_split_0.6_0.2_<i>.npz",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 7600,
+      "num_undirected_edges": 26659,
+      "num_features": 932,
+      "num_classes": 5
+    },
+    {
+      "name": "amazon-computers",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "shchur2018",
+      "loader": "Amazon",
+      "loader_kwargs": {
+        "name": "Computers"
+      },
+      "root": "data/pyg/amazon",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\amazon",
+      "default_scheme": "strat602020",
+      "n_splits": 10,
+      "schemes": {
+        "strat602020": {
+          "type": "seeded",
+          "rule": "sınıf-tabakalı %60/%20/%20; seed k için rng=np.random.default_rng(k); sınıflar artan sırada: idx=rng.permutation(sınıf c düğümleri), n_tr=floor(0.6*n_c+0.5), n_va=floor(0.2*n_c+0.5), kalan test; seed'ler 0..9",
+          "n_splits": 10,
+          "file": "data/splits/amazon-computers_strat602020.json"
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 13752,
+      "num_undirected_edges": 245861,
+      "num_features": 767,
+      "num_classes": 10
+    },
+    {
+      "name": "amazon-photo",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "shchur2018",
+      "loader": "Amazon",
+      "loader_kwargs": {
+        "name": "Photo"
+      },
+      "root": "data/pyg/amazon",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\amazon",
+      "default_scheme": "strat602020",
+      "n_splits": 10,
+      "schemes": {
+        "strat602020": {
+          "type": "seeded",
+          "rule": "sınıf-tabakalı %60/%20/%20; seed k için rng=np.random.default_rng(k); sınıflar artan sırada: idx=rng.permutation(sınıf c düğümleri), n_tr=floor(0.6*n_c+0.5), n_va=floor(0.2*n_c+0.5), kalan test; seed'ler 0..9",
+          "n_splits": 10,
+          "file": "data/splits/amazon-photo_strat602020.json"
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 7650,
+      "num_undirected_edges": 119081,
+      "num_features": 745,
+      "num_classes": 8
+    },
+    {
+      "name": "coauthor-cs",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "shchur2018",
+      "loader": "Coauthor",
+      "loader_kwargs": {
+        "name": "CS"
+      },
+      "root": "data/pyg/coauthor",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\coauthor",
+      "default_scheme": "strat602020",
+      "n_splits": 10,
+      "schemes": {
+        "strat602020": {
+          "type": "seeded",
+          "rule": "sınıf-tabakalı %60/%20/%20; seed k için rng=np.random.default_rng(k); sınıflar artan sırada: idx=rng.permutation(sınıf c düğümleri), n_tr=floor(0.6*n_c+0.5), n_va=floor(0.2*n_c+0.5), kalan test; seed'ler 0..9",
+          "n_splits": 10,
+          "file": "data/splits/coauthor-cs_strat602020.json"
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 18333,
+      "num_undirected_edges": 81894,
+      "num_features": 6805,
+      "num_classes": 15
+    },
+    {
+      "name": "coauthor-physics",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "shchur2018",
+      "loader": "Coauthor",
+      "loader_kwargs": {
+        "name": "Physics"
+      },
+      "root": "data/pyg/coauthor",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\coauthor",
+      "default_scheme": "strat602020",
+      "n_splits": 10,
+      "schemes": {
+        "strat602020": {
+          "type": "seeded",
+          "rule": "sınıf-tabakalı %60/%20/%20; seed k için rng=np.random.default_rng(k); sınıflar artan sırada: idx=rng.permutation(sınıf c düğümleri), n_tr=floor(0.6*n_c+0.5), n_va=floor(0.2*n_c+0.5), kalan test; seed'ler 0..9",
+          "n_splits": 10,
+          "file": "data/splits/coauthor-physics_strat602020.json"
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 34493,
+      "num_undirected_edges": 247962,
+      "num_features": 8415,
+      "num_classes": 5
+    },
+    {
+      "name": "wikics",
+      "status": "hazir",
+      "error": null,
+      "audit_only": false,
+      "family": "wikics",
+      "loader": "WikiCS",
+      "loader_kwargs": {},
+      "root": "data/pyg/wikics",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\wikics",
+      "default_scheme": "official",
+      "n_splits": 20,
+      "schemes": {
+        "official": {
+          "type": "official",
+          "rule": "WikiCS resmî 20 train/val(/stopping) split'i; test mask'i tek ve tüm split'lerde ortak",
+          "n_splits": 20,
+          "file": null
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 11701,
+      "num_undirected_edges": 215603,
+      "num_features": 300,
+      "num_classes": 10
+    },
+    {
+      "name": "chameleon-orig",
+      "status": "hazir",
+      "error": null,
+      "audit_only": true,
+      "family": "audit",
+      "loader": "PlatonovNPZ",
+      "loader_kwargs": {
+        "file": "chameleon"
+      },
+      "root": "data/pyg/platonov_extra",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\platonov_extra",
+      "default_scheme": "official",
+      "n_splits": 10,
+      "schemes": {
+        "official": {
+          "type": "official",
+          "rule": "Platonov vd. 2023: Geom-GCN'in 10 standart split'i, tekrarlanan düğümler çıkarılarak",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 2277,
+      "num_undirected_edges": 31371,
+      "num_features": 2325,
+      "num_classes": 5
+    },
+    {
+      "name": "squirrel-orig",
+      "status": "hazir",
+      "error": null,
+      "audit_only": true,
+      "family": "audit",
+      "loader": "PlatonovNPZ",
+      "loader_kwargs": {
+        "file": "squirrel"
+      },
+      "root": "data/pyg/platonov_extra",
+      "root_abs": "C:\\Users\\Necati Berkay ÇİÇEK\\Desktop\\yzmakaleuretimskill (1)\\yzmakaleuretimskill\\deney_workspace\\7-6-homofili\\data\\pyg\\platonov_extra",
+      "default_scheme": "official",
+      "n_splits": 10,
+      "schemes": {
+        "official": {
+          "type": "official",
+          "rule": "Platonov vd. 2023: Geom-GCN'in 10 standart split'i, tekrarlanan düğümler çıkarılarak",
+          "n_splits": 10,
+          "file": null
+        }
+      },
+      "metric": "accuracy",
+      "num_nodes": 5201,
+      "num_undirected_edges": 198353,
+      "num_features": 2089,
+      "num_classes": 5
+    }
+  ]
+}

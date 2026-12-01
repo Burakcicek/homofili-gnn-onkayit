@@ -1,0 +1,38 @@
+{
+  "kategori": {
+    "id": "graph",
+    "no": "07",
+    "name": "Graf Öğrenme"
+  },
+  "konu": {
+    "id": "graph-6",
+    "code": "7.6",
+    "title": "Hangi Homofili Ölçüsü GNN Performansını Öngörüyor? Ampirik Bir Çalışma",
+    "titleEn": "Which Homophily Measure Predicts GNN Performance? An Empirical Study",
+    "dataset": {
+      "name": "5 heterofilik graf + Planetoid (Cora/CiteSeer/PubMed)",
+      "detail": "PyG otomatik indirir · repo’nun adjusted homophily ve label informativeness değerleri referans",
+      "url": "https://github.com/yandex-research/heterophilous-graphs"
+    },
+    "baseline": {
+      "name": "Repo’nun raporladığı homofili metrikleri",
+      "code": "kenar homofilisi, adjusted homophily, label informativeness (tabloda mevcut)",
+      "result": "Metrik-performans ilişkisi net değil — ölçülecek açık"
+    },
+    "target": "GNN–MLP performans farkını en iyi öngören metriğin bulunması",
+    "metric": "Korelasyon (homofili ölçüsü vs performans farkı)",
+    "strategy": [
+      "Ajan tüm graflarda farklı homofili ölçülerini hesaplar",
+      "GNN–MLP performans farkıyla korelasyon analizi",
+      "Sentetik graf üreterek homofiliyi sürekli değiştirme",
+      "Öngörücü metrik üzerinden “GNN kullanmalı mı?” karar kuralı",
+      "Katkı: metodolojik ve temiz bir değerlendirme çalışması"
+    ],
+    "gpu": "CPU · dakikalar",
+    "system": "Ubuntu 22.04 · torch-geometric + networkx + scikit-learn",
+    "duration": "1 hafta",
+    "difficulty": 1,
+    "publishTarget": "Bildiri",
+    "orchFit": "Çok yüksek"
+  }
+}
